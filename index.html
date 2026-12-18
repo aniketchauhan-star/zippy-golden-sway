@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="description" content="" data-i18n-attr="content:titleDescription" />
+    <meta name="theme-color" content="#0b1640" />
+    <!-- added to a phone's or tablet's home screen, the game opens full screen, held sideways -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="" data-i18n-attr="content:titleShort" />
+    <link rel="apple-touch-icon" href="assets/ui/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="assets/ui/icon-192.png" />
+    <title data-i18n="titleName"></title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="golden.css" />
+    <!-- Every word is in locales/locales.json (js/i18n.js reads it, or locales/locales.js when the game is
+         opened from disk); the game's scripts run once the words are in, and download meanwhile -->
+    <link rel="preload" href="js/i18n.js" as="script" />
+    <script>
+      (function () {
+        var l = document.createElement("link"), disk = location.protocol === "file:";
+        l.rel = "preload";
+        if (disk) { l.as = "script"; l.href = "locales/locales.js"; } else { l.as = "fetch"; l.crossOrigin = "anonymous"; l.href = "locales/locales.json"; }
+        document.head.appendChild(l);
+      })();
+    </script>
+    <link rel="preload" href="assets/sprites.js" as="script" />
+    <link rel="preload" href="js/content.js" as="script" />
+    <link rel="preload" href="js/vo_lines.js" as="script" />
+    <link rel="preload" href="js/voice.js" as="script" />
+    <link rel="preload" href="js/audio.js" as="script" />
+    <link rel="preload" href="js/engine.js" as="script" />
+    <link rel="preload" href="js/world.js" as="script" />
+    <link rel="preload" href="js/ui.js" as="script" />
+    <link rel="preload" href="js/tiles.js" as="script" />
+    <link rel="preload" href="js/activities.js" as="script" />
+    <link rel="preload" href="js/golden.js" as="script" />
+    <link rel="preload" href="js/flow.js" as="script" />
+    <link rel="preload" href="js/main.js" as="script" />
+  </head>
+  <body>
+    <div id="viewport">
+      <div id="stage" role="application" data-i18n-attr="aria-label:titleName">
+        <div id="shake"><div id="world"></div></div>
+        <div id="overlay"></div>
+        <div id="ui"></div>
+        <div id="modal"></div>
+        <div id="title"></div>
+        <div id="loading">
+          <div class="lb-box">
+            <div class="lb-coin"></div>
+            <div class="lb-text" data-i18n="titleLoading"></div>
+            <div class="lb-track"><div class="lb-fill"></div></div>
+          </div>
+        </div>
+      </div>
+      <div id="rotate" aria-live="polite">
+        <div class="rot-phone"></div>
+        <div class="rot-text" data-i18n="titleRotate"></div>
+      </div>
+    </div>
+    <script src="js/i18n.js"></script>
+    <script>
+      // the words first (?lan= picks the language), then the game's scripts, in this order
+      I18n.load(function () {
+        I18n.applyStatic();
+        [
+          "assets/sprites.js",
+          "js/content.js",
+          "js/vo_lines.js",
+          "js/voice.js",
+          "js/audio.js",
+          "js/engine.js",
+          "js/world.js",
+          "js/ui.js",
+          "js/tiles.js",
+          "js/activities.js",
+          "js/golden.js",
+          "js/flow.js",
+          "js/main.js",
+        ].forEach(function (src) {
+          var s = document.createElement("script");
+          s.src = src;
+          s.async = false;
+          document.body.appendChild(s);
+        });
+      });
+    </script>
+  </body>
+</html>

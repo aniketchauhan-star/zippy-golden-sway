@@ -1,0 +1,692 @@
+[
+ {
+  "key": "zippyChecked",
+  "line": "Phew! Good thing we checked!",
+  "spoken": "Phew! Good thing we checked!"
+ },
+ {
+  "key": "intro1",
+  "line": "Meet Swappy! He's spotted a golden crown!",
+  "spoken": "Meet Swappy! He's spotted a golden crown!"
+ },
+ {
+  "key": "intro2",
+  "line": "But Cluster guards the treasure.",
+  "spoken": "But Cluster guards the treasure."
+ },
+ {
+  "key": "intro3",
+  "line": "Luckily, he's asleep!",
+  "spoken": "Luckily, he's asleep!"
+ },
+ {
+  "key": "intro4",
+  "line": "If the balance tips, the alarm will wake him!",
+  "spoken": "If the balance tips, the alarm will wake him!"
+ },
+ {
+  "key": "intro5",
+  "line": "Let's swap the crown without tipping the balance!",
+  "spoken": "Let's swap the crown without tipping the balance!"
+ },
+ {
+  "key": "intro6",
+  "line": "Each coin weighs 1 unit.",
+  "spoken": "Each coin weighs one unit."
+ },
+ {
+  "key": "l1Which",
+  "line": "Which bar should Swappy choose?",
+  "spoken": "Which bar should Swappy choose?"
+ },
+ {
+  "key": "dragBar",
+  "line": "Drag a gold bar to Swappy.",
+  "spoken": "Drag a gold bar to Swappy."
+ },
+ {
+  "key": "l2Intro",
+  "line": "Another crown! Let's collect it!",
+  "spoken": "Another crown! Let's collect it!"
+ },
+ {
+  "key": "l3Intro",
+  "line": "One more crown! Cluster's still asleep!",
+  "spoken": "One more crown! Cluster's still asleep!"
+ },
+ {
+  "key": "tooLight",
+  "line": "Oops! Too light! Try a heavier bar.",
+  "spoken": "Oops! Too light! Try a heavier bar."
+ },
+ {
+  "key": "tooHeavy",
+  "line": "Oops! Too heavy! Try a lighter bar.",
+  "spoken": "Oops! Too heavy! Try a lighter bar."
+ },
+ {
+  "key": "swapHint5",
+  "line": "The crown balances 5 coins. Try the 5-unit bar!",
+  "spoken": "The crown balances five coins. Try the five-unit bar!"
+ },
+ {
+  "key": "swapHint7",
+  "line": "The crown balances 7 coins. Try the 7-unit bar!",
+  "spoken": "The crown balances seven coins. Try the seven-unit bar!"
+ },
+ {
+  "key": "swapHint4",
+  "line": "The crown balances 4 coins. Try the 4-unit bar!",
+  "spoken": "The crown balances four coins. Try the four-unit bar!"
+ },
+ {
+  "key": "crownFirst",
+  "line": "Woohoo! Swappy got his first crown!",
+  "spoken": "Woohoo! Swappy got his first crown!"
+ },
+ {
+  "key": "crownAnother",
+  "line": "Woohoo! Swappy got another crown!",
+  "spoken": "Woohoo! Swappy got another crown!"
+ },
+ {
+  "key": "l4a1",
+  "line": "Wait! This crown has three extra units beside it.",
+  "spoken": "Wait! This crown has three extra units beside it."
+ },
+ {
+  "key": "l4a2",
+  "line": "Together they balance 8 coins.",
+  "spoken": "Together they balance eight coins."
+ },
+ {
+  "key": "l4a3",
+  "line": "But Swappy needs to replace only the crown.",
+  "spoken": "But Swappy needs to replace only the crown."
+ },
+ {
+  "key": "l4a4",
+  "line": "How much does the crown weigh?",
+  "spoken": "How much does the crown weigh?"
+ },
+ {
+  "key": "l4a5",
+  "line": "Let's represent the crown's mass by x.",
+  "spoken": "Let's represent the crown's mass by x."
+ },
+ {
+  "key": "l4a6",
+  "line": "Together the crown and coins weigh x + 3 units.",
+  "spoken": "Together the crown and coins weigh x plus three units."
+ },
+ {
+  "key": "l4a7",
+  "line": "They balance 8 units on the other side.",
+  "spoken": "They balance eight units on the other side."
+ },
+ {
+  "key": "l4a8",
+  "line": "So, x + 3 = 8.",
+  "spoken": "So, x plus three equals eight."
+ },
+ {
+  "key": "l4c1",
+  "line": "Finding x will help Swappy choose the right gold bar.",
+  "spoken": "Finding x will help Swappy choose the right gold bar."
+ },
+ {
+  "key": "l4c2",
+  "line": "Here x represents the crown's mass.",
+  "spoken": "Here x represents the crown's mass."
+ },
+ {
+  "key": "l4c3",
+  "line": "A variable is a symbol that can represent different values.",
+  "spoken": "A variable is a symbol that can represent different values."
+ },
+ {
+  "key": "l4c4",
+  "line": "The values of 3 and 8 are fixed. They are constants.",
+  "spoken": "The values of three and eight are fixed. They are constants."
+ },
+ {
+  "key": "l4c5",
+  "line": "x + 3 represents the crown and three coins together.",
+  "spoken": "x plus three represents the crown and three coins together."
+ },
+ {
+  "key": "l4c6",
+  "line": "x + 3 is an algebraic expression.",
+  "spoken": "x plus three is an algebraic expression."
+ },
+ {
+  "key": "l4c7",
+  "line": "A statement that shows two expressions are equal is called an equation.",
+  "spoken": "A statement that shows two expressions are equal is called an equation."
+ },
+ {
+  "key": "l4c8",
+  "line": "The expression to the left of the equal sign is the left-hand side or LHS.",
+  "spoken": "The expression to the left of the equal sign is the left-hand side or L H S."
+ },
+ {
+  "key": "l4c9",
+  "line": "The expression to the right of the equal sign is the right-hand side or RHS.",
+  "spoken": "The expression to the right of the equal sign is the right-hand side or R H S."
+ },
+ {
+  "key": "l4c10",
+  "line": "Both sides are equal, even if we interchange them.",
+  "spoken": "Both sides are equal, even if we interchange them."
+ },
+ {
+  "key": "l4e1",
+  "line": "Now, let's identify a few equations.",
+  "spoken": "Now, let's identify a few equations."
+ },
+ {
+  "key": "l4eDrag",
+  "line": "Is each one an equation? Drag it into the correct box.",
+  "spoken": "Is each one an equation? Drag it into the correct box."
+ },
+ {
+  "key": "l4eYes",
+  "line": "It shows two expressions are equal.",
+  "spoken": "It shows two expressions are equal."
+ },
+ {
+  "key": "l4eNoEq",
+  "line": "It has no equal sign.",
+  "spoken": "It has no equal sign."
+ },
+ {
+  "key": "l4eIneq",
+  "line": "It is an inequality.",
+  "spoken": "It is an inequality."
+ },
+ {
+  "key": "l4eDone",
+  "line": "Well done! You spotted every equation.",
+  "spoken": "Well done! You spotted every equation."
+ },
+ {
+  "key": "l4g1",
+  "line": "Now, let's return to our original equation.",
+  "spoken": "Now, let's return to our original equation."
+ },
+ {
+  "key": "l4g3",
+  "line": "Choose a gold bar to swap for the crown.",
+  "spoken": "Choose a gold bar to swap for the crown."
+ },
+ {
+  "key": "checkLets",
+  "line": "Let's check the value you chose.",
+  "spoken": "Let's check the value you chose."
+ },
+ {
+  "key": "checkFindLhs",
+  "line": "Find the left-hand side.",
+  "spoken": "Find the left-hand side."
+ },
+ {
+  "key": "checkFindRhs",
+  "line": "Find the right-hand side.",
+  "spoken": "Find the right-hand side."
+ },
+ {
+  "key": "checkFindRhsNow",
+  "line": "Now find the right-hand side.",
+  "spoken": "Now find the right-hand side."
+ },
+ {
+  "key": "checkEqual",
+  "line": "Both sides are equal.",
+  "spoken": "Both sides are equal."
+ },
+ {
+  "key": "checkSolution",
+  "line": "The value of the variable that makes an equation true is its solution.",
+  "spoken": "The value of the variable that makes an equation true is its solution."
+ },
+ {
+  "key": "checkSwap",
+  "line": "Both sides are equal. Let's swap!",
+  "spoken": "Both sides are equal. Let's swap!"
+ },
+ {
+  "key": "checkNotEqual",
+  "line": "The sides are not equal. Try another gold bar.",
+  "spoken": "The sides are not equal. Try another gold bar."
+ },
+ {
+  "key": "l5a",
+  "line": "Two crowns of equal mass! Each weighs x units.",
+  "spoken": "Two crowns of equal mass! Each weighs x units."
+ },
+ {
+  "key": "l5Eq",
+  "line": "Since the balance is level, 2x + 3 = 15.",
+  "spoken": "Since the balance is level, two x plus three equals fifteen."
+ },
+ {
+  "key": "l5Give",
+  "line": "Choose a gold bar for each crown.",
+  "spoken": "Choose a gold bar for each crown."
+ },
+ {
+  "key": "l5Other",
+  "line": "One more crown! Give Swappy another 6-unit bar.",
+  "spoken": "One more crown! Give Swappy another six-unit bar."
+ },
+ {
+  "key": "l6a",
+  "line": "Another crown! Let's form its equation.",
+  "spoken": "Another crown! Let's form its equation."
+ },
+ {
+  "key": "pickEq",
+  "line": "Choose the equation that matches the balance.",
+  "spoken": "Choose the equation that matches the balance."
+ },
+ {
+  "key": "l6HelpL",
+  "line": "The left-hand side is x + 8.",
+  "spoken": "The left-hand side is x plus eight."
+ },
+ {
+  "key": "l6HelpR",
+  "line": "The right-hand side is 23.",
+  "spoken": "The right-hand side is twenty-three."
+ },
+ {
+  "key": "l6HelpEq",
+  "line": "Both sides are equal. So, x + 8 = 23.",
+  "spoken": "Both sides are equal. So, x plus eight equals twenty-three."
+ },
+ {
+  "key": "l6b",
+  "line": "This crown and an 8-unit bar together balance 23 units.",
+  "spoken": "This crown and an eight-unit bar together balance twenty-three units."
+ },
+ {
+  "key": "l6c",
+  "line": "We could try different values again. But that might take a while.",
+  "spoken": "We could try different values again. But that might take a while."
+ },
+ {
+  "key": "l6d",
+  "line": "Let's find the crown's mass directly.",
+  "spoken": "Let's find the crown's mass directly."
+ },
+ {
+  "key": "l6e",
+  "line": "First, split 23 into 8 and 15.",
+  "spoken": "First, split twenty-three into eight and fifteen."
+ },
+ {
+  "key": "l6f",
+  "line": "There are 8 units beside the crown. Let's see how we can remove them.",
+  "spoken": "There are eight units beside the crown. Let's see how we can remove them."
+ },
+ {
+  "key": "l6g",
+  "line": "To keep the balance level, we must remove 8 units from both sides.",
+  "spoken": "To keep the balance level, we must remove eight units from both sides."
+ },
+ {
+  "key": "l6h",
+  "line": "Remove 8 from both sides to keep the balance level.",
+  "spoken": "Remove eight from both sides to keep the balance level."
+ },
+ {
+  "key": "l6Other",
+  "line": "Now remove 8 from the other side.",
+  "spoken": "Now remove eight from the other side."
+ },
+ {
+  "key": "l6i",
+  "line": "Now the crown balances 15 units. So, x = 15.",
+  "spoken": "Now the crown balances fifteen units. So, x equals fifteen."
+ },
+ {
+  "key": "l6j",
+  "line": "Before Swappy swaps, let's check the answer in the original equation.",
+  "spoken": "Before Swappy swaps, let's check the answer in the original equation."
+ },
+ {
+  "key": "l6k",
+  "line": "Replace x with 15.",
+  "spoken": "Replace x with fifteen."
+ },
+ {
+  "key": "l6l",
+  "line": "15 plus 8 equals 23.",
+  "spoken": "fifteen plus eight equals twenty-three."
+ },
+ {
+  "key": "l6m",
+  "line": "Both sides equal 23. So, 15 is the solution.",
+  "spoken": "Both sides equal twenty-three. So, fifteen is the solution."
+ },
+ {
+  "key": "l6n",
+  "line": "The crown's mass is 15 units. Swappy can use the 15-unit bar!",
+  "spoken": "The crown's mass is fifteen units. Swappy can use the fifteen-unit bar!"
+ },
+ {
+  "key": "l6Give",
+  "line": "Give Swappy the 15-unit bar.",
+  "spoken": "Give Swappy the fifteen-unit bar."
+ },
+ {
+  "key": "l6o",
+  "line": "That works! Swappy collects the crown, and Cluster stays asleep.",
+  "spoken": "That works! Swappy collects the crown, and Cluster stays asleep."
+ },
+ {
+  "key": "l7a",
+  "line": "Two crowns this time!",
+  "spoken": "Two crowns this time!"
+ },
+ {
+  "key": "ourEq",
+  "line": "That's our equation!",
+  "spoken": "That's our equation!"
+ },
+ {
+  "key": "divideGroups",
+  "line": "Divide both sides into two equal groups.",
+  "spoken": "Divide both sides into two equal groups."
+ },
+ {
+  "key": "findEach",
+  "line": "Find the mass of each crown.",
+  "spoken": "Find the mass of each crown."
+ },
+ {
+  "key": "l7e",
+  "line": "Check before Swappy swaps.",
+  "spoken": "Check before Swappy swaps."
+ },
+ {
+  "key": "l7HelpL",
+  "line": "The left-hand side is 2x.",
+  "spoken": "The left-hand side is two x."
+ },
+ {
+  "key": "l7HelpR",
+  "line": "The right-hand side is 14.",
+  "spoken": "The right-hand side is fourteen."
+ },
+ {
+  "key": "l7HelpEq",
+  "line": "Both sides are equal. So, 2x = 14.",
+  "spoken": "Both sides are equal. So, two x equals fourteen."
+ },
+ {
+  "key": "l7Give",
+  "line": "Give Swappy a 7-unit bar.",
+  "spoken": "Give Swappy a seven-unit bar."
+ },
+ {
+  "key": "l7Other",
+  "line": "One more crown! Give Swappy another 7-unit bar.",
+  "spoken": "One more crown! Give Swappy another seven-unit bar."
+ },
+ {
+  "key": "l8a",
+  "line": "Two crowns and three extra units. Let's form the equation.",
+  "spoken": "Two crowns and three extra units. Let's form the equation."
+ },
+ {
+  "key": "l8b",
+  "line": "Drag 3 units off both sides.",
+  "spoken": "Drag three units off both sides."
+ },
+ {
+  "key": "l8bL",
+  "line": "Drag 3 coins off the left-hand side.",
+  "spoken": "Drag three coins off the left-hand side."
+ },
+ {
+  "key": "l8bR",
+  "line": "Now drag 3 coins off the right-hand side.",
+  "spoken": "Now drag three coins off the right-hand side."
+ },
+ {
+  "key": "l8c",
+  "line": "Two crowns balance 16 units.",
+  "spoken": "Two crowns balance sixteen units."
+ },
+ {
+  "key": "l8HelpL",
+  "line": "The left-hand side is 2x + 3.",
+  "spoken": "The left-hand side is two x plus three."
+ },
+ {
+  "key": "l8HelpR",
+  "line": "The right-hand side is 19.",
+  "spoken": "The right-hand side is nineteen."
+ },
+ {
+  "key": "l8HelpEq",
+  "line": "Both sides are equal. So, 2x + 3 = 19.",
+  "spoken": "Both sides are equal. So, two x plus three equals nineteen."
+ },
+ {
+  "key": "l8Give",
+  "line": "Give Swappy an 8-unit bar.",
+  "spoken": "Give Swappy an eight-unit bar."
+ },
+ {
+  "key": "l8Other",
+  "line": "One more crown! Give Swappy another 8-unit bar.",
+  "spoken": "One more crown! Give Swappy another eight-unit bar."
+ },
+ {
+  "key": "s1a",
+  "line": "Now, let's solve equations without using the balance.",
+  "spoken": "Now, let's solve equations without using the balance."
+ },
+ {
+  "key": "s1b",
+  "line": "Let's solve another equation.",
+  "spoken": "Let's solve another equation."
+ },
+ {
+  "key": "s1c",
+  "line": "Add 4 to both sides.",
+  "spoken": "Add four to both sides."
+ },
+ {
+  "key": "s1d",
+  "line": "Simplify both sides.",
+  "spoken": "Simplify both sides."
+ },
+ {
+  "key": "s2a",
+  "line": "Now let's try another way to solve this equation.",
+  "spoken": "Now let's try another way to solve this equation."
+ },
+ {
+  "key": "s2b",
+  "line": "Subtract 3 from both sides.",
+  "spoken": "Subtract three from both sides."
+ },
+ {
+  "key": "s2c",
+  "line": "Transposition is a shorter way to write the same operation.",
+  "spoken": "Transposition is a shorter way to write the same operation."
+ },
+ {
+  "key": "s2d",
+  "line": "This equivalent rearrangement is called transposition.",
+  "spoken": "This equivalent rearrangement is called transposition."
+ },
+ {
+  "key": "s2e",
+  "line": "Transpose multiplication as division.",
+  "spoken": "Transpose multiplication as division."
+ },
+ {
+  "key": "s2f",
+  "line": "So, x = 8.",
+  "spoken": "So, x equals eight."
+ },
+ {
+  "key": "s3a",
+  "line": "The inverse operation helps us isolate x.",
+  "spoken": "The inverse operation helps us isolate x."
+ },
+ {
+  "key": "s3Add",
+  "line": "Adding 4? Transpose it as subtracting 4.",
+  "spoken": "Adding four? Transpose it as subtracting four."
+ },
+ {
+  "key": "s3Sub",
+  "line": "Subtracting 4? Transpose it as adding 4.",
+  "spoken": "Subtracting four? Transpose it as adding four."
+ },
+ {
+  "key": "s3Mul",
+  "line": "Multiplying by 4? Transpose it as dividing by 4.",
+  "spoken": "Multiplying by four? Transpose it as dividing by four."
+ },
+ {
+  "key": "s3Div",
+  "line": "Dividing by 4? Transpose it as multiplying by 4.",
+  "spoken": "Dividing by four? Transpose it as multiplying by four."
+ },
+ {
+  "key": "pFind",
+  "line": "Find the value of x.",
+  "spoken": "Find the value of x."
+ },
+ {
+  "key": "pOp",
+  "line": "Choose the inverse operation.",
+  "spoken": "Choose the inverse operation."
+ },
+ {
+  "key": "pVal",
+  "line": "Now work it out.",
+  "spoken": "Now work it out."
+ },
+ {
+  "key": "pDone",
+  "line": "Great work! You solved them all!",
+  "spoken": "Great work! You solved them all!"
+ },
+ {
+  "key": "rTitle",
+  "line": "Two ways to solve an equation.",
+  "spoken": "Two ways to solve an equation."
+ },
+ {
+  "key": "rBalance",
+  "line": "With the balance, we subtract 6 from both sides.",
+  "spoken": "With the balance, we subtract six from both sides."
+ },
+ {
+  "key": "rTransp",
+  "line": "With transposition, + 6 moves across as − 6.",
+  "spoken": "With transposition, plus six moves across as minus six."
+ },
+ {
+  "key": "rBoth",
+  "line": "Both ways give x = 8.",
+  "spoken": "Both ways give x equals eight."
+ },
+ {
+  "key": "w0",
+  "line": "Equations can help us solve everyday problems too.",
+  "spoken": "Equations can help us solve everyday problems too."
+ },
+ {
+  "key": "w1a",
+  "line": "A box holds some pencils. Add 6 and there are 18. How many pencils were in the box?",
+  "spoken": "A box holds some pencils. Add six and there are eighteen. How many pencils were in the box?"
+ },
+ {
+  "key": "w1b",
+  "line": "Let x be the original number.",
+  "spoken": "Let x be the original number."
+ },
+ {
+  "key": "wForm",
+  "line": "Choose the expression that completes the equation.",
+  "spoken": "Choose the expression that completes the equation."
+ },
+ {
+  "key": "w1Help",
+  "line": "x pencils and 6 more make x + 6.",
+  "spoken": "x pencils and six more make x plus six."
+ },
+ {
+  "key": "w1c",
+  "line": "Find the original number of pencils.",
+  "spoken": "Find the original number of pencils."
+ },
+ {
+  "key": "w1Done",
+  "line": "So, there were 12 pencils in the box.",
+  "spoken": "So, there were twelve pencils in the box."
+ },
+ {
+  "key": "w2a",
+  "line": "Three identical notebooks cost ₹45 in total.",
+  "spoken": "Three identical notebooks cost forty-five rupees in total."
+ },
+ {
+  "key": "w2b",
+  "line": "What is the cost of one notebook? Let x be the cost in rupees.",
+  "spoken": "What is the cost of one notebook? Let x be the cost in rupees."
+ },
+ {
+  "key": "w2Help",
+  "line": "Three notebooks of x rupees each cost 3x.",
+  "spoken": "Three notebooks of x rupees each cost three x."
+ },
+ {
+  "key": "w2c",
+  "line": "Find the cost of one notebook.",
+  "spoken": "Find the cost of one notebook."
+ },
+ {
+  "key": "w2Done",
+  "line": "So, one notebook costs ₹15.",
+  "spoken": "So, one notebook costs fifteen rupees."
+ },
+ {
+  "key": "w3a",
+  "line": "Swappy earns 4 bonus points plus 3 points per task.",
+  "spoken": "Swappy earns four bonus points plus three points per task."
+ },
+ {
+  "key": "w3b",
+  "line": "His total is 25 points. How many tasks? Let x be the number of tasks.",
+  "spoken": "His total is twenty-five points. How many tasks? Let x be the number of tasks."
+ },
+ {
+  "key": "w3Help",
+  "line": "3 points for each of x tasks is 3x. Add 4 bonus points: 3x + 4.",
+  "spoken": "three points for each of x tasks is three x. Add four bonus points: three x plus four."
+ },
+ {
+  "key": "w3c",
+  "line": "Find how many tasks Swappy completed.",
+  "spoken": "Find how many tasks Swappy completed."
+ },
+ {
+  "key": "w3Done",
+  "line": "So, Swappy completed 7 tasks.",
+  "spoken": "So, Swappy completed seven tasks."
+ },
+ {
+  "key": "fin1",
+  "line": "Quest complete! All crowns collected!",
+  "spoken": "Quest complete! All crowns collected!"
+ }
+]

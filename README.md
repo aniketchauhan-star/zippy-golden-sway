@@ -1,0 +1,181 @@
+<div align="center">
+
+# 👑 Zippy's Golden Swap
+
+**Simple Equations: a voiced balance-scale adventure for Class 7.**
+
+<img src="assets/title/logo.webp" width="60%" alt="The game's title sign: a wooden board with leaves and golden lettering">
+
+</div>
+
+## About
+
+Zippy's Golden Swap teaches **simple equations** (forming them, solving them with the balance, then
+without it by transposition, and using them for word problems). It is built from **Zippy's Crown
+Quest**. It uses the same engine, art, animations and game logic, but follows the flow of the
+storyboard *Zippy's Golden Swap.pptx*, with the changes asked for in the design debrief of 2026-12-17
+(see "What changed from Crown Quest" below).
+
+Swappy, a small golden furry animal, swaps crowns off a balance scale for gold bars of the same mass.
+If the balance tips, the alarm wakes Cluster, the gorilla who guards the treasure. The scene is a
+moonlit night.
+
+## The quest, chapter by chapter
+
+| Chapter | Id | What the child does |
+|---|---|---|
+| Intro | `intro` | Meets Swappy and Cluster; sees what happens if the balance tips |
+| Levels 1–3 | `L1` `L2` `L3` | Counts the mass on the pans and drags the matching gold bar to Swappy |
+| Level 4 | `L4a` `L4c` `L4g` | The mystery crown, x + 3 = 8: labels its parts (variable, constant, expression, equation, LHS, RHS). Sees that both sides stay equal when they swap places (animated). Sorts cards into "Equation" and "Not an equation" by dragging. Chooses a bar, checks it and swaps |
+| Level 5 | `L5` | Forms 2x + 3 = 15: chooses the LHS, then the RHS, then a bar for each crown |
+| Level 6 | `L6` | Picks x + 8 = 23. Swappy thinks of trying values, then solves it directly: 23 splits into 8 + 15 and 8 is removed from both sides |
+| Level 7 | `L7` | Picks 2x = 14 and divides both sides into two equal groups |
+| Level 8 | `L8` | Picks 2x + 3 = 19, drags 3 coins off each side, then makes two equal groups |
+| Without the balance | `S1` `S2` `S3` | S1: "Add 4 to both sides" (x − 4 = 7). S2: the same step as transposition, the term hopping across the = with its sign changed (2x + 3 = 19). S3: the four inverse operations, a card worked in the centre, then put in its box |
+| Practice | `P` | "Find the value of x": five equations, a row at a time, by choosing the operation and the value |
+| Recap | `R` | One equation on top and two boxes below it, **Balance** and **Transposition**, solved both ways |
+| Word problems | `W1` `W2` `W3` | Pencils (x + 6 = 18), notebooks (3x = 45), points (3x + 4 = 25): choose the expression from a drop-down, then solve |
+| Finale | `finale` | "Quest complete! All crowns collected!" |
+
+Swappy collects 11 crowns in all, and the Word Treasure collects 8 words (variable, constant,
+expression, equation, LHS, RHS, solution, transposition).
+
+## What changed from Crown Quest
+
+From the storyboard and the design debrief of 2026-12-17:
+
+- **New flow** from the storyboard (above); Crown Quest's Level 9 is gone, and Levels 5–8 are new.
+- **New background:** a moonlit valley (2026-12-18): a big tree under its leaves, misty hills,
+  a cliff with a running waterfall and the full moon, and a stone floor. It is built from the
+  sheet of pieces `background ui .png` by `tools/make_moonlit.py` (run it again after changing
+  the sheet or the layout in it).
+- **New characters (2026-12-18):** Swappy, a small golden furry animal, hangs from the vine in
+  Zippy's place, and a lavender-blue gorilla named Cluster sleeps in Grumble's. Their sheets are in `art/swappy/`
+  and `art/gorilla/`, made with `docs/prompts/Swappy-Gorilla-Sprite-Prompts.md`.
+  `python3 tools/prepare_characters.py` cuts them into `assets/swappy/` and `assets/gorilla/` (it
+  needs numpy, scipy and Pillow); run it again after replacing a sheet, then re-measure the points in
+  `js/world.js` that its comments list. In the words and voice lines the hero is Swappy and the
+  gorilla is Cluster (both 2026-12-18). The code still calls them `zippy_*` and `grumble_*` (and keys
+  such as `nameZippy` and `nameGrumble`), and the game's title is still "Zippy's Golden Swap", as the
+  title sign says.
+- **New start screen (2026-12-18):** the designer's own: the jungle valley with its waterfall between
+  two stone pillars, Swappy on his vine, the golden scale on a mossy stone with the gold bar and the
+  crown on its pans, the gorilla leaning on his ledge, the title sign, and a green play button set in
+  the stone. Its pieces are on the sheet `start screen.png`; `python3 tools/make_start.py` cuts them
+  into `assets/title/` and puts each where the design has it (run it again after changing the sheet).
+  It opens like a film: Swappy swings in, the gold bar drops onto one pan and tips the scale, the crown
+  drops onto the other and the scale comes level (the golden swap), the gorilla rises and roars, the
+  sign slams in and the play button pops up. A tap skips it. The temple title and its "Simple
+  Equations" label are gone (the design has neither).
+- **New sounds and music (2026-12-18):** every sound is a natural recording, none made by AI or a
+  synthesiser. Swappy's sounds are real zoo animals (a baby kinkajou, tamarins, spider and vervet
+  monkeys). The gorilla roars with a real gorilla's roar and beats his chest with a real chest beat;
+  his snores, yawn and grumbles are a real sleeper and real men, because no free recording of a
+  gorilla doing those exists. Everything else is a real object or instrument (bars, coins, a bell,
+  wood, metal, marimba notes, a fanfare). Behind the game is a night recorded by a river (crickets,
+  frogs). The music, chosen for Class 8, is played by musicians: "Wonders" (Seth_Makes_Sounds) in
+  the intro, "Easy Going Music Loop" (Seth_Makes_Sounds) in the levels and "Winner" (SkibkaMusic)
+  at the end. Each piece streams and loops whole. All sources are Freesound CC0 (public domain).
+  `tools/make_sounds.py` lists every one; `python3 tools/make_sounds.py` remakes `assets/audio/`
+  (it needs ffmpeg, or `pip install imageio-ffmpeg`). The sounds made in code in `js/audio.js` play
+  only if a file can't.
+- **Word problems' pictures are photographs (2026-12-18):** real things, cut out of their photos,
+  no longer drawn in code. W1 has a wooden school pencil box with its lid shut (the ? is on the lid)
+  and six real pencils. W2 has a school exercise book, three times. W3 has a hand-sewn fabric star
+  for the bonus and a pad of sticky notes per task. `tools/make_word_pics.py` lists each photo's
+  source and author, fetches them into `art/word/` and cuts them into `assets/word/` (it needs
+  numpy, scipy and Pillow).
+- **Same animations and logic** as Crown Quest: the balance, the swap, hints, Cluster waking, the
+  equation written in step with the voice.
+- **Sides interchanged, animated:** "Both sides are equal, even if we interchange them" (Level 4).
+- **"Is it an equation?"** is an interactive sort (drag each card into its box), not Yes/No buttons.
+- **Forming the equation:** the LHS first, then the RHS (Level 5); the equation chosen from three
+  (Levels 6–8).
+- **Level 8 coin by coin:** 3 coins are dragged off both sides before the grouping.
+- **Solving without the balance, transposition with the sign change, and inverse operations**
+  (cards in the centre, then four boxes), as in S1–S3.
+- **Practice** asks "Find the value of x"; the **recap** shows the two ways side by side.
+- **Word problems** use drop-down choices, as in Crown Quest Part 2, and the quest ends with "Quest
+  complete, all crowns collected".
+
+## Run it
+
+- **Easiest:** double-click `index.html`. It runs straight from the folder, offline, with no install.
+- **From a local server:**
+
+  ```bash
+  python3 -m http.server 8000
+  ```
+
+  then open `http://localhost:8000`.
+- Phones and tablets must be held sideways. On a phone or tablet, Play fills the screen. On an
+  iPhone, use Add to Home Screen to open it full screen.
+
+| Shortcut | What it does |
+|---|---|
+| `index.html#L6` (or `?cp=L6`) | Start at a chapter: any id from the table above |
+| `?qa=1` | Show **Next** on every screen, for testing |
+| `?lan=hi` | Another language, once `locales/locales.json` has it |
+| Esc | Pause, with Music, Sound effects, Voice and Reduced motion switches |
+
+## Words and voice
+
+- **Every word is a key** in `locales/locales.json`, read through `T('key')`. Nothing is
+  hard-coded. After editing the JSON, run `python3 tools/gen_locales.py`. It checks the file and
+  writes `locales/locales.js`, the copy a browser reads when the game is opened from disk.
+- **Voice-over:** every spoken line is meant to be an MP3 from Aamir's TTS studio, in one voice
+  (Female Teacher (Standard)). The studio is refusing new clips for now ("Exceeded monthly Gemini
+  API spending cap"), so until it works again the device's own voice reads each line, a woman's
+  where the device has one. How to make the clips: [docs/VOICEOVER.md](docs/VOICEOVER.md).
+
+## Motion
+
+All motion animates only `transform` and `opacity`, and it is time-based. Things ease out as they
+arrive and ease in as they leave. With reduced motion (the device's setting, or Esc → Reduced
+motion) nothing loops, and things fade where they stand. Like Crown Quest Part 2, the game uses
+the browser's Web Animations (`CQ.anim`) and CSS, not GSAP: the engine was built on them.
+
+## Project structure
+
+```
+zippy golden sway/
+├── index.html            # page shell and script order
+├── styles.css            # Crown Quest's styles, with the fonts embedded
+├── golden.css            # the styles of what Golden Swap adds
+├── manifest.webmanifest  # full-screen, landscape install
+├── start screen.png      # the start screen's pieces (cut by tools/make_start.py)
+├── locales/              # locales.json (every word, by key) and its generated locales.js
+├── js/
+│   ├── content.js        # every level's numbers, choices and answers (words by key)
+│   ├── flow.js           # the story: the chapters in order, intro to finale
+│   ├── golden.js         # what Golden Swap adds: Choose boxes, the slate, S1–S3, P, R, W1–W3
+│   ├── engine.js         # stage scaling, animation, camera, dragging, pause, save
+│   ├── world.js          # the night scene, Swappy (zippy_*), Cluster (grumble_*), the balance, bars and coins
+│   ├── ui.js             # captions, hints, menu, screens list, thought clouds, the check panel
+│   ├── activities.js     # Level 4's words, the sort, the notebook, the finale
+│   ├── tiles.js          # draggable answer tiles
+│   ├── i18n.js           # T('key') and the language
+│   ├── audio.js / voice.js / vo_lines.js   # sound, voice playback, the clips' list
+│   └── main.js           # loading and the start screen (its opening, its idle life, Play)
+├── assets/               # WebP art, sounds, voice clips (assets/vo/en/)
+├── docs/                 # VOICEOVER.md; DESIGN-NOTES.md (Crown Quest's engine notes)
+└── tools/                # asset, locale and voice-over scripts
+```
+
+[docs/DESIGN-NOTES.md](docs/DESIGN-NOTES.md) holds Crown Quest's screen-by-screen notes. The engine
+parts (title screen, balance, camera, hints, pause, light mode) still apply; for the flow, see the
+chapter table above.
+
+## Credits
+
+- Design & development: **Aniket Chauhan**, UI/UX Designer & Developer
+- Storyboard review: Simran (design debrief, 2026-12-17)
+- Built on *Zippy's Crown Quest* (same team)
+- Sound effects, ambience and music: Freesound recordings, CC0 (public domain), each listed with
+  its author in `tools/make_sounds.py`; the music by Seth_Makes_Sounds and SkibkaMusic
+- Word problems' photographs, from Wikimedia Commons: exercise book by Sentulnase (CC BY-SA 4.0),
+  pencils by Henrik Abelsson (public domain), pencil box by Carnby (CC BY-SA 3.0), sticky-note pad
+  by Paul Williams (CC BY 2.0), fabric star by Friedrich Haag (CC BY-SA 4.0). The cut-outs in
+  `assets/word/` are shared under the same licences.
+- Fonts: Baloo 2 (SIL Open Font License) and Swifty Math for the x, based on Latin Modern Math
+  (GUST Font License, see `assets/fonts/GUST-FONT-LICENSE.txt`)
