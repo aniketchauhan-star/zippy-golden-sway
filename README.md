@@ -56,7 +56,10 @@ From the storyboard and the design debrief of 2026-12-17:
   and `art/gorilla/`, made with `docs/prompts/Swappy-Gorilla-Sprite-Prompts.md`.
   `python3 tools/prepare_characters.py` cuts them into `assets/swappy/` and `assets/gorilla/` (it
   needs numpy, scipy and Pillow); run it again after replacing a sheet, then re-measure the points in
-  `js/world.js` that its comments list. In the words and voice lines the hero is Swappy and the
+  `js/world.js` that its comments list. Since 2026-12-22 it also turns the gorilla's top hand round
+  in his sleep and wake sheets (`TURN_TOP_HAND`): as drawn, both hands under his chin came out of
+  his right arm and his left arm ended in no hand. Now the top hand comes out of his left arm, its
+  fingers curled under his chin. In the words and voice lines the hero is Swappy and the
   gorilla is Cluster (both 2026-12-18). The code still calls them `zippy_*` and `grumble_*` (and keys
   such as `nameZippy` and `nameGrumble`), and the game's title is still "Zippy's Golden Swap", as the
   title sign says.
