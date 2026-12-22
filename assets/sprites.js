@@ -21,6 +21,7 @@ window.IMAGES = {
   bar: { src: "assets/props/bar.webp", w: 559, h: 258 },
   coin: { src: "assets/props/coin.webp", w: 222, h: 220 },
   crown: { src: "assets/props/crown.webp", w: 414, h: 338 },
+  crownWorn: { src: "assets/props/crown-worn.webp", w: 414, h: 337, ax: 207.0, ay: 312.5 },
   brickStand: { src: "assets/props/brick-stand.webp", w: 726, h: 292 },
   startButton: { src: "assets/ui/start-button.webp", w: 560, h: 466 },
   bgSky: { src: "assets/bg/moonlit/01-sky.webp", w: 1920, h: 1080 },

@@ -710,9 +710,9 @@ body.checking .cp-side .op.br-c {
   color: var(--scene-rhs);
 }
 
-/* the crown Swappy wears in his rest pose (js/world.js, WORN): the pan's crown, on his head */
+/* the crown Swappy wears in his rest pose (js/world.js, WORN): the pan's crown made to sit on a head
+   (tools/make_worn_crown.py); placeWorn turns it round the middle of its band's bottom edge */
 .zippy-body .worn-crown {
   position: absolute;
-  transform-origin: 50% 100%;
   pointer-events: none;
 }

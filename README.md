@@ -121,6 +121,8 @@ From the storyboard and the design debrief of 2026-12-17:
 
 - Swappy wears his crown in his rest pose (no proud pose). He peeks out from behind the tree,
   head and body together.
+- The crown on his head sits down on it, between his ears, with no open rim showing under its
+  band and a soft shadow on his fur (`tools/make_worn_crown.py` makes it from the pan's crown).
 - The gorilla's roar says "CLUSTER!".
 - Levels 1–3: a wrong bar only says "Oops! The balance tipped. Try another bar."
 - Level 4: "They are constants." shows one Constant label joined to 3 and 8, and Variable fades.

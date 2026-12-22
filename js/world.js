@@ -562,8 +562,8 @@
   const LIANA = { scale: 0.48 }; // the vine's px -> the stage's (19 px wide: as thick, for his size, as on the start screen)
   // Measured from the top of his tail in source-art pixels (his tail is the same in every sheet): the
   // point in the arch of his tail that the vine turns round (out of sight behind the arch: the arch is
-  // 3-36 px down there), and a box round the inside of the tip of his tail, under the arch and above the
-  // crown he wears (WORN, whose top is lower than 70 px left of x 24, where the vine's right edge is).
+  // 3-36 px down there), and a box round the inside of the tip of his tail, under the arch. The crown he
+  // wears (WORN) is in front of the vine: its two right-hand balls come up to 65 px there.
   const GRIP_SRC = { x: 12, y: 20 };
   const TIP_SRC = [
     [14, 40],
@@ -632,10 +632,14 @@
   // Hanging still or talking with the crown on, he is in his own rest pose (his idle sheet: hands at his
   // chest, blinking) with the very crown from the pan on his head, sitting between his ears (review,
   // 2026-12-22: "Make it natural"; he hung with his hands on his hips, his crown sheet's frame 4, the
-  // drawn crown big over his head). For each frame of the idle sheet: the crown's bottom centre, its width
-  // and its tilt (degrees, clockwise), in the sheet's pixels. (Frame 6 is frame 7 with his eyes shut,
-  // frame 8 his talking frame: the head stands the same in all three.)
-  const WORN = { 6: [122, 146, 118, -5], 7: [122, 146, 118, -5], 8: [122, 146, 118, -5] };
+  // drawn crown big over his head). It is the pan's crown made to sit on a head (IMAGES.crownWorn, by
+  // tools/make_worn_crown.py: review, 2026-12-22, "Please fix this crown"; the pan's crown as it is showed
+  // its open rim, the inside of the crown, and looked stuck on in front of his forehead). Its band sits
+  // down on the top of his head, between his ears, its bottom edge on the fur above his face, and it
+  // leans with his head. For each frame of the idle sheet: where the middle of the band's bottom edge
+  // is, the crown's width and its tilt (degrees, clockwise), in the sheet's pixels. (Frame 6 is frame 7
+  // with his eyes shut, frame 8 his talking frame: the head stands the same in all three.)
+  const WORN = { 6: [124, 142, 112, -4], 7: [124, 142, 112, -4], 8: [124, 142, 112, -4] };
   // In frame 1 he lifts the crown up in both hands, and he holds the crown he has just won like that
   // until he puts it on. Its centre, width and tilt (degrees, clockwise) in the cut frame's pixels: the
   // crown he grabs from the pan flies there.
@@ -680,7 +684,7 @@
       this.sprite = new CQ.Sprite(this.body, "zippy-sprite", this.k);
       this.vine.front();
       this.heldEl = CQ.el("div", "held hidden", this.body);
-      this.wornEl = CQ.img("crown", "worn-crown hidden", this.body); // the crown on his head (WORN)
+      this.wornEl = CQ.img("crownWorn", "worn-crown hidden", this.body); // the crown on his head (WORN)
       this.held = null;
       this.wearing = false; // the crown he won is on his head (until the level ends)
       this.poseName = "";
@@ -919,10 +923,12 @@
       this.wornEl.classList.toggle("hidden", !g);
       if (!g) return;
       const S = window.SPRITES.zippy_hold;
-      const im = window.IMAGES.crown;
-      const w = g[2] * this.k;
-      const h = (w * im.h) / im.w;
-      CQ.box(this.wornEl, (g[0] - S.ax) * this.k - w / 2, (g[1] - S.ay) * this.k - h, w, h);
+      const im = window.IMAGES.crownWorn;
+      const s = (g[2] * this.k) / im.w; // the crown's px -> the stage's
+      const ax = im.ax * s;
+      const ay = im.ay * s;
+      CQ.box(this.wornEl, (g[0] - S.ax) * this.k - ax, (g[1] - S.ay) * this.k - ay, im.w * s, im.h * s);
+      this.wornEl.style.transformOrigin = `${ax}px ${ay}px`; // it leans round where it sits on his head
       this.wornEl.style.transform = `rotate(${g[3]}deg)`;
     }
     // He puts on (or loses) the crown he won: his poses use the crown sheet while it is on his head.
