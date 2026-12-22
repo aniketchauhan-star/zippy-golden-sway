@@ -1,6 +1,6 @@
 # Prompts: Swappy and the gorilla, the new characters
 
-Swappy (`swappy.png`, in the game folder) takes Zippy's place, and the gorilla (`gorilla.png`) takes Grumble's. These 13 prompts make every picture of them the game shows: 8 sprite sheets of Swappy, 3 of the gorilla and the 2 title pictures. Each sheet keeps the frame order of the old sheet it replaces, so the game's animations (`js/world.js`) still fit. Zippy's reach sheet has no prompt: Golden Swap never shows it.
+Swappy (`swappy.png`, in the game folder) takes Zippy's place, and the gorilla (`gorilla.png`) takes Grumble's. These 14 prompts make every picture of them the game shows: 8 sprite sheets of Swappy, 3 of the gorilla, the 2 title pictures and Swappy's big, sharp peek from behind the tree (no. 14, added 2026-12-22). Each sheet keeps the frame order of the old sheet it replaces, so the game's animations (`js/world.js`) still fit. Zippy's reach sheet has no prompt: Golden Swap never shows it.
 
 The same prompts, with Copy buttons and a tick for each one made: https://claude.ai/artifact/8ay3fw4fNCgVavswCd72ma
 
@@ -19,6 +19,7 @@ Make them in this order: Swappy's idle sheet first (the other hanging sheets att
 | `gorilla.png` | the game folder |
 | `crown.png` | docs/prompts/ref/ |
 | `gold-bar.png` | docs/prompts/ref/ |
+| `swappy-rest.png` | docs/prompts/ref/ (frame 7 of the idle sheet: his rest pose) |
 | `swappy idle.png` | your sheet from step 1 |
 | `swappy scared.png` | your sheet from step 5 |
 | `gorilla sleep.png` | your sheet from step 9 |
@@ -560,6 +561,48 @@ If something goes wrong (send in the same chat):
 
 - **He is on all fours, or turned sideways:**
   > He stands upright on his two legs and faces the viewer. Keep his look and his grumpy face.
+
+## The peek behind the tree: 1 picture
+
+### 14. Swappy peek: `art/swappy/swappy peek.png`
+
+After a wrong swap, and before each new level, Swappy leans out from behind the big tree to check on Cluster, then blinks twice. Until now the game used frame 7 of the idle sheet for this (frame 6 for the blink). That sheet holds 8 frames, so Swappy is only about 226 × 471 px in each one. On a laptop's sharp (Retina) screen the game draws him a little bigger than that, and it tilts him 27° as he leans out. Both soften the picture, so his face looked blurry (user, 2026-12-22). This picture has only 2 frames, so he can be drawn about twice as big, and the game will then shrink it instead of stretching it, which keeps it sharp. Draw no tree: the game hides him behind its own trunk.
+
+**Attach:** `swappy.png` (the game folder) and `swappy-rest.png` (docs/prompts/ref/)
+
+```
+Create ONE picture for a cartoon children's math game: two frames of Swappy, the game's hero, side by side. In the game he peeks out from behind a tree and blinks, shown big on screen, so this picture must be LARGE and SHARP.
+
+Swappy must be EXACTLY the character in the attached swappy.png: a small, cute golden-yellow furry animal with a big round head, big round ears with pink insides, big glossy dark-brown eyes with a white shine, a small round brown nose, a pale cream face around his eyes and muzzle, a pale cream tummy, brown hands and feet, and a long, thick, bushy golden tail. The same proportions, the same bold dark-brown outline and the same soft painted shading with fine fur texture. Do not redesign him, change his colours or turn him into a different animal.
+
+His pose, in both frames, is EXACTLY the pose in the attached swappy-rest.png: he hangs by his tail from a vine above him (do NOT draw the vine). His tail rises from the base of his back, up behind him on the viewer's left, to the top of the frame, and ends in one round, open curl, like the top of a question mark. The curl is the highest point: no ear or hand goes above it. His body hangs upright below his tail, head up. Both hands rest loosely together in front of his chest, and his legs dangle, relaxed, in the air. He faces the viewer, turned slightly to the viewer's right.
+
+The 2 frames, left to right:
+1. Smile: his eyes open, big and glossy with a white shine, looking at the viewer, with a warm closed-mouth smile.
+2. Blink: EXACTLY frame 1, with his eyes closed in happy curves. Nothing else changes: his head, ears, body, hands, legs, tail and smile stay exactly in the same place and at the same size, so frame 2 lies exactly on top of frame 1.
+
+Canvas and layout:
+- Wide landscape image, 1536 × 1024, with a fully transparent background (real alpha, not a drawn checkerboard). If transparency is not possible, use one flat, solid, pure magenta (#FF00FF) background with no gradient or texture.
+- 2 frames side by side: the left half (768 × 1024) and the right half (768 × 1024). One Swappy in each half, centred, at the same size and the same height in both.
+- Draw him as LARGE as possible: from the top of his tail curl down to his toes he fills almost the whole height of his half, about 900 px tall, with about 40 px of empty space around him. Nothing touches the edges or crosses into the other half.
+- Sharp and in focus everywhere: clean, crisp, bold dark-brown outlines, clearly drawn fur, crisp white shines in his eyes. No blur, no soft focus, no depth of field, no motion blur, no glow, no grain, no shadow.
+- Only Swappy: no tree, no vine, no ground, no background, no text, numbers, labels, frame borders, grid lines, sparkles or any other objects.
+
+Before you finish, check: 2 frames side by side; the same Swappy as in swappy.png, in the pose of swappy-rest.png; he fills almost the whole height of each half, about 900 px tall; his tail curl is at the same height in both frames, with nothing above it; frame 2 differs from frame 1 only in his closed eyes; everything is sharp; the background is transparent; nothing else is drawn.
+```
+
+If something goes wrong (send in the same chat):
+
+- **He is small, with lots of empty space round him:**
+  > Draw him much bigger: from the top of his tail curl to his toes he fills almost the whole height of his half, about 900 px tall, with about 40 px of space around him. Keep everything else the same.
+- **He looks soft or blurry:**
+  > Make the picture sharp and crisp: clean bold outlines, clearly drawn fur and crisp eye shines. No blur, soft focus or glow. Keep everything else the same.
+- **Frame 2 has moved, changed size or changed pose:**
+  > Make frame 2 an exact copy of frame 1, with only his eyes closed in happy curves: the same place, size, pose, tail and smile. Keep frame 1 as it is.
+- **He stands on the ground, or a tree or vine is drawn:**
+  > He hangs in the air from his tail, as in swappy-rest.png, with nothing else drawn: no tree, vine or ground. Keep everything else the same.
+
+**What happens next:** save it as `art/swappy/swappy peek.png` and tell Claude Code it is there. Claude cuts the 2 frames, lines them up on the tip of his tail, and makes the peek use them in place of the idle sheet's frames 7 and 6, at the same size on screen as now. The idle sheet itself stays as it is: Swappy hanging on his vine still uses it.
 
 ## Fixes for any sheet
 
