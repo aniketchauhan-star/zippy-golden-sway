@@ -1731,10 +1731,11 @@
    * ================================================================== */
   var VOICE_CFG = {
     narrator: { rate: 0.95, pitch: 1 }, // a woman's voice at its own pitch: shifted, it sounds less human
-    // Swappy (until his line has its clip): a little brighter than the narrator and no faster, so every word
-    // is clear. 2026-12-22, asked: Swappy "need a good voice so that user can listen properly"; at pitch 1.6
-    // and rate 1.05 the device voice squeaked and rushed his words.
-    zippy: { rate: 0.92, pitch: 1.2 },
+    // Swappy (until his line has its clip): a small animal's voice, higher than the narrator's but slower,
+    // so every word stays clear (his chirp before each line is in Zippy.say, js/world.js). 2026-12-22:
+    // first "need a good voice so that user can listen properly" (pitch 1.6 and rate 1.05 squeaked and
+    // rushed his words, so 1.2 / 0.92), then, at 1.2, "iska voice thda animal voice krna pdega".
+    zippy: { rate: 0.88, pitch: 1.45 },
     grumble: { rate: 0.8, pitch: 0.3 } // sleepy and low
   };
   var NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical/i;

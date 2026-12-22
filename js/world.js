@@ -1045,8 +1045,12 @@
       await this.home(480);
     }
     // Zippy says a line in his own voice, and only that: no speech bubble (review, 2026-11-07: "We can
-    // have it in VO only"). The bubble is only for when his voice can't be heard (voice switched off, no
-    // recording, or it didn't play), so the line isn't lost.
+    // have it in VO only"; again 2026-12-22 on "Phew! Good thing we checked!": "yh sirf VO mei rhene do").
+    // His voice is a recording, or the device voice while his line has none: either way, no bubble. The
+    // bubble is only for when his voice can't be heard (voice switched off, no voice on the device, or it
+    // didn't play), so the line isn't lost. He's an animal, so he chirps first (his own real kinkajou
+    // chirp) and the device voice speaks higher for him (VOICE_CFG.zippy in js/audio.js; asked
+    // 2026-12-22: "iska voice thda animal voice krna pdega").
     async say(text, opts) {
       opts = opts || {};
       if (CQ.grumble) await CQ.grumble.quiet(); // never over a snore: it ends first
@@ -1054,8 +1058,11 @@
       const talkPose = this.held ? "holdTalk" : "talk";
       if (!opts.keepPose) this.pose(talkPose);
       const bubble = () => CQ.bubble.show(text, () => this.center(), { who: "zippy" });
-      const voiced = CQ.audio.isEnabled("voice") && window.CQVoice && CQVoice.lookup(text);
+      const clip = window.CQVoice && CQVoice.lookup(text);
+      const voiced = CQ.audio.isEnabled("voice") && (clip || "speechSynthesis" in window);
       let owner = voiced ? null : bubble();
+      CQ.audio.play("zippy.catch"); // one short chirp (0.2 s), then the words
+      await CQ.sleep(220);
       const r = await CQ.audio.speak(CQ.speakable(text), { who: "zippy", line: text });
       if (!r || !r.spoken) {
         if (owner == null) owner = bubble();

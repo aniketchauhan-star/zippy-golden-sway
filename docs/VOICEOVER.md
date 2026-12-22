@@ -1,6 +1,6 @@
 # Voice-over
 
-Every line the game says (the caption bar's lines and Swappy's bubble) is meant to be one MP3 clip, made in
+Every line the game says (the caption bar's lines and Swappy's own line) is meant to be one MP3 clip, made in
 **one voice** in Aamir's TTS studio (CLAUDE.md). No other voice tool or voice is used.
 
 | | |
@@ -24,6 +24,11 @@ Indian accent, which is what children hear in class.
 owner's billing. Until it works again, the device's own voice reads every line (a
 woman's voice where the device has one), and the captions still show every word. When the studio works,
 make the clips with the steps below. Nothing else in the game needs to change.
+
+**Swappy's line (`zippyChecked`) must sound like an animal** (asked 2026-12-22: "iska voice thda animal
+voice krna pdega"). Until it has a clip, the device voice says it higher (pitch 1.45) and a little slower,
+after his own kinkajou chirp. The studio's clip will be the Female Teacher at her own pitch: before it ships,
+raise its pitch the same way (without speeding it up) and let the user hear it.
 
 ## Spoken forms
 

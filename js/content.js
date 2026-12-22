@@ -32,7 +32,8 @@ window.CONTENT = {
   // The narrator's lines (caption bar + voice) are keys in locales/locales.json: CQ.say("l4a1") shows and
   // says one, CQ.T("l4a1") reads it. They follow the storyboard "Zippy's Golden Swap" (Simple Equations).
 
-  // Zippy's own line (speech bubble + his voice), after a value that did not check out.
+  // Zippy's own line (his voice only, no speech bubble: Zippy.say in js/world.js), after a value that did
+  // not check out.
   zippy: {
     checked: T("zippyChecked"),
   },
