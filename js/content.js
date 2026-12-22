@@ -164,7 +164,7 @@ window.CONTENT = {
       n: 6, kind: "smart", crown: 15, leftBar: 8, rightBar: 23, bars: [15, 23, 31],
       eqChoices: ["x + 8 = 23", "8x = 23", "x = 8 + 23"],
       help: { lhs: "x + 8", rhs: "23" },
-      tries: [10, 12, 14],
+      tries: [{ v: 10, line: "l6Try10" }, { v: 12, line: "l6Try12" }], // tried on the balance (tryValues in js/flow.js)
       chips: { 15: { lhs: [22, 23, 24] }, 23: { lhs: [30, 31, 32] }, 31: { lhs: [38, 39, 40] } },
     },
     // 2x = 14: two crowns, divided into two equal groups
@@ -186,15 +186,15 @@ window.CONTENT = {
   },
 
   // Level 4's "Is this an equation?" (js/activities.js, activityEquations): each card is sorted into one of
-  // two boxes; a right drop says why (reason: a line key).
+  // two boxes; a right drop turns green with the chime, and nothing is said (review, 2026-12-22).
   sort: {
     yes: T("sortEq"),
     no: T("sortNotEq"),
     cards: [
-      { eq: "2x + 5 = 17", yes: true, reason: "l4eYes" },
-      { eq: "3x + 7", yes: false, reason: "l4eNoEq" },
-      { eq: "12 = 4 + y", yes: true, reason: "l4eYes" },
-      { eq: "x + 4 > 9", yes: false, reason: "l4eIneq" },
+      { eq: "2x + 5 = 17", yes: true },
+      { eq: "3x + 7", yes: false },
+      { eq: "12 = 4 + y", yes: true },
+      { eq: "x + 4 > 9", yes: false },
     ],
   },
 
@@ -251,33 +251,46 @@ window.CONTENT = {
   recap: { eq: "x ⟦+ 6⟧ = 14", balance: "x + 6 {{− 6}} = 14 {{− 6}}", transp: "x = 14 ⟦− 6⟧", hop: ["+ 6", "− 6"], x: 8 },
 
   /*
-   * Word problems. lines: the lines that tell the problem; form: the Choose box that completes "□ = total"
-   * (choices, the right one first in `expr`; help: the line said after a wrong choice); solve: the rows, as
-   * in practice; done: the line that ends it. pic: its picture (js/golden.js, wordPic).
+   * Word problems (the user's mockups, 2026-12-22). Each is told with its picture across the top of the
+   * slate; lines: the lines that tell it (the second ends "Let x be…": the picture's unknown turns into x);
+   * then "□ = total" under the picture, the expression chosen (expr, among choices; help: said after a
+   * wrong one). Then "Let's find the value of x.": eq, and x = □ (x, among values). Right at once: right
+   * ("Correct! …"). Wrong: "Oops! Let's do it together." and the steps (guide), each a line and a row of
+   * the working ({{…}}: what is done to both sides; strike: the two that cancel struck through first; ask:
+   * a row with a Choose box; drop: rows (by their place in the working) that go once it is answered); then
+   * "That's right!" and done. Both ways end on the picture, its unknown the answer. pic: js/golden.js,
+   * wordPic.
    */
   words: [
     {
       id: "W1", pic: "pencils", lines: ["w1a", "w1b"], total: 18, expr: "x + 6", choices: ["x + 6", "x − 6", "6x"], help: "w1Help",
-      find: "w1c", eq: "x + 6 = 18",
-      rows: [{ l: "x", r: "18 □ 6", op: "−", ops: ["+", "−", "×"] }, { l: "x", v: 12, choices: [3, 12, 24] }],
-      done: "w1Done",
+      eq: "x + 6 = 18", x: 12, values: [3, 12, 24], right: "w1Right", done: "w1Done",
+      guide: [
+        { line: "w1Sub", cue: "Subtract 6", row: "x + 6 {{− 6}} = 18 {{− 6}}" },
+        { line: "wSimplify", cue: "simplify", strike: true, row: "x = 18 − 6" },
+        { line: "pFind", ask: { l: "x", v: 12, choices: [3, 12, 24] } },
+      ],
     },
     {
       id: "W2", pic: "notebooks", lines: ["w2a", "w2b"], total: 45, expr: "3x", choices: ["3x", "x + 3", "x ÷ 3"], help: "w2Help",
-      find: "w2c", eq: "3x = 45",
-      rows: [{ l: "x", r: "45 □ 3", op: "÷", ops: ["−", "×", "÷"] }, { l: "x", v: 15, choices: [15, 42, 135] }],
-      done: "w2Done",
+      eq: "3x = 45", x: 15, values: [15, 42, 135], right: "w2Right", done: "w2Done",
+      guide: [
+        { line: "wDiv3", cue: "Divide", row: "3x {{÷ 3}} = 45 {{÷ 3}}" },
+        { line: "wSimplify", cue: "simplify", strike: true, row: "x = 45 ÷ 3" },
+        { line: "pFind", ask: { l: "x", v: 15, choices: [15, 42, 135] } },
+      ],
     },
     {
       id: "W3", pic: "points", lines: ["w3a", "w3b"], total: 25, expr: "3x + 4", choices: ["3x + 4", "4x + 3", "3x − 4"], help: "w3Help",
-      find: "w3c", eq: "3x + 4 = 25",
-      rows: [
-        { l: "3x", r: "25 □ 4", op: "−", ops: ["+", "−", "×"] },
-        { l: "3x", v: 21, choices: [21, 29, 100] },
-        { l: "x", r: "21 □ 3", op: "÷", ops: ["−", "×", "÷"] },
-        { l: "x", v: 7, choices: [7, 18, 63] },
+      eq: "3x + 4 = 25", x: 7, values: [7, 18, 63], right: "w3Right", done: "w3Done",
+      guide: [
+        { line: "w3Sub", cue: "Subtract 4", row: "3x + 4 {{− 4}} = 25 {{− 4}}" },
+        { line: "wSimplify", cue: "simplify", strike: true, row: "3x = 25 − 4" },
+        { line: "w3Find3x", ask: { l: "3x", v: 21, choices: [21, 29, 100] }, drop: [1, 2] },
+        { line: "wDiv3", cue: "Divide", row: "3x {{÷ 3}} = 21 {{÷ 3}}" },
+        { line: "wSimplify", cue: "simplify", strike: true, row: "x = 21 ÷ 3" },
+        { line: "pFind", ask: { l: "x", v: 7, choices: [7, 18, 63] } },
       ],
-      done: "w3Done",
     },
   ],
 

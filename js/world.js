@@ -247,51 +247,61 @@
   }
 
   // ================================================================== Zippy peeking from behind the tree
-  // After a wrong swap Zippy checks on Grumble: only his smiling head leans out from behind the trunk.
-  // A copy of his sprite sits in the background, behind the tree layer, with a soft oval mask around his
-  // head (the tail and body fade away); the trunk hides the rest.
+  // After a wrong swap Swappy checks on Cluster: he leans out from behind the trunk, all of him, his head
+  // and the curl of his tail out past the trunk's edge and the rest of him behind it (review, 2026-12-22:
+  // "Make his peeking natural. Right now his face seems cut off from the body"; until then only his head
+  // showed, in a soft oval mask, its chin fading into the sky). A copy of his sprite stands in the
+  // background, behind the tree layer, so the trunk hides what is behind it; he leans out from his feet,
+  // which stay behind the trunk's widening foot. In a box that starts just right of the stage's left edge,
+  // so nothing of him shows in the gap left of the trunk there.
   const PEEK = {
     frame: 7, // zippy_hold frame 7 (Swappy's rest pose, swappy idle.png): eyes open, smiling
+    foot: { x: 125, y: 455 }, // between his feet in that frame (sprite pixels): he leans out from there
     face: { x: 145, y: 188 }, // his face centre in that frame (sprite pixels): his nose is at 155, 192
-    mask: { x: 116, y: 168, rx: 120, ry: 96 }, // the oval kept around his head, ears and all (sprite pixels)
-    y: 412, // stage: where his face is
-    hidden: 16, // stage x of his face when he is fully behind the trunk (the rest of him past the stage's edge)
-    out: 165, // ...and when he leans out (the valley's trunk, 2026-12-18, has its right edge at x ~150 from
-    // y 330 to 480; the jungle's was at ~249, with hidden 115 and out 264)
+    y: 685, // stage: where his feet are, behind the trunk (its right edge is at x ~250 there, ~150 at his face)
+    hidden: -70, // stage x of his feet when he is all behind the trunk (or past the stage's edge)
+    out: 88, // ...and when he leans out
+    lean: 27, // how far he leans out (degrees)
+    left: 30, // stage x: nothing of him shows left of this
   };
   CQ.peek = {
     build(layer, before) {
       const k = L.ZIPPY.scale;
       const s = window.SPRITES.zippy_hold;
-      this.el = CQ.el("div", "zippy-peek hidden");
-      layer.insertBefore(this.el, before || null);
+      this.box = CQ.el("div", "zippy-peek-box");
+      layer.insertBefore(this.box, before || null);
+      CQ.box(this.box, PEEK.left, 0, CQ.W - PEEK.left, CQ.H);
+      this.el = CQ.el("div", "zippy-peek hidden", this.box);
       this.sprite = new CQ.Sprite(this.el, "peek-sprite", k);
       this.sprite.show("zippy_hold", PEEK.frame);
-      const m = PEEK.mask;
-      const mask = `radial-gradient(${m.rx * k}px ${m.ry * k}px at ${m.x * k}px ${m.y * k}px, #000 88%, transparent 100%)`;
-      Object.assign(this.sprite.el.style, { maskImage: mask, webkitMaskImage: mask, maskRepeat: "no-repeat", webkitMaskRepeat: "no-repeat" });
-      this.face = { x: (PEEK.face.x - s.ax) * k, y: (PEEK.face.y - s.ay) * k }; // from the sprite's anchor
-      this.el.style.transformOrigin = `${this.face.x}px ${this.face.y}px`;
+      this.foot = { x: (PEEK.foot.x - s.ax) * k, y: (PEEK.foot.y - s.ay) * k }; // from the sprite's anchor
+      this.face = { x: (PEEK.face.x - PEEK.foot.x) * k, y: (PEEK.face.y - PEEK.foot.y) * k }; // from his feet
+      this.el.style.transformOrigin = `${this.foot.x}px ${this.foot.y}px`;
+      this.at = { x: PEEK.hidden, tilt: 0 };
     },
     place(x, tilt) {
-      CQ.pos(this.el, x - this.face.x, PEEK.y - this.face.y);
-      this.el.style.transform = `rotate(${(tilt || 0).toFixed(2)}deg)`;
+      this.at = { x, tilt: tilt || 0 };
+      CQ.pos(this.el, x - PEEK.left - this.foot.x, PEEK.y - this.foot.y);
+      this.el.style.transform = `rotate(${this.at.tilt.toFixed(2)}deg)`;
     },
     // lean out from behind the trunk (smiling), and back again
     out(dur) {
       this.sprite.show("zippy_hold", PEEK.frame);
       this.place(PEEK.hidden, 0);
       this.el.classList.remove("hidden");
-      return CQ.tween(dur || 700, (k) => this.place(CQ.lerp(PEEK.hidden, PEEK.out, k), 10 * k), CQ.ease.out, "peek");
+      return CQ.tween(dur || 700, (k) => this.place(CQ.lerp(PEEK.hidden, PEEK.out, k), PEEK.lean * k), CQ.ease.out, "peek");
     },
     back(dur) {
-      return CQ.tween(dur || 380, (k) => this.place(CQ.lerp(PEEK.out, PEEK.hidden, k), 10 * (1 - k)), CQ.ease.in, "peek").then(() => this.hide());
+      return CQ.tween(dur || 380, (k) => this.place(CQ.lerp(PEEK.out, PEEK.hidden, k), PEEK.lean * (1 - k)), CQ.ease.in, "peek").then(() => this.hide());
     },
     hide() {
       if (this.el) this.el.classList.add("hidden");
     },
+    // where his face is (stage), leaning out
     center() {
-      return { x: PEEK.out, y: PEEK.y };
+      const t = (PEEK.lean * Math.PI) / 180;
+      const f = this.face;
+      return { x: PEEK.out + f.x * Math.cos(t) - f.y * Math.sin(t), y: PEEK.y + f.x * Math.sin(t) + f.y * Math.cos(t) };
     },
     // He blinks at Grumble, twice, with a funny "bwip-bwip" (asked 2026-11-09): frame 6 is frame 7 with
     // his eyes shut (in Swappy's sheet it lies exactly over frame 7, so it needs no nudge).
@@ -602,6 +612,13 @@
   // 7 laugh, 8 straighten it). Where it sits on his head, from the tip of his tail (sheet pixels):
   const CROWN_HEAD = { x: -3, y: 126 };
   const CROWN_POSE = { crownLift: 1, crownOn: 2, wow: 3, proud: 4 };
+  // Hanging still or talking with the crown on, he is in his own rest pose (his idle sheet: hands at his
+  // chest, blinking) with the very crown from the pan on his head, sitting between his ears (review,
+  // 2026-12-22: "Make it natural"; he hung with his hands on his hips, his crown sheet's frame 4, the
+  // drawn crown big over his head). For each frame of the idle sheet: the crown's bottom centre, its width
+  // and its tilt (degrees, clockwise), in the sheet's pixels. (Frame 6 is frame 7 with his eyes shut,
+  // frame 8 his talking frame: the head stands the same in all three.)
+  const WORN = { 6: [122, 146, 118, -5], 7: [122, 146, 118, -5], 8: [122, 146, 118, -5] };
   // In frame 1 he lifts the crown up in both hands, and he holds the crown he has just won like that
   // until he puts it on. Its centre, width and tilt (degrees, clockwise) in the cut frame's pixels: the
   // crown he grabs from the pan flies there.
@@ -646,11 +663,15 @@
       this.body = CQ.el("div", "zippy-body", this.rig);
       this.sprite = new CQ.Sprite(this.body, "zippy-sprite", this.k);
       this.heldEl = CQ.el("div", "held hidden", this.body);
+      this.wornEl = CQ.img("crown", "worn-crown hidden", this.body); // the crown on his head (WORN)
       this.held = null;
       this.wearing = false; // the crown he won is on his head (until the level ends)
       this.poseName = "";
       this.lastTap = 0;
-      this.sprite.onShow = () => this.placeHeld(); // what he holds follows his hands, frame by frame
+      this.sprite.onShow = () => {
+        this.placeHeld(); // what he holds follows his hands, frame by frame
+        this.placeWorn(); // and the crown he wears, his head
+      };
       this.pose("idle");
       CQ.ticker.add((dt) => this.update(dt));
       this.sprite.el.addEventListener("pointerdown", (e) => {
@@ -846,14 +867,16 @@
     crownPose(name) {
       const s = this.sprite;
       const C = "zippy_crown";
-      if (CROWN_POSE[name]) return s.show(C, CROWN_POSE[name]);
+      if (CROWN_POSE[name] && name !== "proud") return s.show(C, CROWN_POSE[name]);
       switch (name) {
         case "idle":
         case "hold":
-          return s.play(C, [4, 4, 4, 8, 4, 4], [900, 900, 900, 700, 900, 900], { loop: true }); // proud, now and then he straightens it
+        case "proud":
+          // his own rest pose, the crown on his head (WORN): blinking now and then
+          return s.play("zippy_hold", [7, 7, 7, 6, 7, 7, 7, 7], [650, 650, 650, 140, 650, 650, 650, 650], { loop: true });
         case "talk":
         case "holdTalk":
-          return s.play(C, [6, 4], 320, { loop: true });
+          return s.play("zippy_hold", [8, 7], 170, { loop: true });
         case "laugh":
           return s.play(C, [7, 5, 7, 6], 230, { loop: true });
         case "celebrate":
@@ -865,14 +888,28 @@
         case "ooh":
           return s.show(C, 3);
         default:
-          return s.show(C, 4);
+          return this.crownPose("idle");
       }
+    }
+    // The crown on his head while his idle sheet is on show (WORN), hidden otherwise (his crown sheet
+    // draws its own).
+    placeWorn() {
+      const g = this.wearing && this.sprite.sheet === "zippy_hold" && WORN[this.sprite.frame];
+      this.wornEl.classList.toggle("hidden", !g);
+      if (!g) return;
+      const S = window.SPRITES.zippy_hold;
+      const im = window.IMAGES.crown;
+      const w = g[2] * this.k;
+      const h = (w * im.h) / im.w;
+      CQ.box(this.wornEl, (g[0] - S.ax) * this.k - w / 2, (g[1] - S.ay) * this.k - h, w, h);
+      this.wornEl.style.transform = `rotate(${g[3]}deg)`;
     }
     // He puts on (or loses) the crown he won: his poses use the crown sheet while it is on his head.
     wear(on) {
       this.wearing = !!on;
       if (on) this.setHeld(null);
       this.pose(this.poseName || "idle");
+      this.placeWorn();
     }
     // The crown in his hands on the stage (its centre, width and tilt): lifted up in both hands (crown
     // sheet), or clutched in fright (the scared crown sheet's first frame).
@@ -889,7 +926,9 @@
     // Where the crown on his head is now (world), for its sparkle.
     headPoint() {
       const P = this.P;
-      const o = { x: CROWN_HEAD.x * this.k, y: CROWN_HEAD.y * this.k };
+      const g = this.sprite.sheet === "zippy_hold" && WORN[this.sprite.frame];
+      const S = window.SPRITES.zippy_hold;
+      const o = g ? { x: (g[0] - S.ax) * this.k, y: (g[1] - 30 - S.ay) * this.k } : { x: CROWN_HEAD.x * this.k, y: CROWN_HEAD.y * this.k };
       const a = -(this.theta + this.sway) * this.tilt * deg;
       return { x: P.x + o.x * Math.cos(a) - o.y * Math.sin(a), y: P.y + o.x * Math.sin(a) + o.y * Math.cos(a) };
     }
@@ -1130,6 +1169,7 @@
       this.theta = 0;
       this.tilt = TILT;
       this.wearing = false;
+      this.wornEl.classList.add("hidden");
       this.len = this.baseLen;
       this.swayAmp = 2.2;
       this.setHeld(null);
@@ -1671,7 +1711,12 @@
         const coins = list.filter((it) => it.type === "coin");
         const mainW = main.reduce((w, m) => w + m.w, 0) + Math.max(0, main.length - 1) * CG;
         const gap = main.length && coins.length ? GAP : 0;
-        const per = grouped && coins.length > 2 ? Math.ceil(coins.length / 2) : 0;
+        // in a group, two rows if they fit, otherwise as many to a row as fit beside each other in the
+        // group's half of the plate (Level 8's 16 coins: two stacks of 2 × 4, the 4 × 4 block cut in two;
+        // in two rows of 4 they ran far past the plate's rims: review, 2026-12-22, "The coins are not on the
+        // balance")
+        const fit = Math.max(1, Math.floor((avail - mainW - gap - L.COIN_W) / BAL.COIN_TOUCH) + 1);
+        const per = grouped && coins.length > 2 ? Math.min(Math.ceil(coins.length / 2), fit) : 0;
         const grid = coinRows(coins.length, avail - mainW - gap, per);
         const h = Math.max(grid.h, ...main.map((m) => m.h), 0);
         return { main, coins, mainW, gap, grid, w: mainW + gap + grid.w, h };
@@ -1855,8 +1900,90 @@
         [plate, ...this.items[side].map((it) => it.el)].forEach((el) => el && el.classList.toggle(cls, on !== false));
       });
     }
+    // The two pans' things change places, each lot keeping how it lies (Level 4's "Both sides are equal,
+    // even if we interchange them.", as x + 3 = 8 turns round to 8 = x + 3 beside it: review, 2026-12-22,
+    // "we can interchange the balance LHS and RHS as well with the equation"). The left pan's things go
+    // over in a high arc, the right pan's under them in a low one, both in front of the post, each lot
+    // keeping its glow (its plate's too). Called again, they go back. instant: at once (a jump, the
+    // screen closing). The sides weigh the same, so the beam stays level. Resolves when they have landed.
+    swapPans(instant, ms) {
+      this.landSwap();
+      const other = { left: "right", right: "left" };
+      const from = { left: this.items.left, right: this.items.right };
+      const ends = { left: { ...this.localEnds.left }, right: { ...this.localEnds.right } };
+      this.items = { left: from.right, right: from.left }; // (what is asked of the balance from now on is right)
+      this.swapped = !this.swapped;
+      const plate = (sd) => this.sides[sd].g.querySelector(".bal-plate");
+      ["glow-lhs", "glow-rhs"].forEach((cls) => {
+        const was = { left: plate("left").classList.contains(cls), right: plate("right").classList.contains(cls) };
+        plate("left").classList.toggle(cls, was.right);
+        plate("right").classList.toggle(cls, was.left);
+      });
+      const fly = CQ.el("div", "bal-fly", this.rig);
+      const run = {
+        land: () => {
+          if (this.swapping !== run) return;
+          this.swapping = null;
+          ["left", "right"].forEach((sd) =>
+            from[sd].forEach((it) => {
+              this.sides[other[sd]].items.appendChild(it.el);
+              CQ.box(it.el, it.x - it.w / 2, it.y - it.h);
+            })
+          );
+          fly.remove();
+        },
+      };
+      this.swapping = run;
+      if (instant) {
+        run.land();
+        return Promise.resolve();
+      }
+      const reduced = CQ.motion.reduced;
+      const dur = ms || (reduced ? 600 : 1100);
+      const flights = [];
+      ["left", "right"].forEach((sd) => {
+        const a = ends[sd];
+        const b = ends[other[sd]];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const arc = sd === "left" ? -190 : 50; // (over, and under it)
+        from[sd].forEach((it) => {
+          fly.appendChild(it.el);
+          CQ.box(it.el, a.x + it.x - it.w / 2, a.y + BAL.ITEMS_Y + it.y - it.h);
+          let kf;
+          if (reduced)
+            kf = [
+              { opacity: 1, translate: "0px 0px" },
+              { opacity: 0, translate: "0px 0px", offset: 0.5 },
+              { opacity: 0, translate: `${dx}px ${dy}px`, offset: 0.5 },
+              { opacity: 1, translate: `${dx}px ${dy}px` },
+            ];
+          else {
+            kf = [];
+            for (let i = 0; i <= 16; i++) {
+              const t = i / 16;
+              const e = CQ.ease.inOut(t);
+              kf.push({ translate: `${dx * e}px ${dy * e + arc * 4 * t * (1 - t)}px` });
+            }
+          }
+          flights.push(CQ.anim(it.el, kf, { duration: dur, easing: "linear", keep: false, essential: true }));
+        });
+      });
+      return Promise.all(flights).then(() => run.land());
+    }
+    // A swap of the pans on its way lands at once.
+    landSwap() {
+      if (this.swapping) this.swapping.land();
+    }
+    // The pans' things back where they began (the formula screen moving on, closing, a jump).
+    unswap(animated) {
+      if (!this.swapped) return Promise.resolve();
+      return this.swapPans(!animated);
+    }
     // Set up a whole level instantly and level the beam.
     setup(cfg) {
+      this.landSwap();
+      this.swapped = false;
       this.crownMass = cfg.crown;
       this.itemK = cfg.itemScale || 1;
       this.p2 = !!cfg.pans; // (laid out by layoutP2)

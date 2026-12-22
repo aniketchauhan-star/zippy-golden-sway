@@ -2085,7 +2085,10 @@
       // "Please don't do this like this… in all game").
       this.lhs.className = "cp-side lhs";
       this.rhs.className = "cp-side rhs";
-      this.lhs.innerHTML = `<span class="lab"><span class="ln">${U.lhs}</span><span class="op e0">=</span><span class="ex">${k > 1 ? `<span class="op"><span class="cn">${k}</span> ×</span>` : ""}<span class="xslot"><i class="v">x</i></span>${a ? `<span class="op">+ <span class="cn">${a}</span></span>` : ""}</span></span><span class="op e1">=</span><span class="rest"><span class="eqv"><button type="button" class="blank" data-k="lhs" aria-label="${U.lhsValue}">?</button></span></span>`;
+      // (2 × 6) + 3: a product with a number added to it is bracketed, each bracket written in as a piece of
+      // its own (review, 2026-12-22: "Add brackets wherever required")
+      const br = k > 1 && a;
+      this.lhs.innerHTML = `<span class="lab"><span class="ln">${U.lhs}</span><span class="op e0">=</span><span class="ex">${br ? `<span class="op br-o">(</span>` : ""}${k > 1 ? `<span class="op"><span class="cn">${k}</span> ×</span>` : ""}<span class="xslot"><i class="v">x</i></span>${br ? `<span class="op br-c">)</span>` : ""}${a ? `<span class="op">+ <span class="cn">${a}</span></span>` : ""}</span></span><span class="op e1">=</span><span class="rest"><span class="eqv"><button type="button" class="blank" data-k="lhs" aria-label="${U.lhsValue}">?</button></span></span>`;
       this.rhs.innerHTML = eq.rhsGiven
         ? `<span class="lab"><span class="ln">${U.rhs}</span></span><span class="op e1">=</span><span class="rest"><span class="ex"><span class="op">${CQ.num(eq.b)}</span></span></span>`
         : `<span class="lab"><span class="ln">${U.rhs}</span></span><span class="op e1">=</span><span class="rest"><span class="eqv"><button type="button" class="blank" data-k="rhs" aria-label="${U.rhsValue}">?</button></span></span>`;

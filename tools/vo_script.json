@@ -55,29 +55,9 @@
   "spoken": "One more crown! Cluster's still asleep!"
  },
  {
-  "key": "tooLight",
-  "line": "Oops! Too light! Try a heavier bar.",
-  "spoken": "Oops! Too light! Try a heavier bar."
- },
- {
-  "key": "tooHeavy",
-  "line": "Oops! Too heavy! Try a lighter bar.",
-  "spoken": "Oops! Too heavy! Try a lighter bar."
- },
- {
-  "key": "swapHint5",
-  "line": "The crown balances 5 coins. Try the 5-unit bar!",
-  "spoken": "The crown balances five coins. Try the five-unit bar!"
- },
- {
-  "key": "swapHint7",
-  "line": "The crown balances 7 coins. Try the 7-unit bar!",
-  "spoken": "The crown balances seven coins. Try the seven-unit bar!"
- },
- {
-  "key": "swapHint4",
-  "line": "The crown balances 4 coins. Try the 4-unit bar!",
-  "spoken": "The crown balances four coins. Try the four-unit bar!"
+  "key": "tryAnother",
+  "line": "Oops! The balance tipped. Try another bar.",
+  "spoken": "Oops! The balance tipped. Try another bar."
  },
  {
   "key": "crownFirst",
@@ -190,21 +170,6 @@
   "spoken": "Is each one an equation? Drag it into the correct box."
  },
  {
-  "key": "l4eYes",
-  "line": "It shows two expressions are equal.",
-  "spoken": "It shows two expressions are equal."
- },
- {
-  "key": "l4eNoEq",
-  "line": "It has no equal sign.",
-  "spoken": "It has no equal sign."
- },
- {
-  "key": "l4eIneq",
-  "line": "It is an inequality.",
-  "spoken": "It is an inequality."
- },
- {
   "key": "l4eDone",
   "line": "Well done! You spotted every equation.",
   "spoken": "Well done! You spotted every equation."
@@ -253,6 +218,51 @@
   "key": "checkSwap",
   "line": "Both sides are equal. Let's swap!",
   "spoken": "Both sides are equal. Let's swap!"
+ },
+ {
+  "key": "checkLhs23",
+  "line": "The left-hand side is 23.",
+  "spoken": "The left-hand side is twenty-three."
+ },
+ {
+  "key": "checkRhs23",
+  "line": "The right-hand side is 23.",
+  "spoken": "The right-hand side is twenty-three."
+ },
+ {
+  "key": "checkSol15",
+  "line": "So, x = 15 is the solution.",
+  "spoken": "So, x equals fifteen is the solution."
+ },
+ {
+  "key": "checkLhs14",
+  "line": "The left-hand side is 14.",
+  "spoken": "The left-hand side is fourteen."
+ },
+ {
+  "key": "checkRhs14",
+  "line": "The right-hand side is 14.",
+  "spoken": "The right-hand side is fourteen."
+ },
+ {
+  "key": "checkSol7",
+  "line": "So, x = 7 is the solution.",
+  "spoken": "So, x equals seven is the solution."
+ },
+ {
+  "key": "checkLhs19",
+  "line": "The left-hand side is 19.",
+  "spoken": "The left-hand side is nineteen."
+ },
+ {
+  "key": "checkRhs19",
+  "line": "The right-hand side is 19.",
+  "spoken": "The right-hand side is nineteen."
+ },
+ {
+  "key": "checkSol8",
+  "line": "So, x = 8 is the solution.",
+  "spoken": "So, x equals eight is the solution."
  },
  {
   "key": "checkNotEqual",
@@ -310,6 +320,16 @@
   "spoken": "This crown and an eight-unit bar together balance twenty-three units."
  },
  {
+  "key": "l6Try10",
+  "line": "Let's try x = 10.",
+  "spoken": "Let's try x equals ten."
+ },
+ {
+  "key": "l6Try12",
+  "line": "How about x = 12?",
+  "spoken": "How about x equals twelve?"
+ },
+ {
   "key": "l6c",
   "line": "We could try different values again. But that might take a while.",
   "spoken": "We could try different values again. But that might take a while."
@@ -326,8 +346,8 @@
  },
  {
   "key": "l6f",
-  "line": "There are 8 units beside the crown. Let's see how we can remove them.",
-  "spoken": "There are eight units beside the crown. Let's see how we can remove them."
+  "line": "There are 8 units beside the crown.",
+  "spoken": "There are eight units beside the crown."
  },
  {
   "key": "l6g",
@@ -358,16 +378,6 @@
   "key": "l6k",
   "line": "Replace x with 15.",
   "spoken": "Replace x with fifteen."
- },
- {
-  "key": "l6l",
-  "line": "15 plus 8 equals 23.",
-  "spoken": "fifteen plus eight equals twenty-three."
- },
- {
-  "key": "l6m",
-  "line": "Both sides equal 23. So, 15 is the solution.",
-  "spoken": "Both sides equal twenty-three. So, fifteen is the solution."
  },
  {
   "key": "l6n",
@@ -441,18 +451,18 @@
  },
  {
   "key": "l8b",
-  "line": "Drag 3 units off both sides.",
-  "spoken": "Drag three units off both sides."
+  "line": "Take 3 units off both sides.",
+  "spoken": "Take three units off both sides."
  },
  {
   "key": "l8bL",
-  "line": "Drag 3 coins off the left-hand side.",
-  "spoken": "Drag three coins off the left-hand side."
+  "line": "Tap 3 coins to take them off the left-hand side.",
+  "spoken": "Tap three coins to take them off the left-hand side."
  },
  {
   "key": "l8bR",
-  "line": "Now drag 3 coins off the right-hand side.",
-  "spoken": "Now drag three coins off the right-hand side."
+  "line": "Now tap 3 coins to take them off the right-hand side.",
+  "spoken": "Now tap three coins to take them off the right-hand side."
  },
  {
   "key": "l8c",
@@ -611,8 +621,8 @@
  },
  {
   "key": "w1b",
-  "line": "Let x be the original number.",
-  "spoken": "Let x be the original number."
+  "line": "Let x be the original number of pencils.",
+  "spoken": "Let x be the original number of pencils."
  },
  {
   "key": "wForm",
@@ -625,14 +635,39 @@
   "spoken": "x pencils and six more make x plus six."
  },
  {
-  "key": "w1c",
-  "line": "Find the original number of pencils.",
-  "spoken": "Find the original number of pencils."
+  "key": "wFind",
+  "line": "Let's find the value of x.",
+  "spoken": "Let's find the value of x."
+ },
+ {
+  "key": "w1Right",
+  "line": "Correct! There were 12 pencils in the box.",
+  "spoken": "Correct! There were twelve pencils in the box."
+ },
+ {
+  "key": "wOops",
+  "line": "Oops! Let's do it together.",
+  "spoken": "Oops! Let's do it together."
+ },
+ {
+  "key": "w1Sub",
+  "line": "Subtract 6 from both sides.",
+  "spoken": "Subtract six from both sides."
+ },
+ {
+  "key": "wSimplify",
+  "line": "Let's simplify the left-hand side.",
+  "spoken": "Let's simplify the left-hand side."
+ },
+ {
+  "key": "wRight",
+  "line": "That's right!",
+  "spoken": "That's right!"
  },
  {
   "key": "w1Done",
-  "line": "So, there were 12 pencils in the box.",
-  "spoken": "So, there were twelve pencils in the box."
+  "line": "There were 12 pencils in the box.",
+  "spoken": "There were twelve pencils in the box."
  },
  {
   "key": "w2a",
@@ -650,14 +685,19 @@
   "spoken": "Three notebooks of x rupees each cost three x."
  },
  {
-  "key": "w2c",
-  "line": "Find the cost of one notebook.",
-  "spoken": "Find the cost of one notebook."
+  "key": "w2Right",
+  "line": "Correct! One notebook costs ₹15.",
+  "spoken": "Correct! One notebook costs fifteen rupees."
+ },
+ {
+  "key": "wDiv3",
+  "line": "Divide both sides by 3.",
+  "spoken": "Divide both sides by three."
  },
  {
   "key": "w2Done",
-  "line": "So, one notebook costs ₹15.",
-  "spoken": "So, one notebook costs fifteen rupees."
+  "line": "One notebook costs ₹15.",
+  "spoken": "One notebook costs fifteen rupees."
  },
  {
   "key": "w3a",
@@ -675,14 +715,24 @@
   "spoken": "three points for each of x tasks is three x. Add four bonus points: three x plus four."
  },
  {
-  "key": "w3c",
-  "line": "Find how many tasks Swappy completed.",
-  "spoken": "Find how many tasks Swappy completed."
+  "key": "w3Right",
+  "line": "Correct! Swappy completed 7 tasks.",
+  "spoken": "Correct! Swappy completed seven tasks."
+ },
+ {
+  "key": "w3Sub",
+  "line": "Subtract 4 from both sides.",
+  "spoken": "Subtract four from both sides."
+ },
+ {
+  "key": "w3Find3x",
+  "line": "Find the value of 3x.",
+  "spoken": "Find the value of three x."
  },
  {
   "key": "w3Done",
-  "line": "So, Swappy completed 7 tasks.",
-  "spoken": "So, Swappy completed seven tasks."
+  "line": "Swappy completed 7 tasks.",
+  "spoken": "Swappy completed seven tasks."
  },
  {
   "key": "fin1",

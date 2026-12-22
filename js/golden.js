@@ -9,7 +9,7 @@
  *   CQ.boardAsk   a row of the balance's working (CQ.eqBoard) with a Choose box in it (Levels 5–8).
  *   CQ.slate      the working with no balance behind it, on the dark (Crown Quest's practice board): rows
  *       written in by hand, Choose boxes, the two that cancel struck through, a term hopping across the =
- *       (transposition), a picture beside the working (the word problems).
+ *       (transposition), a picture over the working (the word problems).
  *   CQ.golden     the screens made of it: S1 (without the balance), S2 (transposition), S3 (inverse
  *       operations), P (practice), R (two ways to solve an equation), W1–W3 (word problems).
  *
@@ -289,7 +289,9 @@
       return row;
     }
     // A row with a Choose box in its □'s place (CQ.choose): written in, the box popping in as it ends, and
-    // the child picks until right. o: { cls, onMiss, work }. Resolves with the row (the answer in it).
+    // the child picks until right. o: { cls, onMiss, work, stopOnMiss (a wrong pick ends it: the row comes
+    // back with missed set, its box still empty; the word problems then solve it together) }. Resolves with
+    // the row (the answer in it).
     async ask(text, options, answer, o) {
       o = o || {};
       const row = makeRow(text, o.cls);
@@ -309,7 +311,22 @@
       blank.style.visibility = "";
       CQ.audio.play("ui.pop", { volume: 0.6 });
       CQ.anim(blank, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1)" }], { duration: 300, easing: CQ.EASE.back, keep: false });
-      await R.when(CQ.choose(blank, options, answer, { within: () => this.within(), onMiss: o.onMiss, cells: () => this.parts() }).promise);
+      let stopped = false;
+      const ch = CQ.choose(blank, options, answer, {
+        within: () => this.within(),
+        onMiss: o.stopOnMiss
+          ? () => {
+              stopped = true;
+              ch.cancel();
+            }
+          : o.onMiss,
+        cells: () => this.parts(),
+      });
+      await R.when(ch.promise);
+      if (stopped) {
+        row.missed = true;
+        return row;
+      }
       row.text = text.replace("□", key(answer));
       await R.wait(GLIDE);
       return row;
@@ -345,16 +362,37 @@
         await R.when(Promise.all(all.map((e) => CQ.anim(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: CQ.EASE.in, essential: true }))));
         all.forEach((e) => e.remove());
       }
-      this.board.classList.remove("with-pic", "no-ask", "ways-on");
+      this.board.classList.remove("pic-top", "words", "no-ask", "ways-on");
       await R.wait(150);
     }
     // The two that cancel in a step on both sides struck through (Crown Quest's practice: one line through
-    // "− 4 + 4" on the left side), and they fade back.
+    // "− 4 + 4" on the left side), and they fade back. A division (3x ÷ 3): a line through the 3 of 3x and
+    // one through ÷ 3.
     async strike(row) {
       const cell = row && row.cells && row.cells[0];
       const both = cell && cell.querySelector(".both");
-      if (!both || !/^[+−-]/.test(both.textContent.trim())) return;
+      if (!both) return;
       const chars = [...cell.querySelectorAll(".wch")].filter((c) => !both.contains(c) && c.compareDocumentPosition(both) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (/^÷/.test(both.textContent.trim())) {
+        const x = chars.findIndex((c) => c.textContent === "x" && c.closest(".v"));
+        let k = x;
+        while (k > 0 && /\d/.test(chars[k - 1].textContent)) k--;
+        if (x < 1 || k === x) return; // (no number before x)
+        const coef = chars.slice(k, x);
+        const a = document.createRange();
+        a.setStartBefore(coef[0]);
+        a.setEndAfter(coef[coef.length - 1]);
+        const b = document.createRange();
+        b.setStartBefore(both);
+        b.setEndAfter(both);
+        CQ.audio.play("ui.swoosh", { volume: 0.4 });
+        await R.when(Promise.all([a, b].map((r) => this.line(cell, r))));
+        coef.forEach((ch) => ch.classList.add("cancelled"));
+        both.classList.add("cancelled");
+        await R.wait(300);
+        return;
+      }
+      if (!/^[+−-]/.test(both.textContent.trim())) return;
       let k = chars.length - 1;
       while (k >= 0 && /\s/.test(chars[k].textContent)) k--;
       const numEnd = k;
@@ -365,18 +403,22 @@
       const range = document.createRange();
       range.setStartBefore(chars[k]);
       range.setEndAfter(both);
-      const r = range.getBoundingClientRect();
-      const c = cell.getBoundingClientRect();
-      const s = CQ.stage.scale || 1;
-      if (!r.width) return;
-      const line = CQ.el("div", "pr-strike", cell);
-      const em = parseFloat(getComputedStyle(cell).fontSize) || 80; // (in em: it keeps to its terms)
-      Object.assign(line.style, { left: ((r.left - c.left) / s - 4) / em + "em", width: (r.width / s + 8) / em + "em", top: ((r.top - c.top + r.height * 0.5) / s) / em + "em" });
       CQ.audio.play("ui.swoosh", { volume: 0.4 });
-      await R.when(CQ.anim(line, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 420, easing: CQ.EASE.out, essential: true }));
+      await R.when(this.line(cell, range));
       chars.slice(k).forEach((ch) => ch.classList.add("cancelled"));
       both.classList.add("cancelled");
       await R.wait(300);
+    }
+    // a line drawn through what range holds, in cell (in em: it keeps to its terms)
+    line(cell, range) {
+      const r = range.getBoundingClientRect();
+      const c = cell.getBoundingClientRect();
+      const s = CQ.stage.scale || 1;
+      if (!r.width) return Promise.resolve();
+      const line = CQ.el("div", "pr-strike", cell);
+      const em = parseFloat(getComputedStyle(cell).fontSize) || 80;
+      Object.assign(line.style, { left: ((r.left - c.left) / s - 4) / em + "em", width: (r.width / s + 8) / em + "em", top: ((r.top - c.top + r.height * 0.5) / s) / em + "em" });
+      return CQ.anim(line, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 420, easing: CQ.EASE.out, essential: true });
     }
     // Transposition: a term hops across the = (Simran's debrief, 2026-12-17: "if we take any value
     // directly, its sign changes"). A copy of `from` (a moving term of a row above: + 3) lifts and flies in
@@ -597,7 +639,7 @@
   }
 
   // ------------------------------------------------------------------ the rows of an equation solved
-  // An equation's working, a row at a time (practice and the word problems): a row with a Choose box for the
+  // An equation's working, a row at a time (practice): a row with a Choose box for the
   // inverse operation (x = 15 □ 7: +, −, ×) or for a value (x = □). o: { voiced: the instructions said
   // (else shown only), lines: false to keep the caption as it is }. Resolves with the last row.
   async function solveRows(S, rows, o) {
@@ -725,52 +767,57 @@
   }
 
   // ------------------------------------------------------------------ the word problems' pictures
-  // A picture beside the working, built as the voice tells the problem (pieces popping in on their words);
-  // its unknown (the box's ?, the price tags, the number of tasks) turns into x as x is named, and into the
-  // answer at the end. Each piece is a photograph of the real thing (asked 2026-12-18: "natural things, not AI
+  // The problem as a picture across the top of the slate, read left to right like its equation (the user's
+  // mockups, 2026-12-22: "? pencils + 6 more pencils = 18 pencils", one row, the pictures larger), built as
+  // the voice tells the problem (pieces popping in on their words). Its unknown (the box's ?, the price tags,
+  // the number of tasks) turns into x as x is named, and into the answer at the end, when the picture comes
+  // back. Each piece is a photograph of the real thing (asked 2026-12-18: "natural things, not AI
   // generated"; until then they were drawn here in SVG), cut out by tools/make_word_pics.py into assets/word/
   // (each photo's source and author are listed there); its words are keys (pic…). [width, height] as shown.
   const PICS = {
-    pbox: [320, 67], // a wooden school pencil box, its sliding lid shut
-    notebook: [150, 206], // a school exercise book
-    star: [170, 157], // a hand-sewn fabric star
-    sticky: [120, 81], // a pad of sticky notes
-    "pencil-1": [14, 188], // five real pencils (their real sizes): plain wood, green with stripes, a thick
-    "pencil-2": [13, 227], // red one, yellow with an eraser, dark green
-    "pencil-3": [22, 254],
-    "pencil-4": [14, 242],
-    "pencil-5": [13, 172],
+    pbox: [440, 91], // a wooden school pencil box, its sliding lid shut
+    notebook: [180, 248], // a school exercise book
+    star: [204, 188], // a hand-sewn fabric star
+    sticky: [156, 105], // a pad of sticky notes
   };
+  // five real pencils (plain wood, green with stripes, a thick red one, yellow with an eraser, dark green),
+  // [width, height] of their photos: shown all of one height (the mockup's "uniform" pencils), each as wide
+  // as its photo makes it
+  const PENCILS = { "pencil-1": [28, 377], "pencil-2": [26, 454], "pencil-3": [43, 508], "pencil-4": [28, 483], "pencil-5": [26, 344] };
+  const PENCIL_H = 240;
   const photo = (name) => `<img src="assets/word/${name}.webp" alt="" draggable="false" decoding="async">`;
   // loaded with the game's script, so they are in when the word problems come (kept here, so they stay loaded)
-  const preloaded = Object.keys(PICS).map((name) => Object.assign(new Image(), { src: `assets/word/${name}.webp` }));
+  const preloaded = Object.keys(PICS)
+    .concat(Object.keys(PENCILS))
+    .map((name) => Object.assign(new Image(), { src: `assets/word/${name}.webp` }));
   // a piece sized to its photo
   const sized = (e, name) => {
-    e.style.width = PICS[name][0] + "px";
-    e.style.height = PICS[name][1] + "px";
+    const [w, h] = PICS[name] || [(PENCILS[name][0] * PENCIL_H) / PENCILS[name][1], PENCIL_H];
+    e.style.width = w.toFixed(1) + "px";
+    e.style.height = h + "px";
     return e;
   };
-  function wordPic(S, kind) {
-    S.board.classList.add("with-pic");
+  function wordPic(S, w) {
+    const kind = w.pic;
     const host = CQ.el("div", "sl-pic pic-" + kind, S.board);
     host.setAttribute("aria-hidden", "true");
     const gen = CQ.gen;
-    const pieces = [];
     // a piece of the picture at (x, y) in its room (its middle), unseen until it pops in
     const piece = (cls, html, x, y) => {
       const e = CQ.el("div", "pic-part " + cls, host, html);
       CQ.pos(e, x, y);
       e.style.opacity = "0";
-      pieces.push(e);
       return e;
     };
+    const IN = "translate(-50%,-50%)";
+    // pieces popping in, one after another (gap ms apart)
     const pop = (els, gap) =>
       [].concat(els).forEach((e, i) => {
         if (!e) return;
         setTimeout(() => {
           if (!e.isConnected) return;
           e.style.opacity = "";
-          CQ.anim(e, still() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: "translate(-50%,-50%) translateY(24px) scale(.7)" }, { opacity: 1, transform: "translate(-50%,-50%) scale(1)" }], {
+          CQ.anim(e, still() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `${IN} translateY(24px) scale(.7)` }, { opacity: 1, transform: `${IN} scale(1)` }], {
             duration: 460,
             easing: CQ.EASE.back,
             keep: false,
@@ -778,7 +825,20 @@
           CQ.audio.play("ui.pop", { volume: 0.45 });
         }, i * (gap || 0));
       });
-    const fade = (e) => e && CQ.anim(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: CQ.EASE.in, essential: true }).then(() => e.isConnected && (e.style.visibility = "hidden"));
+    // pieces dropping into their places from above, one after another (the pencils added)
+    const drop = (els, gap) =>
+      els.forEach((e, i) =>
+        setTimeout(() => {
+          if (!e.isConnected) return;
+          e.style.opacity = "";
+          CQ.anim(e, still() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `${IN} translateY(-150px)` }, { opacity: 1, transform: IN }], {
+            duration: 420,
+            easing: CQ.EASE.out,
+            keep: false,
+          });
+          CQ.audio.play("ui.tap", { volume: 0.5 });
+        }, i * gap)
+      );
     const swell = (e) => e && !still() && CQ.anim(e, [{ scale: "1" }, { scale: "1.15", offset: 0.4 }, { scale: "1" }], { duration: 600, easing: "ease-out", keep: false });
     // fn as the voice gets to str in the line (key), unless the quest has moved on meanwhile
     const on = (id, str, fn) => CQ.caption.when(T(id), str).then(() => gen === CQ.gen && host.isConnected && fn());
@@ -795,95 +855,164 @@
       light(onOff) {
         host.classList.toggle("lit", onOff !== false);
       },
+      // the picture goes while the equation is solved, and comes back at the end
+      hide() {
+        host.style.opacity = "0";
+        return CQ.anim(host, [{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: CQ.EASE.in, keep: false });
+      },
+      show() {
+        host.style.opacity = "";
+        return CQ.anim(host, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: CQ.EASE.out, keep: false });
+      },
     };
+    const rich = (id, v) => CQ.rich(T(id, { v }));
     if (kind === "pencils") {
-      const box = piece("pic-box", photo("pbox"), 180, 470); // lying at the pencils' feet
+      // [box ?] + [6 pencils] = [box 18], each with its words under it
+      const box = sized(piece("pic-box", photo("pbox"), 330, 330), "pbox");
       const face = CQ.el("span", "pic-val q", box, "?");
-      const boxLabel = piece("pic-label", T("picBox"), 180, 540);
-      const plus = piece("pic-sign", "+", 372, 445); // between the box and the pencils
-      // six pencils standing side by side on one line (the sixth is the first one turned round)
-      const six = ["pencil-1", "pencil-2", "pencil-4", "pencil-3", "pencil-5", "pencil-1"];
-      const pencils = six.map((name, i) => sized(piece("pic-pencil" + (i === 5 ? " flip" : ""), photo(name), 432 + i * 26, 505 - PICS[name][1] / 2), name));
-      const moreLabel = piece("pic-label", T("picMore"), 497, 540);
-      const eq = piece("pic-sign small", "=", 128, 680);
-      const total = piece("pic-tag", T("picPencils"), 330, 680);
+      const boxLabel = piece("pic-label q", rich("picPencils", "?"), 330, 445);
+      const plus = piece("pic-sign", "+", 625, 300);
+      // six pencils standing side by side (the sixth: the yellow one again, turned round)
+      const six = ["pencil-4", "pencil-3", "pencil-2", "pencil-5", "pencil-1", "pencil-4"];
+      const pencils = six.map((name, i) => sized(piece("pic-pencil" + (i === 5 ? " flip" : ""), photo(name), 740 + i * 42, 375 - PENCIL_H / 2), name));
+      const moreLabel = piece("pic-label", rich("picMore"), 845, 445);
+      const eq = piece("pic-sign", "=", 1060, 300);
+      const box2 = sized(piece("pic-box", photo("pbox"), 1350, 330), "pbox");
+      CQ.el("span", "pic-val", box2, CQ.rich(key(w.total)));
+      const totalLabel = piece("pic-label", rich("picPencils", w.total), 1350, 445);
       P.tell = (id) => {
-        on(id, "A box", () => pop([box, boxLabel], 120));
-        on(id, "Add 6", () => pop([plus, ...pencils, moreLabel], 90));
-        on(id, "are 18", () => pop([eq, total], 140));
+        on(id, "A box", () => pop([box, boxLabel], 140));
+        on(id, "Add 6", () => {
+          pop(plus);
+          drop(pencils, 150);
+          setTimeout(() => pop(moreLabel), 6 * 150 + 200);
+        });
+        on(id, "are 18", () => pop([eq, box2, totalLabel], 140));
         on(id, "in the box", () => swell(box));
       };
       P.toX = () => {
         setVal(face, CQ.rich("x"), "xv");
-        fade(boxLabel);
+        setVal(boxLabel, rich("picPencils", "x"), "xv");
       };
-      P.answer = (v) => setVal(face, CQ.rich(key(v)), "ans");
+      P.answer = (v) => {
+        setVal(face, CQ.rich(key(v)), "ans");
+        setVal(boxLabel, rich("picPencils", key(v)), "ans");
+      };
     } else if (kind === "notebooks") {
-      const books = [0, 1, 2].map((i) => piece("pic-book", photo("notebook"), 125 + i * 175, 360));
-      const tags = [0, 1, 2].map((i) => piece("pic-tag price", `<span class="pic-val q">${CQ.rich(T("picPrice", { v: "?" }))}</span>`, 125 + i * 175, 500));
-      const total = piece("pic-tag big", CQ.rich(T("picTotal")), 300, 650);
+      // three notebooks, a price tag under each, = the total
+      const books = [0, 1, 2].map((i) => sized(piece("pic-book", photo("notebook"), 330 + i * 215, 245), "notebook"));
+      const tags = [0, 1, 2].map((i) => piece("pic-tag price", `<span class="pic-val q">${rich("picPrice", "?")}</span>`, 330 + i * 215, 430));
+      const eq = piece("pic-sign", "=", 970, 270);
+      const total = piece("pic-tag big", rich("picTotal"), 1265, 270);
       P.tell = (id) => {
         on(id, "Three identical", () => pop(books.map((b, i) => [b, tags[i]]).flat(), 150));
-        on(id, "₹45", () => pop(total));
+        on(id, "₹45", () => pop([eq, total], 160));
       };
       P.ask = (id) => on(id, "one notebook", () => swell(books[0]));
-      P.toX = () => tags.forEach((t, i) => setTimeout(() => setVal(t.querySelector(".pic-val"), CQ.rich(T("picPrice", { v: "x" })), "xv"), i * 120));
-      P.answer = (v) => tags.forEach((t, i) => setTimeout(() => setVal(t.querySelector(".pic-val"), CQ.rich(T("picPrice", { v: key(v) })), "ans"), i * 120));
+      const all = (html, cls) => tags.forEach((t, i) => setTimeout(() => setVal(t.querySelector(".pic-val"), html, cls), i * 120));
+      P.toX = () => all(rich("picPrice", "x"), "xv");
+      P.answer = (v) => all(rich("picPrice", key(v)), "ans");
     } else {
-      const star = piece("pic-star", photo("star"), 120, 250);
+      // [the star: 4 bonus points] + [3 points a task, the tasks ?] = [25 points]
+      const star = sized(piece("pic-star", photo("star"), 250, 270), "star");
       CQ.el("span", "pic-val star-val", star, CQ.rich("+4"));
-      const bonus = piece("pic-label left", CQ.rich(T("picBonus")), 400, 250);
-      const per = piece("pic-label", CQ.rich(T("picPerTask")), 290, 380);
+      const bonus = piece("pic-label", rich("picBonus"), 250, 445);
+      const plus = piece("pic-sign", "+", 450, 270);
+      const per = piece("pic-label", rich("picPerTask"), 790, 145);
       const cards = [0, 1, 2].map((i) => {
-        const c = piece("pic-task", photo("sticky"), 100 + i * 130, 480);
+        const c = sized(piece("pic-task", photo("sticky"), 610 + i * 180, 280), "sticky");
         CQ.el("span", "pic-val task-val", c, CQ.rich("+3"));
         return c;
       });
-      const dots = piece("pic-sign small", "…", 500, 490);
-      const tasks = piece("pic-tag", `<span class="pic-val xv">${CQ.rich(T("picTasks", { v: "x" }))}</span>`, 290, 600);
-      const total = piece("pic-tag big", CQ.rich(T("picTotalPts")), 300, 730);
+      const dots = piece("pic-sign small", "…", 1095, 290);
+      const tasks = piece("pic-label q", rich("picTasks", "?"), 790, 445);
+      const eq = piece("pic-sign", "=", 1200, 270);
+      const total = piece("pic-tag big", rich("picTotalPts"), 1410, 270);
       P.tell = (id) => {
         on(id, "4 bonus", () => pop([star, bonus], 140));
-        on(id, "3 points", () => pop([per, ...cards, dots], 110));
+        on(id, "3 points", () => pop([plus, per, ...cards, dots], 110));
       };
       P.ask = (id) => {
-        on(id, "25 points", () => pop(total));
-        on(id, "How many", () => cards.forEach(swell));
+        on(id, "25 points", () => pop([eq, total], 140));
+        on(id, "How many", () => {
+          pop(tasks);
+          cards.forEach(swell);
+        });
       };
-      P.toX = () => pop(tasks);
-      P.answer = (v) => setVal(tasks.querySelector(".pic-val"), CQ.rich(T("picTasks", { v: key(v) })), "ans");
+      P.toX = () => setVal(tasks, rich("picTasks", "x"), "xv");
+      P.answer = (v) => setVal(tasks, rich("picTasks", key(v)), "ans");
     }
     return P;
   }
 
   // ------------------------------------------------------------------ W1–W3: the word problems
-  // As in Crown Quest Part 2's word problems, every step with a Choose box (Simran's debrief: "some steps
-  // are missing in the PPT… like part 2 word problems, the drop-down ones"): the problem, told with its
-  // picture; "Let x be…" (the picture's unknown turns into x, the sentence written on the slate); "□ = 18"
-  // with the expressions to choose from (a wrong one: the help line, the picture lit); then "Find…": the
-  // equation solved a row at a time (the inverse operation, then the value), x green; the answer said, and
-  // the picture shows it.
+  // The user's mockups (2026-12-22), for all three. The problem told with its picture across the top of
+  // the slate; "Let x be…": the picture's unknown turns into x; "Choose the expression that completes the
+  // equation.": "□ = 18" under the picture, the expression chosen (a wrong one: the help line, the picture
+  // lit). "Let's find the value of x.": the picture goes, the equation rises, and x = □. Right at once:
+  // "Correct! There were 12 pencils in the box." Wrong: "Oops! Let's do it together.", and the equation is
+  // solved a step at a time ("Subtract 6 from both sides.": x + 6 − 6 = 18 − 6, its − 6s lit; "Let's
+  // simplify the left-hand side.": + 6 − 6 struck through, x = 18 − 6; "Find the value of x.": x = □);
+  // "That's right!", and "There were 12 pencils in the box." Both ways end on the picture again, its
+  // unknown the answer, x = 12 under it (asked: "come back to the first screen where we had ? on the pencil
+  // box. Now there we can have 12").
   const NEXT_OF = { W1: "W2", W2: "W3", W3: "finale" };
+  // the most the working holds at once, the steps solved together (rows that go once answered gone)
+  const guideFit = (S, w) => {
+    let rows = [w.eq];
+    let size = S.fit(rows.concat([[`x = □`, w.values]]));
+    w.guide.forEach((st) => {
+      rows = rows.concat([st.ask ? [`${st.ask.l} = □`, st.ask.choices] : st.row]);
+      size = Math.min(size, S.fit(rows));
+      if (st.drop) rows = rows.filter((r, i) => !st.drop.includes(i));
+    });
+    return size;
+  };
+  // the steps solved together: each line said, and its row (the two that cancel struck through first);
+  // resolves with the last row
+  async function guide(S, steps) {
+    let last = null;
+    for (const st of steps) {
+      if (st.ask) {
+        say(st.line, { advance: "none" });
+        const before = [...S.work.children];
+        last = await S.ask(`${st.ask.l} = □`, st.ask.choices, st.ask.v);
+        if (st.drop) await S.drop(st.drop.map((i) => before[i]));
+        continue;
+      }
+      const said = say(st.line, { advance: "auto", pause: 300 });
+      await until(st.line, st.cue);
+      if (st.strike) {
+        await S.strike(last);
+        S.unmark();
+      }
+      last = await S.add(st.row);
+      await said;
+    }
+    return last;
+  }
   async function runWord(id) {
     const S = CQ.slate.open();
     const w = C().words.find((x) => x.id === id);
     await S.clearAll();
+    S.board.classList.add("words");
+    // the working's sizes: under the picture, and by itself
+    const full = guideFit(S, w);
+    S.board.classList.add("pic-top");
+    const under = Math.min(112, S.fit([[`□ = ${w.total}`, w.choices]]));
+    S.setSize(under);
     if (id === "W1") await say("w0", { advance: "auto", pause: 300 });
-    const pic = wordPic(S, w.pic);
+    const pic = wordPic(S, w);
     // the problem, its picture built with the voice
     pic.tell(w.lines[0]);
     await say(w.lines[0], { advance: "auto", pause: 500 });
-    // "Let x be…": written on the slate, and the picture's unknown turns into x
-    S.setSize(S.fit([[`□ = ${w.total}`, w.choices]].concat(rowsToFit(w.eq, w.rows).slice(1))));
+    // "Let x be…": the picture's unknown turns into x
     const said2 = say(w.lines[1], { advance: "auto", pause: 400 });
     if (pic.ask) pic.ask(w.lines[1]);
-    const note = S.add(T(w.lines[1]), "note", { each: 28 });
-    note.catch(() => {}); // (a jump elsewhere meanwhile: waited on below)
     await until(w.lines[1], "Let x");
     pic.toX();
-    await R.when(note);
     await said2;
-    // the equation: "□ = 18", the expression chosen
+    // the equation: "□ = 18" under the picture, the expression chosen
     say("wForm", { advance: "none" });
     let helped = false;
     await S.ask(`□ = ${w.total}`, CQ.shuffle(w.choices), w.expr, {
@@ -896,18 +1025,44 @@
         say("wForm", { advance: "none", quiet: true });
       },
     });
-    await R.wait(400);
-    // "Find…": the sentence goes, the equation is solved
-    const said3 = say(w.find, { advance: "auto", pause: 200 });
-    await S.drop([S.work.querySelector(".pr-row.note")]);
-    await said3;
-    const last = await solveRows(S, w.rows, { voiced: id === "W1" });
-    S.final(last);
-    await R.wait(900);
-    const v = w.rows[w.rows.length - 1].v;
-    const said4 = say(w.done, { advance: "auto", pause: 1300 });
-    await until(w.done, String(v));
-    pic.answer(v);
+    await R.wait(500);
+    // "Let's find the value of x.": the picture goes, the equation rises to the middle, and x = □
+    say("wFind", { advance: "none" });
+    await until("wFind", "value");
+    pic.hide();
+    await S.glide(() => {
+      S.board.classList.remove("pic-top");
+      S.setSize(full);
+    }, true);
+    let last = await S.ask("x = □", w.values, w.x, { stopOnMiss: true });
+    let end = w.right;
+    if (last.missed) {
+      // "Oops! Let's do it together.": its row goes, and the equation is solved a step at a time
+      const said = say("wOops", { advance: "auto", pause: 300 });
+      await S.drop([last]);
+      await said;
+      last = await guide(S, w.guide);
+      S.final(last);
+      await say("wRight", { advance: "auto", pause: 200 });
+      end = w.done;
+    } else {
+      S.final(last);
+      await R.wait(600);
+    }
+    // the picture again, x = 12 under it, and its unknown the answer
+    // (the other rows fade, x = 12 glides to its place under the picture, and then the picture comes)
+    const said4 = say(end, { advance: "auto", pause: 1300 });
+    const others = [...S.work.children].filter((r) => r !== last);
+    const fading = others.reduce((a, r) => a.concat([...r.children]), []);
+    await R.when(Promise.all(fading.map((e) => CQ.anim(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: CQ.EASE.in, essential: true }))));
+    await S.glide(() => {
+      others.forEach((r) => r.remove());
+      S.board.classList.add("pic-top");
+      S.setSize(under);
+    }, true);
+    await R.when(pic.show());
+    await until(end, key(w.x));
+    pic.answer(w.x);
     await said4;
     S.handOver(NEXT_OF[id]);
   }

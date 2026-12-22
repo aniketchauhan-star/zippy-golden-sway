@@ -156,7 +156,7 @@
       CQ.balance.setPan("left", CQ.panSpecs(L.pans.left, L.crown));
       CQ.balance.setPan("right", CQ.panSpecs(L.pans.right));
       CQ.balance.evaluate({ instant: true });
-      CQ.balance.setSign(`${L.crowns} × ${L.crown} + ${L.pans.left.coins} = ${L.pans.right.coins}`);
+      CQ.balance.setSign(`(${L.crowns} × ${L.crown}) + ${L.pans.left.coins} = ${L.pans.right.coins}`);
     }
   }
 
@@ -496,7 +496,7 @@
       CQ.audio.play("correct");
       CQ.hud.crowns++;
       await R.wait(700);
-      z.pose("proud");
+      z.pose("idle"); // his own rest pose, the crown on his head (not hands on hips: review, 2026-12-22)
       await R.wait(450);
       return;
     }
@@ -715,9 +715,9 @@
 
   // ------------------------------------------------------------------ LEVELS 1–3: the swap
   // "Which bar should Swappy choose?" "Drag a gold bar to Swappy." A wrong bar tips the balance and wakes
-  // Grumble; then "Oops! Too light! Try a heavier bar." (or too heavy, a lighter one). After a second wrong
-  // bar the hint follows: "The crown balances 5 coins. Try the 5-unit bar!", the crown lit, the coins
-  // counted, the right bar glowing.
+  // Cluster; then, after every wrong bar, only "Oops! The balance tipped. Try another bar." (review,
+  // 2026-12-22: "In case of incorrect, just say: Oops! The balance tipped. Try another bar."). The bar
+  // tried is marked Tried on its stand.
   async function runSwapLevel(key) {
     const L = LV()[key];
     const b = CQ.balance;
@@ -751,24 +751,7 @@
       await wakeAndUndo(v, barItem); // the alarm wakes Grumble; the bar is back on its stand, marked Tried
       attempts++;
       CQ.track("hint_shown", { level: L.n, tier: attempts >= 2 ? 2 : 1 });
-      const oops = v < L.crown ? "tooLight" : "tooHeavy";
-      if (attempts === 1) {
-        sayFeedback(oops, { advance: "none" });
-      } else {
-        await say(oops, { advance: "auto" });
-        // the crown on "The crown", its coins counted on "balances", the right bar lit on "the 5-unit bar"
-        const id = "swapHint" + L.crown;
-        const h2 = CQ.T(id);
-        sayFeedback(id, { advance: "none" });
-        await R.when(untilSaid(h2, "The crown"));
-        look(crownEls);
-        await R.when(untilSaid(h2, "balances"));
-        look(panEls("right"));
-        await R.when(b.autoCount("right"));
-        await R.when(untilSaid(h2, `the ${L.crown}-unit bar`));
-        look(null);
-        CQ.bars.glow(L.crown, true);
-      }
+      sayFeedback("tryAnother", { advance: "none" });
       b.counting = true;
     }
   }
@@ -1023,8 +1006,9 @@
   // says: "Both sides are equal. Let's swap!" (x = 6 in green), or "The sides are not equal. Try another
   // gold bar." (x ≠ 4 in red). o: { line (the opening line), find, rhsFind, rhsGiven, from, full (Level 4:
   // "Both sides are equal.", then "The value of the variable that makes an equation true is its solution.",
-  // the word Solution collected; "Both sides are equal. Let's swap!" back in the scene), lhsLine (said once
-  // the left side is worked out), solLine (the ending instead of "…Let's swap!") }.
+  // the word Solution collected; "Both sides are equal. Let's swap!" back in the scene), values (Levels 6–8, the
+  // value found being checked: the ending of Part 1's check, "The left-hand side is 23.", "The right-hand
+  // side is 23.", "Both sides are equal.", "So, x = 15 is the solution."; review, 2026-12-22) }.
   // Resolves true when v is the solution.
   async function checkRoutine(L, v, o) {
     o = o || {};
@@ -1061,12 +1045,6 @@
     onSaid(findText, "left-hand", () => lights("left"));
     await R.when(cp.lhsRow(findText, "left-hand"));
     await cp.fill("lhs", ch.lhs, s);
-    if (o.lhsLine) {
-      // "15 plus 8 equals 23.": the left side lit while it is said
-      cp.lightSide("lhs");
-      await say(o.lhsLine, { vars, advance: "auto", pause: 200 });
-      cp.lightSide(null);
-    }
     // the right side
     if (!o.rhsGiven) {
       const rhsId = o.rhsFind || "checkFindRhs";
@@ -1117,15 +1095,40 @@
       });
       await R.when(cp.confirm(true, t2, { lit: "its solution", v }));
       await s2;
-    } else if (eq) {
-      // "Both sides are equal. Let's swap!" (or the level's own ending: "Both sides equal 23. So, 15 is the
-      // solution.")
-      const id = o.solLine || "checkSwap";
-      const t1 = CQ.T(id, vars);
-      const s1 = say(id, { vars, hold: 1800 });
+    } else if (eq && o.values) {
+      // "The left-hand side is 23." (the left side lit, its value swelling as it is said), "The right-hand
+      // side is 23." (the right side), "Both sides are equal." (both, the balance level, its hub flashing on
+      // "equal"), then "So, x = 15 is the solution.", x = 15 ✓ written in green on "So, x" (as Part 1 tells
+      // it: review, 2026-12-22, "Like we did in part before telling the solution… Add in this part as well")
+      const sideIs = async (id, k, side, n) => {
+        const t = CQ.T(id);
+        const said = say(id, { advance: "auto", pause: 200 });
+        lights(side);
+        cp.lightSide(k);
+        onSaid(t, `is ${n}`, () => cp.sayValue(k));
+        await said;
+      };
+      await sideIs(`checkLhs${s}`, "lhs", "left", s);
+      await sideIs(`checkRhs${E.b}`, "rhs", "right", E.b);
+      const t1 = CQ.T("checkEqual");
+      const s1 = say("checkEqual", { advance: "auto", pause: 200 });
       onSaid(t1, "Both sides", both);
       onSaid(t1, "equal", tip);
-      await R.when(cp.confirm(true, t1, { lit: o.solLine ? `So, ${CQ.num(v)}` : "swap", v }));
+      await s1;
+      tip();
+      lights(null);
+      cp.lightSide(null);
+      const t2 = CQ.T(`checkSol${v}`);
+      const s2 = say(`checkSol${v}`, { hold: 1800 });
+      await R.when(cp.confirm(true, t2, { lit: "So, x", v }));
+      await s2;
+    } else if (eq) {
+      // "Both sides are equal. Let's swap!"
+      const t1 = CQ.T("checkSwap");
+      const s1 = say("checkSwap", { hold: 1800 });
+      onSaid(t1, "Both sides", both);
+      onSaid(t1, "equal", tip);
+      await R.when(cp.confirm(true, t1, { lit: "swap", v }));
       await s1;
       tip();
     } else {
@@ -1184,7 +1187,7 @@
     await giveBar([v], { glow: true });
     CQ.focus.off();
     await R.wait(350);
-    await swapAndCollect(v, { firstTry, sign: `${E.k} × ${v}${E.a ? ` + ${E.a}` : ""} = ${E.b}` });
+    await swapAndCollect(v, { firstTry, sign: `${E.a ? `(${E.k} × ${v}) + ${E.a}` : `${E.k} × ${v}`} = ${E.b}` });
   }
   // A gold bar given for a level whose answer is known (Levels 6–8): the right one is swapped; another one is
   // checked first, and doesn't check out ("Phew! Good thing we checked!"), and the prompt comes back.
@@ -1207,18 +1210,34 @@
 
   // ------------------------------------------------------------------ forming an equation (Levels 5–8)
   // The help after a wrong equation, said once (help: [the left side's line, the right side's, both]): each
-  // side lit on its pan as it is named.
-  async function sayHelp(help) {
+  // side lit on its pan as it is named, and what it is written under that pan as the voice says it: x + 8
+  // under the left pan on "The left-hand side is x + 8.", 23 under the right one on "The right-hand side is
+  // 23." (review, 2026-12-22: "When we are telling, the LHS is x + 8 show it below that pan…"). Both stay
+  // for "Both sides are equal. So, x + 8 = 23.", then go. sides: L.help, { lhs, rhs }.
+  async function sayHelp(help, sides) {
     const b = CQ.balance;
+    const tags = [];
+    const tagUnder = async (id, side, text) => {
+      const line = CQ.T(id);
+      const said = say(id, { advance: "auto", pause: 200 });
+      if (text) {
+        // on the side's first word ("x", "2x", "23")
+        await R.when(Promise.race([said, untilSaid(line, `side is ${text.split(" ")[0]}`)]));
+        // (in the world, under the pan: it stays with the balance whatever the view)
+        tags.push(worldLabel(CQ.rich(text), b.ends[side].x, b.ends[side].y + CQ.BAL.PAN_BOTTOM * CQ.BAL.S + 50, "xlabel side-tag " + side));
+      }
+      await said;
+    };
     sideLight("left");
-    await say(help[0], { advance: "auto", pause: 200 });
+    await tagUnder(help[0], "left", sides && sides.lhs);
     sideLight("right");
-    await say(help[1], { advance: "auto", pause: 200 });
+    await tagUnder(help[1], "right", sides && sides.rhs);
     sideLight("both");
     b.beam.classList.add("glow-eq");
     await say(help[2], { advance: "auto", pause: 300 });
     b.beam.classList.remove("glow-eq");
     sideLight(null);
+    tags.forEach(removeLabel);
   }
   // The child forms the balance's equation (Simran's debrief, 2026-12-17): the working opens beside the
   // balance, "Choose the equation that matches the balance.", and a Choose box offers three equations. A
@@ -1235,7 +1254,7 @@
       onMiss: async () => {
         if (helped) return;
         helped = true;
-        await sayHelp(help);
+        await sayHelp(help, L.help);
         say("pickEq", { advance: "none", quiet: true });
       },
     });
@@ -1355,32 +1374,12 @@
     look(itemEls("right"));
     await said2;
     look(null);
-    // "We could try different values again. But that might take a while.": Zippy thinks of a few
-    const camBack = CQ.camera.to(960, 540, 1, 800);
+    // "Let's try x = 10." "How about x = 12?" on the balance itself, as in Part 1 (review, 2026-12-22: "Show
+    // this like we did in part 1"; it was a cloud of tries by Swappy's head), then "We could try different
+    // values again. But that might take a while.": the crown back, the balance level
     z.pose("curious");
-    const t3 = CQ.T("l6c");
-    const said3 = say("l6c", { hold: 1200 });
-    await R.when(camBack);
-    const cloud = tryCloud(L);
-    const cards = [...cloud.querySelectorAll(".try-card, .try-more")];
-    CQ.hideNow(cards);
-    const showCard = (el) => {
-      if (!el || !el.isConnected) return;
-      el.style.opacity = "";
-      CQ.anim(el, CQ.motion.reduced ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1)" }], { duration: 380, easing: CQ.EASE.back, keep: false });
-      CQ.audio.play("ui.pop", { volume: 0.5 });
-    };
-    await R.wait(450);
-    showCard(cards[0]);
-    await R.when(untilSaid(t3, "values again"));
-    showCard(cards[1]);
-    await R.when(untilSaid(t3, "But that"));
-    showCard(cards[2]);
-    await R.when(untilSaid(t3, "a while"));
-    showCard(cards[3]);
-    CQ.audio.play("tryagain", { volume: 0.4 });
-    await said3;
-    await CQ.hideThought(cloud);
+    await tryValues(L.tries, L.leftBar, L.rightBar, "l6c");
+    await R.when(CQ.camera.to(960, 540, 1, 800));
     z.pose("idle");
     // "Let's find the crown's mass directly.": the crown lit, and the working opens again beside the balance
     const t4 = CQ.T("l6d");
@@ -1405,7 +1404,8 @@
     ]);
     await said5;
     look(null);
-    // "There are 8 units beside the crown. Let's see how we can remove them.": the 8 of x + 8 with the 8 bar
+    // "There are 8 units beside the crown.": the 8 of x + 8 with the 8 bar (review, 2026-12-22: "Remove the
+    // second sentence", "Let's see how we can remove them.")
     const row = eb.el.lastElementChild;
     row.querySelectorAll(".mark-new").forEach((e) => e.classList.add("unmark"));
     const t6 = CQ.T("l6f");
@@ -1459,7 +1459,7 @@
     await putBack(trays, L.leftBar, L.rightBar);
     b.setSign(eqText(L));
     const crown = b.find("left", (it) => it.type === "crown");
-    await checkRoutine(L, L.crown, { from: b.itemCenter(crown), rhsGiven: true, line: "l6k", lhsLine: "l6l", solLine: "l6m" });
+    await checkRoutine(L, L.crown, { from: b.itemCenter(crown), rhsGiven: true, line: "l6k", values: true });
     // "The crown's mass is 15 units. Swappy can use the 15-unit bar!" "Give Swappy the 15-unit bar."
     const t9 = CQ.T("l6n");
     const said9 = say("l6n", { advance: "auto" });
@@ -1471,21 +1471,47 @@
     const missed = await giveChecked(L, "l6Give");
     await swapAndCollect(L.crown, { firstTry: missed === 0, sign: `${L.crown} + ${L.leftBar} = ${L.rightBar}`, line: "l6o" });
   }
-  // the values Zippy thinks of trying (x = 10: 10 + 8 = 18, not 23…), in a cloud beside his head
-  function tryCloud(L) {
-    const z = CQ.zippy;
-    const hp = z.headPoint();
-    const a = L.leftBar;
-    const cards = L.tries
-      .map((v) => `<div class="try-card"><div class="tc-x">${CQ.rich(`x = ${v}`)}</div><div class="tc-sum">${CQ.rich(`${v} + ${a} = ${v + a}`)}</div><div class="tc-no">${CQ.rich(`${v + a} ≠ ${L.rightBar}`)}</div></div>`)
-      .join("");
-    const W = 980;
-    const H = 540;
-    // to the right of his head, with room between for the little clouds of its trail (drawn to his head:
-    // from), its top just below the question bar and its bottom above the 23 bar on the right pan
-    const x = CQ.clamp(hp.x + 640, W / 2 + 20, CQ.W - W / 2 - 20);
-    const y = CQ.clamp(hp.y + 160, 140 + H / 2, CQ.H - H / 2 - 20);
-    return CQ.thought({ x, y }, `<div class="try-cards">${cards}<div class="try-more">…</div></div>`, { w: W, h: H, cls: "try-cloud", from: hp });
+  // Values tried for x on the balance, as in Part 1 (Zippy's Crown Quest, its Level 8), with no child
+  // input, each with its line ("Let's try x = 10.", "How about x = 12?"): as the voice says "x =", the crown
+  // (or the bar tried before) makes way for a gold bar of the value, which is looked at; a beat after it
+  // lands, the balance tips the way the totals say (the right pan lower, by less as they near: 10 + 8 = 18,
+  // and 12 + 8 = 20 is nearer 23). Then the after line ("We could try different values again. But that might
+  // take a while."): the crown is back and the balance level. Nothing is written: only the voice and its
+  // line in the question bar. tries: [{ v, line }]; a: what is beside the crown; total: the right pan.
+  async function tryValues(tries, a, total, after) {
+    const b = CQ.balance;
+    let cur = b.items.left.find((it) => it.type === "crown" && !it.ghost);
+    if (!cur) return;
+    const swapIn = async (spec) => {
+      await R.when(CQ.anim(cur.el, [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(0.5)" }], { duration: 300, easing: CQ.EASE.in, essential: true }));
+      cur = b.replaceItem(cur, spec);
+      cur.el.style.visibility = "";
+      CQ.anim(cur.el, [{ opacity: 0, transform: "scale(0.5)" }, { opacity: 1, transform: "scale(1)" }], { duration: 360, easing: CQ.EASE.back, keep: false });
+      CQ.audio.play("ui.pop", { volume: 0.6 });
+    };
+    for (const t of tries) {
+      const lineText = CQ.T(t.line);
+      const said = say(t.line, { advance: "auto", pause: 300 });
+      await R.when(Promise.race([said, untilSaid(lineText, "x =")]));
+      await swapIn({ type: "bar", value: t.v, slot: "main" });
+      look(() => (cur && cur.type === "bar" ? [cur.el] : []));
+      await R.wait(900); // the bar lands, a beat, then the balance answers
+      const d = total - (t.v + a);
+      b.target = Math.sign(d) * Math.min(16, 4 + 2 * Math.abs(d));
+      b.setEmblem(d === 0);
+      CQ.audio.play("balance.creak");
+      b.pendingClang = true;
+      await said;
+      await R.wait(1300); // a moment to see it tipped
+    }
+    const said = say(after, { advance: "auto" });
+    look([]);
+    const lineText = CQ.T(after);
+    await R.when(Promise.race([said, untilSaid(lineText, "a while")]));
+    await swapIn({ type: "crown", slot: "main" });
+    b.evaluate();
+    await said;
+    look(null);
   }
 
   // ------------------------------------------------------------------ LEVEL 7: 2x = 14, two equal groups
@@ -1552,7 +1578,7 @@
     b.setSign(eqText(L));
     await R.wait(500);
     // "Check before Swappy swaps."
-    await checkRoutine(L, L.crown, { from: b.itemCenter(crowns[0]), rhsGiven: true, line: "l7e" });
+    await checkRoutine(L, L.crown, { from: b.itemCenter(crowns[0]), rhsGiven: true, line: "l7e", values: true });
     say("l7Give", { advance: "none" });
     askBars();
     const missed = await giveChecked(L, "l7Give");
@@ -1591,14 +1617,13 @@
       });
     });
   }
-  // The child takes things of one type off one pan, a tap each (or a drag): the ones to come off (lit) glow
-  // and pulse, but any of that pan's will do; each one taken rises and fades. Enter or Space takes one off.
-  // After a while with nothing done, the hand taps the ones still lit. Once all are off, what stays closes
-  // up and it resolves (the balance is the caller's).
+  // The child takes things of one type off one pan, a tap each: the ones to come off (lit) glow and pulse,
+  // but any of that pan's will do; each one tapped rises and fades. Nothing is dragged (review, 2026-12-22:
+  // "where to drag? Use Tap instead of drag here"): a press that moves or lasts is a tap too. Enter or
+  // Space takes one off. After a while with nothing done, the hand taps the ones still lit. Once all are
+  // off, what stays closes up and it resolves (the balance is the caller's).
   function tapOff(side, type, lit) {
     const b = CQ.balance;
-    const S = CQ.BAL.S;
-    const FAR = 100; // balance units: let go this far away, it is off
     const need = lit.length;
     const pool = onPan(side, type);
     lit = lit.slice(); // (those still pulsing)
@@ -1608,26 +1633,9 @@
       new Promise((res) => {
         if (!need) return res();
         let alive = true;
-        let from = null;
-        let group = [];
-        let now = { dx: 0, dy: 0 };
-        const at = (dx, dy) => {
-          now = { dx, dy };
-          group.forEach((it) => (it.el.style.translate = `${dx}px ${dy}px`));
-        };
-        const back = (dx, dy) => {
-          CQ.audio.play("bar.return", { volume: 0.5 });
-          group.forEach((it) => {
-            it.el.classList.remove("dragging");
-            it.el.style.translate = "";
-            CQ.anim(it.el, [{ translate: `${dx}px ${dy}px` }, { translate: "0px 0px" }], { duration: 300, easing: CQ.EASE.out, keep: false });
-          });
-          group = [];
-          now = { dx: 0, dy: 0 };
-        };
         const plain = (it, going) => {
           const e = it.el;
-          e.classList.remove("p2-drag", "dragging");
+          e.classList.remove("p2-drag");
           if (!going) e.classList.remove("p2-take");
           e.removeAttribute("role");
           e.removeAttribute("aria-label");
@@ -1640,7 +1648,7 @@
           CQ.hand.stop();
         };
         CQ.run.onCancel(() => alive && done());
-        const off = (list, dx, dy) => {
+        const off = (list) => {
           list = list.filter((it) => pool.includes(it) && !gone.includes(it)).slice(0, need - gone.length);
           if (!alive || !list.length) return;
           CQ.hand.stop();
@@ -1661,7 +1669,7 @@
           });
           CQ.audio.play(type === "coin" ? "coin.clink" : "ui.swoosh", { volume: 0.6, index: gone.length });
           const flights = list.map((it, i) =>
-            CQ.anim(it.el, [{ translate: `${dx}px ${dy}px`, opacity: 1 }, { translate: `${dx}px ${dy - 90}px`, opacity: 0 }], { duration: 380, delay: i * 40, easing: CQ.EASE.in, essential: true })
+            CQ.anim(it.el, [{ translate: "0px 0px", opacity: 1 }, { translate: "0px -90px", opacity: 0 }], { duration: 380, delay: i * 40, easing: CQ.EASE.in, essential: true })
           );
           if (gone.length < need) return;
           done();
@@ -1676,40 +1684,13 @@
           el.setAttribute("role", "button");
           el.setAttribute("aria-label", name);
           el.tabIndex = lit.includes(it) ? 0 : -1;
-          const tapped = () => {
-            group.forEach((o) => o.el.classList.remove("dragging"));
-            group = [];
-            off([it], 0, 0);
-          };
+          const tapped = () => off([it]);
           CQ.drag(el, {
             enabled: () => alive && !gone.includes(it),
-            start: (pt) => {
-              from = CQ.camera.toWorld(pt);
-              group = lit.includes(it) ? lit.filter((o) => !gone.includes(o)) : [it];
-              group.forEach((o) => o.el.classList.add("dragging"));
-              CQ.audio.play("coin.clink", { volume: 0.6 });
-              CQ.hand.stop();
-            },
-            move: (pt) => {
-              const w = CQ.camera.toWorld(pt);
-              at((w.x - from.x) / S, (w.y - from.y) / S);
-            },
-            end: (pt, moved) => {
-              if (!moved) return tapped();
-              const w = CQ.camera.toWorld(pt);
-              const dx = (w.x - from.x) / S;
-              const dy = (w.y - from.y) / S;
-              if (Math.hypot(dx, dy) > FAR) {
-                const g = group;
-                group = [];
-                g.forEach((o) => o.el.classList.remove("dragging"));
-                return off(g, dx, dy);
-              }
-              back(dx, dy);
-            },
+            start: () => CQ.hand.stop(),
             tap: tapped,
-            key: () => off([it], 0, 0),
-            cancel: () => alive && back(now.dx, now.dy),
+            end: tapped, // (a press that moved or lasted: a tap all the same)
+            key: tapped,
           });
         });
         lit.forEach((it) => it.el.classList.add("p2-take"));
@@ -1767,7 +1748,7 @@
     look(null);
     z.pose("idle");
     await formEquation(L, ["l8HelpL", "l8HelpR", "l8HelpEq"]);
-    // "Drag 3 units off both sides."
+    // "Take 3 units off both sides."
     const t2 = CQ.T("l8b");
     const said2 = say("l8b", { advance: "auto", pause: 200 });
     await R.when(untilSaid(t2, "3 units"));
@@ -1776,19 +1757,21 @@
     lastOf("right", "coin", a).forEach((it) => it.el.classList.add("glow"));
     await said2;
     b.clearGlow();
-    // the left side first: the balance tips, the left side of the row is written, its two that cancel struck
+    // the left side first: "Tap 3 coins to take them off the left-hand side.", the other pan stepping back
+    // and only the 3 coins to take off pulsing, never the crowns (review, 2026-12-22: "Crowns should not be
+    // highlighted"); the balance tips, the left side of the row is written, its two that cancel struck
     say("l8bL", { advance: "none" });
-    sideLight("left");
+    b.onlySide("left");
     await tapOff("left", "coin", lastOf("left", "coin", a));
-    sideLight(null);
+    b.onlySide(null);
     b.evaluate();
     await R.when(eb.set(`2x + ${a} {{− ${a}}} = ${total} {{− ${a}}}`, { hold: ".eb-eq, .eb-r", each: 40 }));
     await R.when(eb.cancel("left"));
     // then the right: it levels, and the rest of the row is written
     say("l8bR", { advance: "none" });
-    sideLight("right");
+    b.onlySide("right");
     await tapOff("right", "coin", lastOf("right", "coin", a));
-    sideLight(null);
+    b.onlySide(null);
     b.evaluate();
     b.flashEmblem();
     CQ.audio.play("balance.level");
@@ -1839,7 +1822,7 @@
     b.setSign(eqText(L));
     // "Check before Swappy swaps."
     const crown = b.find("left", (it) => it.type === "crown");
-    await checkRoutine(L, L.crown, { from: b.itemCenter(crown), rhsGiven: true, line: "l7e" });
+    await checkRoutine(L, L.crown, { from: b.itemCenter(crown), rhsGiven: true, line: "l7e", values: true });
     say("l8Give", { advance: "none" });
     askBars();
     const missed = await giveChecked(L, "l8Give");

@@ -26,15 +26,15 @@ moonlit night.
 |---|---|---|
 | Intro | `intro` | Meets Swappy and Cluster; sees what happens if the balance tips |
 | Levels 1–3 | `L1` `L2` `L3` | Counts the mass on the pans and drags the matching gold bar to Swappy |
-| Level 4 | `L4a` `L4c` `L4g` | The mystery crown, x + 3 = 8: labels its parts (variable, constant, expression, equation, LHS, RHS). Sees that both sides stay equal when they swap places (animated). Sorts cards into "Equation" and "Not an equation" by dragging. Chooses a bar, checks it and swaps |
+| Level 4 | `L4a` `L4c` `L4g` | The mystery crown, x + 3 = 8: labels its parts (variable, constant, expression, equation, LHS, RHS). Sees that both sides stay equal when they swap places: the equation's sides and the balance's pans change places together. Sorts cards into "Equation" and "Not an equation" by dragging. Chooses a bar, checks it and swaps |
 | Level 5 | `L5` | Forms 2x + 3 = 15: chooses the LHS, then the RHS, then a bar for each crown |
-| Level 6 | `L6` | Picks x + 8 = 23. Swappy thinks of trying values, then solves it directly: 23 splits into 8 + 15 and 8 is removed from both sides |
-| Level 7 | `L7` | Picks 2x = 14 and divides both sides into two equal groups |
-| Level 8 | `L8` | Picks 2x + 3 = 19, drags 3 coins off each side, then makes two equal groups |
+| Level 6 | `L6` | Picks x + 8 = 23 (after a wrong pick, "x + 8" and "23" appear under their pans as they are named). x = 10 and x = 12 are tried on the balance, as in Part 1; then 23 splits into 8 + 15 and 8 is removed from both sides. The check ends: LHS 23, RHS 23, both sides equal, so x = 15 is the solution |
+| Level 7 | `L7` | Picks 2x = 14 and divides both sides into two equal groups; the check ends as in Level 6 |
+| Level 8 | `L8` | Picks 2x + 3 = 19, taps 3 coins off each side, then makes two equal groups on the pans; the check ends as in Level 6 |
 | Without the balance | `S1` `S2` `S3` | S1: "Add 4 to both sides" (x − 4 = 7). S2: the same step as transposition, the term hopping across the = with its sign changed (2x + 3 = 19). S3: the four inverse operations, a card worked in the centre, then put in its box |
 | Practice | `P` | "Find the value of x": five equations, a row at a time, by choosing the operation and the value |
 | Recap | `R` | One equation on top and two boxes below it, **Balance** and **Transposition**, solved both ways |
-| Word problems | `W1` `W2` `W3` | Pencils (x + 6 = 18), notebooks (3x = 45), points (3x + 4 = 25): choose the expression from a drop-down, then solve |
+| Word problems | `W1` `W2` `W3` | Pencils (x + 6 = 18), notebooks (3x = 45), points (3x + 4 = 25). Each is told as a picture in one row ("? pencils + 6 more pencils = 18 pencils"); the ? becomes x; the expression is chosen to complete "□ = 18". Then "Let's find the value of x.": right at once, "Correct! …"; wrong, "Oops! Let's do it together." and the equation is solved a step at a time. Both ways end on the picture, with the answer in place of the ? |
 | Finale | `finale` | "Quest complete! All crowns collected!" |
 
 Swappy collects 11 crowns in all, and the Word Treasure collects 8 words (variable, constant,
@@ -93,16 +93,38 @@ From the storyboard and the design debrief of 2026-12-17:
   numpy, scipy and Pillow).
 - **Same animations and logic** as Crown Quest: the balance, the swap, hints, Cluster waking, the
   equation written in step with the voice.
-- **Sides interchanged, animated:** "Both sides are equal, even if we interchange them" (Level 4).
+- **Sides interchanged, animated:** "Both sides are equal, even if we interchange them" (Level 4):
+  the balance's pans swap with the equation's sides.
 - **"Is it an equation?"** is an interactive sort (drag each card into its box), not Yes/No buttons.
 - **Forming the equation:** the LHS first, then the RHS (Level 5); the equation chosen from three
   (Levels 6–8).
-- **Level 8 coin by coin:** 3 coins are dragged off both sides before the grouping.
+- **Level 8 coin by coin:** 3 coins are tapped off both sides before the grouping.
 - **Solving without the balance, transposition with the sign change, and inverse operations**
   (cards in the centre, then four boxes), as in S1–S3.
 - **Practice** asks "Find the value of x"; the **recap** shows the two ways side by side.
 - **Word problems** use drop-down choices, as in Crown Quest Part 2, and the quest ends with "Quest
   complete, all crowns collected".
+
+### Review of 2026-12-22
+
+- Swappy wears his crown in his rest pose (no proud pose). He peeks out from behind the tree,
+  head and body together.
+- The gorilla's roar says "CLUSTER!".
+- Levels 1–3: a wrong bar only says "Oops! The balance tipped. Try another bar."
+- Level 4: "They are constants." shows one Constant label joined to 3 and 8, and Variable fades.
+  The right pan's coins no longer light up by mistake. The pans swap with the sides of the
+  equation. A right card in the sort is not explained.
+- The check panel uses brackets: LHS = (2 × 6) + 3.
+- Level 6: "x + 8" and "23" appear under their pans as they are named. x = 10 and x = 12 are
+  tried on the balance, as in Part 1. "There are 8 units beside the crown." is the whole line.
+- Levels 6–8 end their check as Part 1 does: the left-hand side, the right-hand side, "Both sides
+  are equal.", "So, x = … is the solution."
+- Level 8: the coins are tapped off (no dragging), the crowns don't light up, and the two equal
+  groups stay on the pans.
+- Word problems: the picture is one row across the top, larger, with "? pencils", "6 more
+  pencils" and "18 pencils" under it; the six pencils drop in one by one, all of one height. The
+  rest goes as in the chapter table above. In the steps, what is done to both sides (− 6) is lit
+  in gold.
 
 ## Run it
 

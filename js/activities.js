@@ -233,6 +233,7 @@
       this.content.innerHTML = "";
       this.shown = null;
       CQ.zippy.setVisible(true); // still under the dark: he is simply there as it lifts
+      CQ.balance.unswap(); // (the pans' things back where they began: flip)
       CQ.balance.glowSides(false);
       CQ.balance.beam.classList.remove("glow-eq");
       this.panLights(null);
@@ -250,6 +251,7 @@
       this.landing = null;
       this.framed = false;
       CQ.focus.off(true);
+      CQ.balance.unswap();
       CQ.balance.glowSides(false);
       CQ.balance.beam.classList.remove("glow-eq");
       this.panLights(null);
@@ -260,6 +262,7 @@
       this.opens++;
       this.shown = null;
       this.landing = null;
+      CQ.balance.unswap();
       CQ.balance.beam.classList.remove("glow-eq");
       this.panLights(null);
       CQ.xPan.reset(); // (the scene is set up again: the crown is back)
@@ -285,6 +288,7 @@
       this.renders = (this.renders || 0) + 1; // (cues of a beat drawn before don't act on this one)
       const c = this.content;
       c.innerHTML = "";
+      if (!s.flip) CQ.balance.unswap(true); // (Back from the sides interchanged: they go back, as they came)
       CQ.balance.glowSides(false); // (a beat's pans glow only in that beat)
       this.panLights(null);
       CQ.balance.beam.classList.remove("glow-eq");
@@ -411,6 +415,27 @@
         if (lb.cue) l.dataset.cue = lb.cue;
         CQ.pos(l, r.cx, r.y - 22);
       });
+      // one label over two parts, a line drawn down from it to each, ending in a dot on the part
+      // (s.fork = { ids: [[…], […]], text, color, cue }: Constant once, over 3 and 8; review, 2026-12-22:
+      // "From 3 and 8 make a marking to show constant once"). The lines come first, then the label.
+      if (s.fork) {
+        const f = s.fork;
+        const key = "fork:" + f.text;
+        const ends = f.ids.map((ids) => {
+          const r = groupRect(eqn, ids);
+          return { x: r.cx, y: Math.min(...ids.map((id) => inkTop(tok(id)))) - 14 };
+        });
+        const cx = (ends[0].x + ends[ends.length - 1].x) / 2;
+        const top = Math.min(...ends.map((e) => e.y)) - 78; // (the label's bottom)
+        const lines = add(CQ.el("div", "fork-lines " + (f.color || ""), d), key);
+        lines.innerHTML =
+          `<svg width="${eqn.offsetWidth}" height="${eqn.offsetHeight}" aria-hidden="true">` +
+          ends.map((e) => `<path pathLength="1" d="M${e.x} ${e.y} L${cx + (e.x - cx) * 0.22} ${top}"/><circle cx="${e.x}" cy="${e.y}" r="8"/>`).join("") +
+          `</svg>`;
+        const l = add(CQ.el("div", "grp-label above " + (f.color || ""), d, CQ.rich(f.text)), key);
+        CQ.pos(l, cx, top + 6);
+        if (f.cue) [lines, l].forEach((el) => (el.dataset.cue = f.cue));
+      }
       // pictures over the equation are copies of the things on the balance, and fly over from there
       // (data-fly: which thing on the left pan)
       if (s.crown) {
@@ -613,6 +638,7 @@
                 // stays, as it does uncued
                 if (el.classList.contains("nb-row") || el.classList.contains("x-sub")) CQ.anim(el, [{ opacity: 0, scale: "0.7" }, { opacity: 1, scale: "1.08", offset: 0.7 }, { opacity: 1, scale: "1" }], { duration: 520, easing: CQ.EASE.out, keep: false });
                 else if (el.classList.contains("tag-box") || el.classList.contains("grp-outline")) drawBox(el, 0); // a box is drawn
+                else if (el.classList.contains("fork-lines")) drawLines(el, 0); // its lines drawn up from the parts
                 else CQ.anim(el, [{ opacity: 0, translate: "0 10px" }, { opacity: 1, translate: "0 0" }], { duration: 600, easing: CQ.EASE.out, keep: false });
                 if (i === 0) CQ.audio.play("ui.pop", { volume: 0.55 });
                 if (el.classList.contains("grp-label")) writeIn(el, 150, 45); // its name is written in
@@ -637,6 +663,7 @@
           const fliers = el.matches("[data-fly]") ? [el] : [...el.querySelectorAll("[data-fly]")];
           if (fliers.length) return this.flyIn(fliers, at, sig);
           if (el.classList.contains("tag-box") || el.classList.contains("grp-outline")) return drawBox(el, at); // a box is drawn
+          if (el.classList.contains("fork-lines")) return drawLines(el, at);
           CQ.anim(el, [{ opacity: 0, translate: "0 10px" }, { opacity: 1, translate: "0 0" }], { duration: 600, delay: at, easing: CQ.EASE.out, keep: false });
           if (el.classList.contains("grp-label")) writeIn(el, at + 150, 45); // a label's word is written in
         });
@@ -732,12 +759,16 @@
       if (L.pan) this.panLights(L.pan);
     },
     // The left pan's crown and coins lit with the signs they stand for: "crown" (gold, like x), "coins"
-    // (orange, like the constant 2), "both", or null (none).
+    // (orange, like the constant 3), "both", or null (none). The right pan's coins (lit orange with the 8
+    // in "The values of 3 and 8…") go plain each time too: they used to stay lit through the formula
+    // screen's later beats (review, 2026-12-22: "The right side coins will not be highlighted… Its
+    // getting highlighted everytime").
     panLights(which) {
       CQ.balance.items.left.forEach((it) => {
         it.el.classList.toggle("glow", it.type === "crown" && (which === "crown" || which === "both"));
         it.el.classList.toggle("glow-const", it.type === "coin" && (which === "coins" || which === "both"));
       });
+      CQ.balance.items.right.forEach((it) => it.el.classList.remove("glow-const"));
     },
     // One pan's things in its side's colour (left: teal, like the LHS; right: orange, like the RHS).
     sideGlow(side) {
@@ -746,6 +777,9 @@
     // "Both sides are equal, even if we interchange them." (Simran's debrief, 2026-12-17: animate the sides
     // interchanging): the copy of the equation under it fades in, then its two sides change places, x + 3
     // over the top to the right and 8 under it to the left, the = staying between them: 8 = x + 3. Once.
+    // The balance's pans change places with them, at the same time and the same way: the crown and its
+    // three coins over to the right, the 8 coins under them to the left (review, 2026-12-22: "we can
+    // interchange the balance LHS and RHS as well with the equation"; CQ.balance.swapPans).
     flip() {
       const row = this.content.querySelector(".flip-row");
       if (!row || row.flipped) return;
@@ -761,6 +795,7 @@
         // the new order: 8 = x + 3
         [by("r"), by("eq"), by("x"), by("plus"), by("c")].forEach((t) => row.insertBefore(t, row.deco));
         CQ.audio.play("ui.swoosh");
+        if (!CQ.balance.swapped) CQ.balance.swapPans(false, 1100);
         const lift = row.offsetHeight * 0.55;
         toks.forEach((t) => {
           const dx = was.get(t) - t.offsetLeft;
@@ -901,16 +936,15 @@
     // with its crown as the voice says "a symbol" (the symbol is x)
     { id: "l4c3", s: { hl: ["x"], bal: "crown", cue: { hl: "a symbol", bal: "a symbol" }, tags: [{ ids: "x", text: F.variable, color: "var", cue: "A variable" }] }, gem: "variable" },
     // The constants: 3 lights in orange with the three coins beside the crown on "3", 8 with the right pan's
-    // coins on "8"; their Constant labels come in above them on "They are" (the storyboard: Constant above 3
-    // and 8, Variable below x, kept from the line before)
+    // coins on "8"; on "They are" a line is drawn up from each of them to one Constant label over the two
+    // (review, 2026-12-22: "From 3 and 8 make a marking to show constant once"; there was a Constant label
+    // over each). The Variable tag kept from the line before fades back, x with it, as the line begins
+    // (same review: "Remove variable or dehighlight it").
     {
       id: "l4c4",
       s: {
-        tags: [{ ids: "x", text: F.variable, color: "var" }],
-        labels: [
-          { ids: ["c"], text: F.constant, color: "const", cue: "They are" },
-          { ids: ["r"], text: F.constant, color: "const", cue: "They are" },
-        ],
+        tags: [{ ids: "x", text: F.variable, color: "var", fade: "The values" }],
+        fork: { ids: [["c"], ["r"]], text: F.constant, color: "const", cue: "They are" },
         steps: [
           { cue: "of 3", lit: { ids: ["c"], tok: "const" }, coins: "left" },
           { cue: "and 8", lit: { ids: ["r"], tok: "const" }, coins: "both" },
@@ -1107,8 +1141,9 @@
   // Level 4 (the storyboard's "Now, let's identify a few equations."; Simran's debrief, 2026-12-17: no Yes /
   // No buttons, three or four cards): four cards in a tray in the middle, "Equation" at the left, "Not an
   // equation" at the right. A card dragged (or tapped, then its box tapped) into the right box snaps in
-  // with the chime, and the line says why ("It shows two expressions are equal.", "It has no equal sign.",
-  // "It is an inequality."); a wrong box: the screen shakes, red light glows in from its corners and the card
+  // with the chime, turning green, and nothing is said (review, 2026-12-22: "Not required. Once correct do
+  // not say anything."; it said why, "It shows two expressions are equal."); a wrong box: the screen
+  // shakes, red light glows in from its corners and the card
   // goes back to the tray (the same card wrong again: its box glows). The board comes over the formula
   // screen, which is left empty under it for Level 4's next part to write afresh.
   CQ.activityEquations = async function () {
@@ -1159,7 +1194,6 @@
     let finish;
     const done = new Promise((r) => (finish = r));
     const cards = [];
-    let why = Promise.resolve(); // the line saying why the last card went where it did
     const ctl = {
       hover(p) {
         Object.values(bins).forEach((bin) => bin.classList.toggle("hover", inRect(p, rectOf(bin, 10))));
@@ -1198,9 +1232,8 @@
           CQ.audio.play("correct");
           CQ.track("answer", { activity: "equations", card: el.card.eq, choice: bin.kind, correct: true });
           placed++;
-          // why: said as it lands (the child's next card waits for the line: CQ.turn)
-          why = CQ.say(el.card.reason, { advance: "auto", pause: 200 }).catch(() => {});
-          if (placed === cards.length) why.then(() => CQ.run.wait(500)).then(finish, () => {});
+          // nothing said: the last card in, a moment to see it land, then the praise
+          if (placed === cards.length) CQ.run.wait(900).then(finish, () => {});
         } else {
           el.misses = (el.misses || 0) + 1;
           CQ.track("answer", { activity: "equations", card: el.card.eq, choice: bin.kind, correct: false, attempt: el.misses });
@@ -1322,6 +1355,16 @@
   // A box is drawn round its part, from left to right, from `at` ms (hidden until then).
   function drawBox(el, at) {
     return CQ.anim(el, [{ clipPath: "inset(-16px 100% -16px -16px)" }, { clipPath: "inset(-16px -16px -16px -16px)" }], { duration: 560, delay: at || 0, easing: CQ.EASE.out, keep: false });
+  }
+  // A fork's lines (s.fork): each dot pops on its part, then its line is drawn up to the label (a dash
+  // drawn out: stroke-dashoffset), from `at` ms.
+  function drawLines(el, at) {
+    at = at || 0;
+    el.querySelectorAll("circle").forEach((c) => CQ.anim(c, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: at, easing: CQ.EASE.out, keep: false }));
+    el.querySelectorAll("path").forEach((p) => {
+      p.style.strokeDasharray = "1";
+      CQ.anim(p, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: CQ.motion.reduced ? 1 : 420, delay: at + 120, easing: CQ.EASE.out, keep: false });
+    });
   }
   // Letters of el come in one after another, as if written: from `at` ms, `each` ms apart. Returns
   // when it will be done (ms).

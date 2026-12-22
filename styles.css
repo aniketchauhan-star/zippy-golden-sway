@@ -586,6 +586,12 @@ html.lite .bg-flies {
   height: 0;
   pointer-events: none;
 }
+/* the box he peeks in: nothing of him shows left of it (js/world.js, PEEK.left) */
+.zippy-peek-box {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
 .zippy-rig {
   position: absolute;
   left: 0;
