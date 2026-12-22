@@ -530,7 +530,7 @@
   // operation.": 2x = 19 − 3, its − 3 hopping across from the + 3 of the equation; "This equivalent
   // rearrangement is called transposition.": the long way goes, the − 3 stays lit, Transposition comes
   // beside it; 2x = 16; "Transpose multiplication as division.": x = 16 ÷ 2, its ÷ 2 hopping from the 2 of
-  // 2x; "So, x = 8."
+  // 2x, Transposition beside it too; "So, x = 8."
   async function runS2() {
     const S = CQ.slate.open();
     const D = C().noBalance.s2;
@@ -554,7 +554,8 @@
     const said4 = say("s2d", { advance: "auto", pause: 700 });
     await S.drop([B]);
     await until("s2d", "called transposition");
-    S.tag(Cr, C().glossary.find((w) => w.id === "transposition").word);
+    const transWord = C().glossary.find((w) => w.id === "transposition").word;
+    S.tag(Cr, transWord);
     if (!CQ.gems.have.has("transposition")) CQ.gems.collect("transposition");
     await said4;
     const Dr = await S.add(D.two);
@@ -563,6 +564,7 @@
     await until("s2e", "Transpose");
     const E = await S.add(D.div, null, { hold: true });
     await S.hop(Dr.querySelector(".sl-mv"), E.querySelector(".sl-mv"), D.hop2[0], D.hop2[1]);
+    S.tag(E, transWord); // (this one is a transposition too: the 22 December review)
     await said5;
     const said6 = say("s2f", { advance: "auto", pause: 1200 });
     await until("s2f", "x =");
