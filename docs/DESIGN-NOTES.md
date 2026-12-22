@@ -286,7 +286,7 @@ If the sheet is replaced, re-measure `BALANCE_PARTS` and `ART`.
 - `BAR_BASE`, `BAR_W` and `STAND_W`: where the gold bars rest, and the bars' and stands' sizes. `STAND_REST` is where a bar sits on the stand's top face.
 - `CROWN_W`, `COIN_W` and `PAN_BAR_W`: the sizes of things on the plates (they stand on the plate's top). Keep coin faces fully visible: children tap them to count. `CROWN_W` is a crown of 5 units: a heavier crown is drawn bigger (its width goes with the cube root of its mass, `crownW()` in js/world.js), so Level 8's 15-unit crown and its 8 bar just fill the plate.
 
-Zippy hangs by his tail from the longest vine in `art/props/tree bails.png` (`vineE`; see `CQ.makeVine` in `js/world.js`). The vine comes down from the tree's branch, and its tip sits in the curl of his tail.
+Swappy hangs by his tail from the twisted vine he holds on the start screen, made long by `tools/make_liana.py` (`IMAGES.liana` and `lianaLow`; see `CQ.makeVine` in `js/world.js`). The vine comes down from above the screen. It goes behind the arch of his tail, through its curl, in front of its tip, and on down behind his head, so his tail is wrapped round it. The tool colours it for the night: the same twist and leaves, in the dark teal of the tree's leaves, with the moon's cool light down its right side and its left side in shade (the start screen's vine is lit like day). (Until 2026-12-22 it was the longest vine in `art/props/tree bails.png`, `vineE`, whose tip only sat in the curl of his tail.)
 
 The original PNGs stay in `art/`. If you change any of them (keep the same file names, and the 4 × 2 frame layout for character sheets), run:
 

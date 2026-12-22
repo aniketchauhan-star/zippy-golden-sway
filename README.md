@@ -60,6 +60,13 @@ From the storyboard and the design debrief of 2026-12-17:
   gorilla is Cluster (both 2026-12-18). The code still calls them `zippy_*` and `grumble_*` (and keys
   such as `nameZippy` and `nameGrumble`), and the game's title is still "Zippy's Golden Swap", as the
   title sign says.
+- **Swappy's vine (2026-12-22):** his tail is wrapped round a real vine, the twisted one he holds on
+  the start screen. The vine comes down behind the arch of his tail, through its curl, and in front
+  of its tip (before, a leafy garland ended in a point that only touched the curl of his tail).
+  `python3 tools/make_liana.py` cuts the vine from `start screen.png` and makes it long enough for
+  every swing (`assets/bg/liana.webp` and `liana-low.webp`); `CQ.makeVine` in `js/world.js` hangs
+  it. It is coloured for the night, like the tree's leaves, with the moon's light down its right side
+  (on the start screen it is lit like day).
 - **New start screen (2026-12-18):** the designer's own: the jungle valley with its waterfall between
   two stone pillars, Swappy on his vine, the golden scale on a mossy stone with the gold bar and the
   crown on its pans, the gorilla leaning on his ledge, the title sign, and a green play button set in

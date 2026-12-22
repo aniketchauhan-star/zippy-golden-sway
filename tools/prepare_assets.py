@@ -295,7 +295,7 @@ SHEETS = []
 # (key, source file, output, crop box or None for auto, downscale factor)
 PROPS = [
     # (The balance is built from the elements.png pieces: see the balance section of js/world.js.)
-    ("vineE", "props/tree bails.png", "bg/vine-e.png", (1260, 136, 176, 814), 1),  # the vine Zippy hangs from
+    # (Swappy's vine is made by tools/make_liana.py from the start screen's own vine, since 2026-12-22.)
     ("bar", "props/number bricks.png", "props/bar.png", None, 2),
     ("coin", "props/number coin.png", "props/coin.png", None, 4),
     ("crown", "props/crown.png", "props/crown.png", None, 3),

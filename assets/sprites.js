@@ -16,7 +16,8 @@ window.SPRITES = {
 };
 
 window.IMAGES = {
-  vineE: { src: "assets/bg/vine-e.webp", w: 176, h: 814 },
+  liana: { src: "assets/bg/liana.webp", w: 159, h: 2118, ax: 79.5, ay: 2100 },
+  lianaLow: { src: "assets/bg/liana-low.webp", w: 52, h: 280, ax: 25.5, ay: 18 },
   bar: { src: "assets/props/bar.webp", w: 559, h: 258 },
   coin: { src: "assets/props/coin.webp", w: 222, h: 220 },
   crown: { src: "assets/props/crown.webp", w: 414, h: 338 },

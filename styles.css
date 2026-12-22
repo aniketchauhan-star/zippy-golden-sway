@@ -573,8 +573,8 @@ html.lite .bg-flies {
   pointer-events: auto;
   cursor: pointer;
 }
-/* The green vine from tree bails.png that Zippy hangs from by his tail. js/world.js places and
-   rotates it so its pointed end sits in the curl of his tail. */
+/* The vine Swappy hangs from, his tail wrapped round it (tools/make_liana.py): its pictures are in his
+   body, and js/world.js (makeVine) places them and turns the long one as he swings. */
 .hang-vine {
   position: absolute;
   pointer-events: none;

@@ -547,36 +547,53 @@
     }
   }
 
-  // ================================================================== Zippy's vine (tree bails.png)
-  // Zippy hangs by his tail from the longest green vine in tree bails.png. It comes down from above
-  // the screen and its pointed end sits in the curl of his tail; the vine is drawn behind him, so his
-  // tail wraps in front of it.
-  const VINE = {
-    key: "vineE",
-    scale: 0.6,
-    end: { x: 117, y: 808 }, // the vine's pointed end in vine-e.png
-    top: { x: 85, y: 44 }, // the middle of its top (the strand leans a little)
-  };
-  // Where the vine's end sits in the curl of Zippy's tail, measured from the top of his tail in
-  // source-art pixels (the same "?" curl appears in every pose): in Swappy's sheets, the hollow under
-  // the arch of his tail, inside its hook.
-  const VINE_END_SRC = { x: 1, y: 56 };
-  const VINE_LEAN = Math.atan2(VINE.top.x - VINE.end.x, VINE.end.y - VINE.top.y);
-  // Vine end position for a Zippy sprite drawn at `scale` whose tail top is at (x, y).
-  CQ.vineEndFor = (x, y, scale) => ({ x: x + VINE_END_SRC.x * scale, y: y + VINE_END_SRC.y * scale });
-  CQ.makeVine = function (parent, cls) {
-    const im = IMAGES[VINE.key];
-    const e = CQ.img(VINE.key, "hang-vine" + (cls ? " " + cls : ""), parent);
-    e.style.width = im.w * VINE.scale + "px";
-    e.style.height = im.h * VINE.scale + "px";
-    e.style.transformOrigin = `${VINE.end.x * VINE.scale}px ${VINE.end.y * VINE.scale}px`;
-    return e;
-  };
-  // Put the vine's end at (x, y), pointing up at `angle` (radians, clockwise from straight up).
-  CQ.placeVine = function (e, x, y, angle) {
-    e.style.left = x - VINE.end.x * VINE.scale + "px";
-    e.style.top = y - VINE.end.y * VINE.scale + "px";
-    e.style.transform = `rotate(${((angle || 0) - VINE_LEAN).toFixed(4)}rad)`;
+  // ================================================================== Zippy's vine
+  // Swappy hangs by his tail from a vine, his tail wrapped round it (review, 2026-12-22: "it's not
+  // looking like it's hanging on the vine ... let's make a natural look"; he hung under the pointed end
+  // of a leafy garland, which only touched the curl of his tail). It is the twisted vine he holds on the
+  // start screen, made long by tools/make_liana.py. It comes down from above the screen behind the arch
+  // of his tail, through its curl, in front of the tip of his tail, and on down behind his head. Three
+  // pictures, in his body, so they move and bounce with him:
+  //   the long vine (IMAGES.liana): from above the screen to a point in the arch of his tail (GRIP),
+  //     which it turns round to hang from the top of the vine (A) as he swings;
+  //   the bit in the curl (IMAGES.lianaLow), from behind the arch to behind his head, behind him;
+  //   the same bit again in front of him, only where the tip of his tail is (TIP): the tip of his tail
+  //     goes round behind the vine.
+  const LIANA = { scale: 0.48 }; // the vine's px -> the stage's (19 px wide: as thick, for his size, as on the start screen)
+  // Measured from the top of his tail in source-art pixels (his tail is the same in every sheet): the
+  // point in the arch of his tail that the vine turns round (out of sight behind the arch: the arch is
+  // 3-36 px down there), and a box round the inside of the tip of his tail, under the arch and above the
+  // crown he wears (WORN, whose top is lower than 70 px left of x 24, where the vine's right edge is).
+  const GRIP_SRC = { x: 12, y: 20 };
+  const TIP_SRC = [
+    [14, 40],
+    [34, 40],
+    [34, 70],
+    [14, 70],
+  ];
+  // Frames where a crown he lifts up high comes into the curl of his tail: the vine stays behind it.
+  const TIP_HIDDEN = { zippy_crown: [1], zippy_scared_crown: [7] };
+  // The vine's pictures in his body (whose (0, 0) is the top of his tail, scale k): they go in behind and
+  // in front of his sprite, which is made between the two calls.
+  CQ.makeVine = function (body, k) {
+    const s = LIANA.scale;
+    const g = { x: GRIP_SRC.x * k, y: GRIP_SRC.y * k };
+    const put = (key, cls) => {
+      const im = IMAGES[key];
+      const e = CQ.img(key, "hang-vine " + cls, body);
+      CQ.box(e, g.x - im.ax * s, g.y - im.ay * s, im.w * s, im.h * s);
+      e.style.transformOrigin = `${im.ax * s}px ${im.ay * s}px`;
+      return e;
+    };
+    const v = { grip: g, up: put("liana", "vine-up"), low: put("lianaLow", "vine-low") };
+    v.front = () => {
+      const e = put("lianaLow", "vine-front");
+      const im = IMAGES.lianaLow;
+      const pts = TIP_SRC.map(([x, y]) => `${(x * k - g.x + im.ax * s).toFixed(1)}px ${(y * k - g.y + im.ay * s).toFixed(1)}px`);
+      e.style.clipPath = `polygon(${pts.join(", ")})`;
+      return (v.frontEl = e);
+    };
+    return v;
   };
 
   // ================================================================== Zippy
@@ -656,21 +673,23 @@
       this.swayT = 0;
       this.sway = 0;
       this.tilt = TILT;
-      // the green vine he hangs from (drawn behind him, so his tail wraps in front of it)
-      this.vine = CQ.makeVine(layer, "zippy-vine");
-      this.tipOff = CQ.vineEndFor(0, 0, this.k);
       this.rig = CQ.el("div", "zippy-rig", layer);
       this.body = CQ.el("div", "zippy-body", this.rig);
+      // the vine he hangs from, his tail wrapped round it: behind him, then in front of the tip of his tail
+      this.vine = CQ.makeVine(this.body, this.k);
       this.sprite = new CQ.Sprite(this.body, "zippy-sprite", this.k);
+      this.vine.front();
       this.heldEl = CQ.el("div", "held hidden", this.body);
       this.wornEl = CQ.img("crown", "worn-crown hidden", this.body); // the crown on his head (WORN)
       this.held = null;
       this.wearing = false; // the crown he won is on his head (until the level ends)
       this.poseName = "";
       this.lastTap = 0;
-      this.sprite.onShow = () => {
+      this.sprite.onShow = (sheet, frame) => {
         this.placeHeld(); // what he holds follows his hands, frame by frame
         this.placeWorn(); // and the crown he wears, his head
+        // a crown lifted up high into the curl of his tail is in front of the vine
+        this.vine.frontEl.classList.toggle("hidden", !!(TIP_HIDDEN[sheet] && TIP_HIDDEN[sheet].includes(frame)));
       };
       this.pose("idle");
       CQ.ticker.add((dt) => this.update(dt));
@@ -688,12 +707,14 @@
       this.sway = this.swayAmp * Math.sin(this.swayT * 1.7);
       const th = this.theta + this.sway;
       const P = this.P;
-      // The vine swings from A (above the screen); its pointed end sits in the curl of his tail.
+      // The vine hangs from A (above the screen) to the point in the arch of his tail (on the stage: g),
+      // and turns round that point, in his body, which leans less than the vine (tilt).
       const a = -th * this.tilt * deg;
-      const o = this.tipOff;
-      const ex = P.x + o.x * Math.cos(a) - o.y * Math.sin(a);
-      const ey = P.y + o.x * Math.sin(a) + o.y * Math.cos(a);
-      CQ.placeVine(this.vine, ex, ey, Math.atan2(this.A.x - ex, ey - this.A.y));
+      const o = this.vine.grip;
+      const gx = P.x + o.x * Math.cos(a) - o.y * Math.sin(a);
+      const gy = P.y + o.x * Math.sin(a) + o.y * Math.cos(a);
+      const lean = Math.atan2(this.A.x - gx, gy - this.A.y); // clockwise from straight up
+      this.vine.up.style.transform = `rotate(${(lean - a).toFixed(4)}rad)`;
       this.rig.style.transform = `translate(${P.x}px, ${P.y}px) rotate(${-th * this.tilt}deg)`;
     }
     // Where he holds things now (or in another sheet and frame), from the tip of his tail.
@@ -1154,8 +1175,7 @@
       this.swayAmp = 2.2;
     }
     setVisible(on) {
-      this.rig.style.visibility = on ? "visible" : "hidden";
-      this.vine.style.visibility = on ? "visible" : "hidden";
+      this.rig.style.visibility = on ? "visible" : "hidden"; // (his vine too: it is in his body)
     }
     // In front of the balance while he takes the crown (js/flow.js, swapOnPan): he, what he carries and
     // the sparkles round him are drawn over it, even while it is still lifted over a look that has just
