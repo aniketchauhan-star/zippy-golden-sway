@@ -771,26 +771,26 @@
   // mockups, 2026-12-22: "? pencils + 6 more pencils = 18 pencils", one row, the pictures larger), built as
   // the voice tells the problem (pieces popping in on their words). Its unknown (the box's ?, the price tags,
   // the number of tasks) turns into x as x is named, and into the answer at the end, when the picture comes
-  // back. Each piece is a photograph of the real thing (asked 2026-12-18: "natural things, not AI
-  // generated"; until then they were drawn here in SVG), cut out by tools/make_word_pics.py into assets/word/
-  // (each photo's source and author are listed there); its words are keys (pic…). [width, height] as shown.
+  // back. Each piece is the user's own picture, in the cartoon style of a pencil box they drew (2026-12-22:
+  // "this type of things I want to create by ChatGPT"; before, photographs, and before those, SVG drawn
+  // here), trimmed by tools/make_word_pics.py from art/props/ into assets/word/. Every label in them is empty:
+  // the values are written on them here. Its words are keys (pic…). [width, height] as shown.
   const PICS = {
-    pbox: [440, 91], // a wooden school pencil box, its sliding lid shut
-    notebook: [180, 248], // a school exercise book
-    star: [204, 188], // a hand-sewn fabric star
-    sticky: [156, 105], // a pad of sticky notes
+    pbox: [480, 133], // a wooden pencil box, shut; ?, x, then the answer on the label on its lid
+    notebook: [185, 247.5], // a school exercise book
+    star: [204, 199], // a gold star: the bonus, +4 in its middle
+    sticky: [150, 76], // a pad of sticky notes: a task, +3 on its top note
   };
-  // five real pencils (plain wood, green with stripes, a thick red one, yellow with an eraser, dark green),
-  // [width, height] of their photos: shown all of one height (the mockup's "uniform" pencils), each as wide
-  // as its photo makes it
-  const PENCILS = { "pencil-1": [28, 377], "pencil-2": [26, 454], "pencil-3": [43, 508], "pencil-4": [28, 483], "pencil-5": [26, 344] };
+  // six pencils, one of each colour (red, orange, yellow, green, blue, purple), [width, height] as shown: all
+  // of one height (the mockup's "uniform" pencils)
   const PENCIL_H = 240;
-  const photo = (name) => `<img src="assets/word/${name}.webp" alt="" draggable="false" decoding="async">`;
+  const PENCILS = Object.fromEntries([1, 2, 3, 4, 5, 6].map((i) => ["pencil-" + i, [26, PENCIL_H]]));
+  const picture = (name) => `<img src="assets/word/${name}.webp" alt="" draggable="false" decoding="async">`;
   // loaded with the game's script, so they are in when the word problems come (kept here, so they stay loaded)
   const preloaded = Object.keys(PICS)
     .concat(Object.keys(PENCILS))
     .map((name) => Object.assign(new Image(), { src: `assets/word/${name}.webp` }));
-  // a piece sized to its photo
+  // a piece sized to its picture
   const sized = (e, name) => {
     const [w, h] = PICS[name] || [(PENCILS[name][0] * PENCIL_H) / PENCILS[name][1], PENCIL_H];
     e.style.width = w.toFixed(1) + "px";
@@ -868,16 +868,15 @@
     const rich = (id, v) => CQ.rich(T(id, { v }));
     if (kind === "pencils") {
       // [box ?] + [6 pencils] = [box 18], each with its words under it
-      const box = sized(piece("pic-box", photo("pbox"), 330, 330), "pbox");
+      const box = sized(piece("pic-box", picture("pbox"), 330, 310), "pbox");
       const face = CQ.el("span", "pic-val q", box, "?");
       const boxLabel = piece("pic-label q", rich("picPencils", "?"), 330, 445);
       const plus = piece("pic-sign", "+", 625, 300);
-      // six pencils standing side by side (the sixth: the yellow one again, turned round)
-      const six = ["pencil-4", "pencil-3", "pencil-2", "pencil-5", "pencil-1", "pencil-4"];
-      const pencils = six.map((name, i) => sized(piece("pic-pencil" + (i === 5 ? " flip" : ""), photo(name), 740 + i * 42, 375 - PENCIL_H / 2), name));
+      // six pencils standing side by side, their feet on the boxes' line
+      const pencils = Object.keys(PENCILS).map((name, i) => sized(piece("pic-pencil", picture(name), 740 + i * 42, 376 - PENCIL_H / 2), name));
       const moreLabel = piece("pic-label", rich("picMore"), 845, 445);
       const eq = piece("pic-sign", "=", 1060, 300);
-      const box2 = sized(piece("pic-box", photo("pbox"), 1350, 330), "pbox");
+      const box2 = sized(piece("pic-box", picture("pbox"), 1350, 310), "pbox");
       CQ.el("span", "pic-val", box2, CQ.rich(key(w.total)));
       const totalLabel = piece("pic-label", rich("picPencils", w.total), 1350, 445);
       P.tell = (id) => {
@@ -900,7 +899,7 @@
       };
     } else if (kind === "notebooks") {
       // three notebooks, a price tag under each, = the total
-      const books = [0, 1, 2].map((i) => sized(piece("pic-book", photo("notebook"), 330 + i * 215, 245), "notebook"));
+      const books = [0, 1, 2].map((i) => sized(piece("pic-book", picture("notebook"), 330 + i * 215, 245), "notebook"));
       const tags = [0, 1, 2].map((i) => piece("pic-tag price", `<span class="pic-val q">${rich("picPrice", "?")}</span>`, 330 + i * 215, 430));
       const eq = piece("pic-sign", "=", 970, 270);
       const total = piece("pic-tag big", rich("picTotal"), 1265, 270);
@@ -914,13 +913,13 @@
       P.answer = (v) => all(rich("picPrice", key(v)), "ans");
     } else {
       // [the star: 4 bonus points] + [3 points a task, the tasks ?] = [25 points]
-      const star = sized(piece("pic-star", photo("star"), 250, 270), "star");
+      const star = sized(piece("pic-star", picture("star"), 250, 270), "star");
       CQ.el("span", "pic-val star-val", star, CQ.rich("+4"));
       const bonus = piece("pic-label", rich("picBonus"), 250, 445);
       const plus = piece("pic-sign", "+", 450, 270);
       const per = piece("pic-label", rich("picPerTask"), 790, 145);
       const cards = [0, 1, 2].map((i) => {
-        const c = sized(piece("pic-task", photo("sticky"), 610 + i * 180, 280), "sticky");
+        const c = sized(piece("pic-task", picture("sticky"), 610 + i * 180, 280), "sticky");
         CQ.el("span", "pic-val task-val", c, CQ.rich("+3"));
         return c;
       });

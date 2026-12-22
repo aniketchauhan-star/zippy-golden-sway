@@ -536,7 +536,7 @@ html.reduced-motion .pan-item.p2-take {
   transform: translate(-50%, -50%);
   transform-origin: 50% 50%;
 }
-/* each piece is a photograph of the real thing, cut out (assets/word/, made by tools/make_word_pics.py) */
+/* each piece is the user's own picture (art/props/, trimmed into assets/word/ by tools/make_word_pics.py) */
 .pic-part > img {
   display: block;
   width: 100%;
@@ -549,10 +549,7 @@ html.reduced-motion .pan-item.p2-take {
 .sl-pic.lit .pic-part:not(.pic-label):not(.pic-sign) > img {
   filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px rgba(255, 216, 77, 0.95));
 }
-/* (each piece's size is its photo's, set by js/golden.js: PICS) */
-.pic-pencil.flip > img {
-  transform: scaleX(-1); /* the sixth pencil: the yellow one again, turned round */
-}
+/* (each piece's size is its picture's, set by js/golden.js: PICS) */
 /* the unknown, and the numbers on the pictures */
 .pic-val {
   position: absolute;
@@ -562,11 +559,18 @@ html.reduced-motion .pan-item.p2-take {
   text-shadow: 0 0 0 transparent, -3px -3px 0 #3a2410, 3px -3px 0 #3a2410, -3px 3px 0 #3a2410, 3px 3px 0 #3a2410, 0 6px 10px rgba(0, 0, 0, 0.4);
   white-space: nowrap;
 }
-.pic-box > .pic-val {
-  left: 62%; /* on the box's lid */
-  top: 46%;
+/* on the cream label on the box's lid, in dark brown, as on the user's own box (the answer dark green) */
+.pic-box > .pic-val,
+.pic-box > .pic-val.xv {
+  left: 50%;
+  top: 28%;
   transform: translate(-50%, -50%);
-  font-size: 80px;
+  font-size: 46px;
+  color: #4a2a0e;
+  text-shadow: none;
+}
+.pic-box > .pic-val.ans {
+  color: #17703d;
 }
 .pic-val.xv {
   color: #ffd84d;
@@ -579,7 +583,7 @@ html.reduced-motion .pan-item.p2-take {
 }
 .star-val {
   left: 50%;
-  top: 56%;
+  top: 55%;
   transform: translate(-50%, -50%);
   font-size: 46px;
   color: #6b3e00;

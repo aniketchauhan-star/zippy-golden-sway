@@ -92,12 +92,14 @@ From the storyboard and the design debrief of 2026-12-17:
   `tools/make_sounds.py` lists every one; `python3 tools/make_sounds.py` remakes `assets/audio/`
   (it needs ffmpeg, or `pip install imageio-ffmpeg`). The sounds made in code in `js/audio.js` play
   only if a file can't.
-- **Word problems' pictures are photographs (2026-12-18):** real things, cut out of their photos,
-  no longer drawn in code. W1 has a wooden school pencil box with its lid shut (the ? is on the lid)
-  and six real pencils. W2 has a school exercise book, three times. W3 has a hand-sewn fabric star
-  for the bonus and a pad of sticky notes per task. `tools/make_word_pics.py` lists each photo's
-  source and author, fetches them into `art/word/` and cuts them into `assets/word/` (it needs
-  numpy, scipy and Pillow).
+- **Word problems' pictures are the designer's own (2026-12-22):** made in ChatGPT, in the cartoon
+  style of a pencil box the designer drew, from the prompts in
+  `docs/prompts/Word-Problem-Picture-Prompts.md`, and kept in `art/props/`. W1 has the wooden pencil
+  box (?, then x, then 12 on the label of its lid; 18 on the second box) and six pencils, one of each
+  colour. W2 has a school exercise book, three times. W3 has a gold star for the bonus (+4 on it) and
+  a pad of sticky notes per task (+3 on its top note). Every label in them is empty: the game writes
+  the values. `python3 tools/make_word_pics.py` trims them into `assets/word/` (it needs numpy, scipy
+  and Pillow). Before, they were photographs (2026-12-18), and before that drawings in code.
 - **Same animations and logic** as Crown Quest: the balance, the swap, hints, Cluster waking, the
   equation written in step with the voice.
 - **Sides interchanged, animated:** "Both sides are equal, even if we interchange them" (Level 4):
@@ -214,9 +216,5 @@ chapter table above.
   T. Breuer and S. Pika, from "Food-Associated Calling in Gorillas (Gorilla g. gorilla) in the
   Wild", *PLOS ONE* 11(2): e0144197 (2016), files S3 and S4 (CC BY 4.0); cut, filtered and
   levelled. His growl: "Gorilla 2" from MediaCollege.com (public domain)
-- Word problems' photographs, from Wikimedia Commons: exercise book by Sentulnase (CC BY-SA 4.0),
-  pencils by Henrik Abelsson (public domain), pencil box by Carnby (CC BY-SA 3.0), sticky-note pad
-  by Paul Williams (CC BY 2.0), fabric star by Friedrich Haag (CC BY-SA 4.0). The cut-outs in
-  `assets/word/` are shared under the same licences.
 - Fonts: Baloo 2 (SIL Open Font License) and Swifty Math for the x, based on Latin Modern Math
   (GUST Font License, see `assets/fonts/GUST-FONT-LICENSE.txt`)
