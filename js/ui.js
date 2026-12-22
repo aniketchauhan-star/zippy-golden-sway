@@ -434,6 +434,7 @@
       });
       this.text = null;
       this.lim = null; // the room the line on screen was laid out in (CAP_SCENE or CAP_DARK)
+      this.waiting = false; // true while the line's bar waits, unseen, for its voice to start (enter)
       this.busy = false; // true while the child is listening to the line again
       this.replays = 0;
       this.line = 0; // counts lines, so a voice that starts late can tell its line has gone
@@ -453,6 +454,13 @@
       this.replays++;
       this.busy = false;
       const n = ++this.line;
+      // The bar comes in with its first word, never before it (asked 2026-12-22: "Sometimes box pehle
+      // aata instruction ka and text baadme"): until then the bar is laid out but unseen (.cap-wait), as
+      // the device voice can take a second or more to start, and the bar used to stand there empty
+      // meanwhile. A line with no voice comes in at once. (What was still fading on the bar stops.)
+      if (this.el.getAnimations) this.el.getAnimations().forEach((a) => a.cancel());
+      this.waiting = true;
+      this.el.classList.add("cap-wait");
       this.el.classList.remove("hidden");
       this.layout();
       this.sr.textContent = CQ.speakable(text);
@@ -472,11 +480,25 @@
           this.shownAt = performance.now();
           this.reveal(n);
         }, 3500);
+      else this.enter(n);
+    },
+    // Line n's bar comes in (once): as its voice starts, or with the whole line when it has no voice.
+    enter(n) {
+      if (n !== this.line || !this.waiting) return;
+      this.waiting = false;
+      this.el.classList.remove("cap-wait");
       CQ.anim(this.el, [{ transform: "translateY(-12px)", opacity: 0.2 }, { transform: "translateY(0)", opacity: 1 }], {
         duration: 420,
         easing: CQ.EASE.out,
         keep: false,
       });
+    },
+    // A replay's voice has started (pass: that replay): the line, shown in full until now, types itself
+    // out again with it. (Not before: tapped to hear it again, the bar keeps its words while the voice
+    // gets ready, rather than standing there empty.)
+    retype(pass) {
+      if (pass === undefined || pass !== this.pass || !this.busy) return;
+      this.render(true);
     },
     // The line on one row in the room the bar has now (limits): at the bar's own size (styles.css,
     // --cap-base) where it fits; a line too long for that a little smaller (--cap-size), just small enough
@@ -533,7 +555,7 @@
         this.lim = lim;
         return;
       }
-      if (CQ.motion.reduced) return this.layout();
+      if (CQ.motion.reduced || this.waiting) return this.layout(); // (an unseen bar has nothing to fade)
       const n = this.line;
       CQ.anim(this.el, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: CQ.EASE.in, keep: false }).then(() => {
         if (n !== this.line || this.limits() !== lim) return; // (a new line has been laid out meanwhile)
@@ -612,6 +634,8 @@
     typeClip(n, pass, v) {
       this.typing = n;
       if (pass === undefined) this.mode = "voice";
+      this.enter(n);
+      this.retype(pass);
       const chars = this.chars; // (null: shown in full already, by a tap; the voice is still followed)
       const W = v.words && v.words.length === 2 * this.words.length ? v.words : null;
       const rate = v.rate || 1;
@@ -674,6 +698,8 @@
         start = performance.now();
         this.typing = n;
         if (pass === undefined) this.mode = "voice";
+        this.enter(n);
+        this.retype(pass);
         requestAnimationFrame(step);
       };
       synth.on((ev) => {
@@ -737,6 +763,7 @@
     // the voice never started. The whole line is shown.
     reveal(n, pass) {
       if (n != null && n !== this.line) return;
+      this.enter(this.line); // (its voice never started: the bar comes in with the whole line)
       if (pass !== undefined ? pass !== this.pass : this.busy) return; // a replay is typing it meanwhile
       if (!this.chars) return; // already in full
       this.chars = null;
@@ -750,8 +777,11 @@
       this.busy = false;
       this.mode = "whole";
       this.heard = -1;
-      if (now || this.el.classList.contains("hidden")) {
+      const unseen = this.waiting; // (a bar still waiting for its voice goes as it is: unseen)
+      this.waiting = false;
+      if (now || unseen || this.el.classList.contains("hidden")) {
         this.el.classList.add("hidden");
+        this.el.classList.remove("cap-wait");
         return;
       }
       CQ.anim(this.el, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, keep: false }).then(() => {
@@ -768,7 +798,6 @@
       const pass = ++this.pass; // the first voice ending now (cut short) must not touch the line
       this.busy = true;
       this.typing = 0;
-      this.render(true);
       CQ.audio.speak(CQ.speakable(this.text), { who: this.opts.who || "narrator", line: this.text, onStart: this.voiced(line, pass) }).then(() => {
         this.reveal(line, pass);
         if (n === this.replays) {

@@ -1346,6 +1346,12 @@ html.lite .bg-flies {
   outline: 4px solid #ffd84d;
   outline-offset: 4px;
 }
+/* a line waiting for its voice to start: laid out, unseen, not tappable; the bar comes in with its first
+   word (js/ui.js, CQ.caption.enter; asked 2026-12-22: the box came first and its words after) */
+.caption.cap-wait {
+  opacity: 0;
+  pointer-events: none;
+}
 .cap-text {
   flex: 1;
   min-width: 0;
