@@ -7,6 +7,14 @@ reference picture the user shared with it (a tree at the left under its leaves, 
 in the middle, a cliff with a waterfall and the full moon at the right, the stone floor in front), in the
 game's 1920 x 1080 stage, around where the game puts Zippy, Grumble, the balance and the bars.
 
+The cliff and the waterfall stand on the ground (user, 2026-12-22, with a picture of them ending above the
+floor, the misty hills showing under them: "the mountain is floating in the air, please fix the mountain
+and the water also, and slightly more cover the mound with grass"): the cliff's foot is drawn longer, down
+behind the floor (CLIFF_FOOT), and the waterfall too (FALL_LONGER), so the water falls behind the grass;
+the sheet's patch of grass, turned round, grows at their feet behind the floor's back edge (bgBank); and a
+few more of the cliff's own bushes grow on its bare rock (CLIFF_BUSHES): a bushy foot like the one at its
+far side, and one more clump on its face.
+
 Writes, into assets/bg/moonlit/:
   NN-<name>.webp   every layer, already sized (the sky at the back ... the flowers in front)
   fall-flow.webp   the streaks of light that run down the waterfall (js/world.js, bgFall)
@@ -71,8 +79,8 @@ PIECES = {
 # Back to front. x, y: the piece's top left; s: its scale (sheet px -> stage px); flip: turned round.
 # anim (js/world.js, buildBackground): null for the open landscape; for props (in front, fading under
 # the dark of a side view): "still", "canopy" (the leaves sway from the trunk), "fall" (the water runs),
-# "tuft" / "sway" (a plant sways from its foot). Props in a run share one box: the cliff and waterfall
-# stand behind the floor, the tree and the plants in front of it.
+# "tuft" / "sway" (a plant sways from its foot). Props in a run share one box: the cliff, the waterfall
+# and the grass at their feet stand behind the floor, the tree and the plants in front of it.
 #   The game around it (js/engine.js, CQ.L): Zippy hangs by his tail from a vine at x 420 that comes down
 # out of the leaves; Grumble sleeps at the bottom left (x 30-500, y 650-950) on the grass under the tree;
 # the balance stands in the middle (x 690-1480) with its base on the floor (y ~880); the bars' stools at
@@ -87,13 +95,32 @@ LAYOUT = [
     ("bgHills", "05-hills", "hills", -24, 478, 1.77, None, {}),
     ("bgCliff", "06-cliff", "cliff", 1578, 196, 1.62, "still", {"flip": True}),
     ("bgFall", "07-waterfall", "fall", 1716, 300, 1.6, "fall", {}),
-    ("bgFloor", "08-floor", "floor", -96, 796, 1.9, None, {}),
-    ("bgLawn", "09-lawn", "lawn", -96, 702, 1.85, None, {}),
-    ("bgTree", "10-tree", "tree", -35, -2, 2.0, "still", {}),
-    ("bgCanopy", "11-canopy", "canopy", -150, -172, 1.82, "canopy", {}),
-    ("bgTuft", "12-tuft", "tuft", 1772, 770, 1.8, "tuft", {}),
-    ("bgFlowers", "13-flowers", "flowers", 1662, 900, 1.62, "sway", {}),
+    # the grass at the cliff's foot: the patch of grass, turned round, behind the floor, so only its back
+    # edge and its blades show over the floor's back edge (y ~810-840 there), hiding where the cliff and
+    # the water meet the ground; its left end, low, is all behind the floor, clear of the balance
+    ("bgBank", "08-bank", "lawn", 1470, 736, 1.6, "still", {"flip": True}),
+    ("bgFloor", "09-floor", "floor", -96, 796, 1.9, None, {}),
+    ("bgLawn", "10-lawn", "lawn", -96, 702, 1.85, None, {}),
+    ("bgTree", "11-tree", "tree", -35, -2, 2.0, "still", {}),
+    ("bgCanopy", "12-canopy", "canopy", -150, -172, 1.82, "canopy", {}),
+    ("bgTuft", "13-tuft", "tuft", 1772, 770, 1.8, "tuft", {}),
+    ("bgFlowers", "14-flowers", "flowers", 1662, 900, 1.62, "sway", {}),
 ]
+# The cliff on the ground (2026-12-22). In the cut piece's own px (the sheet's, before the turn and the
+# scale; the game shows its right part, turned round to the left, x ~290-400).
+#  - its foot: the rows from y 330 down drawn 45 rows taller, so the rock goes down behind the grass and
+#    the floor (it ended at stage y ~790-806, above the floor's back edge at ~810-838);
+#  - bushes: a clump of the cliff's own bushes (the one round a point, in the piece's px), its foot's middle
+#    at (x, y), at a scale, maybe turned round. Each casts a soft shadow on the rock under it.
+CLIFF_FOOT = (330, 45)
+CLIFF_BUSHES = [
+    # from (x, y), to foot (x, y), scale, turned round
+    ((60, 345), (318, 392), 1.0, True),  # the bushy far foot, turned round, at the near foot
+    ((325, 160), (318, 238), 0.8, False),  # the small clump under the top, once more on the bare face below
+]
+# The waterfall down to the ground: its rows from y 60 to 260 (the falling water, all streaks) drawn 31 rows
+# taller, so its foot and the mist there move down behind the grass (stage y ~795 -> ~845).
+FALL_LONGER = (60, 260, 31)
 # the clouds: the sheet's one wisp, a few times over, in a strip the width of the stage that drifts
 # round (js/world.js, bgClouds: two copies, one stage width apart). None comes near the strip's ends.
 CLOUDS_H = 260
@@ -212,6 +239,78 @@ def build_clouds(sheet):
     return strip
 
 
+def taller(a, y0, y1, extra):
+    """The rows y0..y1 of a piece drawn `extra` rows taller (the rows under them move down). For the
+    cliff's rock and the falling water, which run up and down, so being drawn longer doesn't show."""
+    band = to_img(a[y0:y1]).convert("RGBa").resize((a.shape[1], y1 - y0 + extra), Image.LANCZOS)
+    return np.concatenate([a[:y0], np.asarray(band.convert("RGBA")).astype(np.float32), a[y1:]], 0)
+
+
+def bush_clumps(a):
+    """The clumps of bushes on the cliff, numbered (scipy labels): its leaves are teal (hue 130-205), its
+    rock blue-violet (212-290); a clump is its leaves, holes filled, with the dark outline round them."""
+    hsv = np.asarray(to_img(a).convert("RGB").convert("HSV")).astype(np.float32)
+    hue, sat = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255
+    solid = a[..., 3] > 100
+    leaves = solid & (hue > 130) & (hue < 205) & (sat > 0.12)
+    rock = solid & (hue > 212) & (hue < 290)
+    m = ndi.binary_fill_holes(ndi.binary_closing(leaves, iterations=2))
+    m |= ndi.binary_dilation(m, iterations=2) & ~rock & (a[..., 3] > 60)
+    return ndi.label(m)[0]
+
+
+def add_bush(a, src, lab, at, foot, s, flip):
+    """The clump of src round the point `at` (its own outline, soft-edged), scaled s and maybe turned round,
+    onto a with its foot's middle at `foot`; first its soft shadow, a little lower, on the rock under it."""
+    k = lab[at[1], at[0]]
+    if not k:
+        raise SystemExit(f"no bush at {at} on the cliff")
+    sl = ndi.find_objects(lab)[k - 1]
+    bush = src[sl].copy()
+    bush[..., 3] *= np.clip(ndi.gaussian_filter((lab[sl] == k).astype(np.float32), 0.6) * 1.15, 0, 1)
+    im = to_img(bush)
+    if flip:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    im = im.convert("RGBa").resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+    p = np.asarray(im.convert("RGBA")).astype(np.float32)
+    h, w = a.shape[:2]
+    x0, y0 = round(foot[0] - p.shape[1] / 2), round(foot[1] - p.shape[0])
+
+    def overlap(dy):  # (where it lands on a, and which part of it does)
+        ys = slice(max(0, y0 + dy), min(h, y0 + dy + p.shape[0]))
+        xs = slice(max(0, x0), min(w, x0 + p.shape[1]))
+        return (ys, xs), (slice(ys.start - y0 - dy, ys.stop - y0 - dy), slice(xs.start - x0, xs.stop - x0))
+
+    shade = np.zeros((h, w), np.float32)
+    on, of = overlap(5)
+    shade[on] = p[of][..., 3] / 255
+    a[..., :3] *= (1 - ndi.gaussian_filter(shade, 3) * 0.45)[..., None]
+    on, of = overlap(0)
+    q, qa, da = p[of], p[of][..., 3:] / 255, a[on][..., 3:] / 255
+    oa = qa + da * (1 - qa)
+    a[on + (slice(0, 3),)] = (q[..., :3] * qa + a[on][..., :3] * da * (1 - qa)) / np.maximum(oa, 1e-6)
+    a[on + (slice(3, 4),)] = oa * 255
+    return a
+
+
+def cliff_piece(sheet):
+    """The cliff, on the ground: its foot longer (CLIFF_FOOT), and more of its own bushes (CLIFF_BUSHES)."""
+    a = cut(sheet, "cliff")
+    src, lab = a.copy(), bush_clumps(a)
+    a = taller(a, CLIFF_FOOT[0], a.shape[0], CLIFF_FOOT[1])
+    for at, foot, s, flip in CLIFF_BUSHES:
+        a = add_bush(a, src, lab, at, foot, s, flip)
+    return a
+
+
+def fall_piece(sheet):
+    """The waterfall, down to the ground (FALL_LONGER)."""
+    return taller(cut(sheet, "fall"), *FALL_LONGER)
+
+
+PIECE_MAKERS = {"cliff": cliff_piece, "fall": fall_piece}
+
+
 def build_flow(w, h, period=240):
     """Thin streaks of light, falling: a picture as wide as the waterfall, one period tall, that tiles from
     top to bottom (js/world.js, bgFall, runs two copies of it down the water)."""
@@ -295,7 +394,8 @@ def main():
         elif piece == "CLOUDS":
             im = build_clouds(sheet)
         else:
-            im = resize(cut(sheet, piece), s, extra.get("flip", False))
+            a = PIECE_MAKERS[piece](sheet) if piece in PIECE_MAKERS else cut(sheet, piece)
+            im = resize(a, s, extra.get("flip", False))
         path = os.path.join(OUT, name + ".webp")
         im.save(path, quality=88 if key != "bgSky" else 92, method=6)
         images[key] = {"src": f"assets/bg/moonlit/{name}.webp", "w": im.width, "h": im.height}

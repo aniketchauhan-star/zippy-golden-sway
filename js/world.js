@@ -54,8 +54,9 @@
   // The moonlit valley (user, 2026-12-18: "make a background like i have shared you image", with the
   // sheet of its pieces, "background ui .png"; tools/make_moonlit.py cuts and places them), layer by
   // layer (BG_LAYERS in assets/sprites.js, back to front): the night sky with the full moon, wisps of
-  // cloud, misty hills with a valley in the middle, a cliff with a waterfall at the right, the stone
-  // floor, a patch of grass and a big tree under its leaves at the left, a tuft of grass and flowers at
+  // cloud, misty hills with a valley in the middle, a cliff with a waterfall at the right, standing in
+  // grass behind the floor (since 2026-12-22: they ended in the air above it), the stone floor, a patch
+  // of grass and a big tree under its leaves at the left, a tuft of grass and flowers at
   // the front right. Each moving part has its own idle motion, so the scene looks alive and natural:
   //  - "drift": the clouds glide slowly across the sky, and come round again (bgClouds);
   //  - "fall": streaks of light run down the waterfall, and the mist at its foot breathes (bgFall);
@@ -161,7 +162,11 @@
       sheet.style.backgroundSize = `${ly.w}px ${tex.h}px`;
       sheet.style.setProperty("--fall", tex.h + "px");
     });
-    CQ.box(CQ.el("i", "bg-fall-mist", box), -ly.w * 0.35, ly.h * 0.78, ly.w * 1.7, ly.h * 0.28);
+    // the spray where the water lands: since 2026-12-22 the waterfall goes down behind the grass at the
+    // cliff's foot (tools/make_moonlit.py, FALL_LONGER), so its middle is on the grass's top (stage y ~780),
+    // half of it rising over the grass (it was 0.78 and 0.28 of the waterfall's height, which ended above
+    // the floor then)
+    CQ.box(CQ.el("i", "bg-fall-mist", box), -ly.w * 0.35, ly.h * 0.73, ly.w * 1.7, ly.h * 0.26);
     return img;
   }
   // a small seeded random number generator (mulberry32): the same numbers for the same seed

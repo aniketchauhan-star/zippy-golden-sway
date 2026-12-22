@@ -48,7 +48,9 @@ From the storyboard and the design debrief of 2026-12-17:
 - **New background:** a moonlit valley (2026-12-18): a big tree under its leaves, misty hills,
   a cliff with a running waterfall and the full moon, and a stone floor. It is built from the
   sheet of pieces `background ui .png` by `tools/make_moonlit.py` (run it again after changing
-  the sheet or the layout in it).
+  the sheet or the layout in it). Since 2026-12-22 the cliff and the waterfall stand on the
+  ground: they go down behind a strip of grass at the floor's back edge (they ended in the air
+  above it), and a few more of the cliff's own bushes cover its bare rock.
 - **New characters (2026-12-18):** Swappy, a small golden furry animal, hangs from the vine in
   Zippy's place, and a lavender-blue gorilla named Cluster sleeps in Grumble's. Their sheets are in `art/swappy/`
   and `art/gorilla/`, made with `docs/prompts/Swappy-Gorilla-Sprite-Prompts.md`.
