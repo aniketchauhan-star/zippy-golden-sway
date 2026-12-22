@@ -8,8 +8,11 @@ not AI generated." So nothing here is made by a synthesiser or by AI:
 - the animals are animals where a recording exists: Swappy (a small golden furry animal, like a kinkajou)
   is a baby kinkajou, Geoffroy's tamarins, spider monkeys and a vervet monkey, recorded at zoos; the gorilla
   roars with a real alpha gorilla's roar (recorded at a zoo in Germany) and beats his chest with a real chest
-  beat. His snores, groan, yawn, stomp and fall are a real sleeper and real people (no recording of a gorilla
-  snoring, yawning or groaning is free to use);
+  beat. Since 2026-12-22 his voice is all gorilla (asked: "make a real gorilla voice"): asleep he hums on each
+  breath out and sighs back to sleep with the hum of wild western gorillas (Mondika, Republic of Congo, from
+  a study of the calls they make while eating), and he grumbles with a real gorilla's growl. Before, his
+  snores, groan and yawn were a real man's; no free recording of a gorilla snoring exists. His stomp and
+  fall are still real thumps;
 - every other sound is a real object or instrument: a hand bell, a party popper, mouth pops, a wood block,
   a swinging rope, a metal dish, aluminium ingots, coins, a skillet, a brass bell, a church bell tree, a
   kalimba, a marimba, a trumpet, a parchment, an old trunk, a timpani;
@@ -18,9 +21,10 @@ not AI generated." So nothing here is made by a synthesiser or by AI:
   band), chosen for older students: no nursery tunes. The made music in js/audio.js plays only if a file
   can't be loaded.
 
-Every source is Freesound CC0 (public domain), the "HQ preview" of the page https://freesound.org/s/<id>/
-(FREESOUND below: its title and author). `python3 tools/make_sounds.py fetch` downloads any missing one to
-art/audio/freesound/<id>.mp3 (git-ignored). Each sound is cut, faded at its ends, levelled (its loudest
+Almost every source is Freesound CC0 (public domain), the "HQ preview" of the page https://freesound.org/s/<id>/
+(FREESOUND below: its title and author). The gorilla's hum and growl come from elsewhere (OTHER below: the
+hum is CC BY 4.0, credited in the README; the growl is public domain). `python3 tools/make_sounds.py fetch`
+downloads any missing one to art/audio/freesound/<id>.mp3 or art/audio/other/ (both git-ignored). Each sound is cut, faded at its ends, levelled (its loudest
 moment at a set loudness, peaks under -1 dBFS) and written to assets/audio/. Nothing is pitch-shifted or
 slowed: each sound is heard as it was recorded.
 
@@ -41,6 +45,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FS = ROOT / "art" / "audio" / "freesound"  # the Freesound recordings, by id (fetch)
+OTHER_DIR = ROOT / "art" / "audio" / "other"  # the recordings that are not on Freesound (OTHER, fetch)
 OUT = ROOT / "assets" / "audio"
 
 
@@ -77,9 +82,7 @@ FREESOUND = {
     # the gorilla
     "397054": ("397/397054_2884295-hq.mp3", "Gorillaschrei.wav", "J0ck0"),  # an alpha gorilla, zoo in Germany
     "367821": ("367/367821_6104883-hq.mp3", "Chest banging.wav", "shutup_outcast"),
-    "114609": ("114/114609_1858592-hq.mp3", "snoring", "Daxter31"),  # a real sleeper, loud, in a bedroom
-    "730386": ("730/730386_14598169-hq.mp3", "Groans from a Man", "FuzzyTuesday"),
-    "157303": ("157/157303_2840087-hq.mp3", "Yawning Man.mp3", "husky70"),
+    # (his snores, groan and yawn were a man's until 2026-12-22: now a gorilla's, OTHER below)
     "180015": ("180/180015_2524193-hq.mp3", "Stomp.wav", "000600"),
     "614064": ("614/614064_11537497-hq.mp3", "Bodyfall", "magnuswaker"),
     "432170": ("432/432170_2273357-hq.mp3", "Various short blows/puffs of air from male mouth", "rykenn"),
@@ -130,12 +133,41 @@ FREESOUND = {
 }
 
 
+# The recordings that are not on Freesound: id -> (file in art/audio/other/, its URL, what it is, its author and
+# licence). Asked 2026-12-22: "make a real gorilla voice". Free recordings of a gorilla's voice are rare: these
+# are wild gorillas humming and a zoo gorilla's growl.
+OTHER = {
+    # Luef, Breuer & Pika (2016), "Food-Associated Calling in Gorillas (Gorilla g. gorilla) in the Wild", PLOS ONE
+    # 11(2): e0144197, its supporting files S3 and S4: wild western lowland gorillas humming as they eat
+    # (Mondika, Republic of Congo). CC BY 4.0: credited in the README.
+    "plos-hum-1": ("plos-hum-1.wav", "https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0144197.s003",
+                   "S3 File. Kusu humming (Pteleopsis hylodendron)", "E. M. Luef, T. Breuer, S. Pika, CC BY 4.0"),
+    "plos-hum-2": ("plos-hum-2.wav", "https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0144197.s004",
+                   "S4 File. Kusu humming (Pteleopsis hylodendron)", "E. M. Luef, T. Breuer, S. Pika, CC BY 4.0"),
+    # MediaCollege.com's "Gorilla 2" (Animals > Primates), marked public domain ("PD") there: a gorilla's hoots,
+    # growls and roars (11 kHz, 8 bit: an old recording, cleaned with a noise filter, "dn")
+    "mc-gorilla-2": ("mc-gorilla-2.wav", "https://www.mediacollege.com/downloads/sound-effects/animals/primates/gorilla-02.wav",
+                     "Gorilla 2", "MediaCollege.com, public domain"),
+}
+
+
+def src(i):
+    """The local file of a recording, by its Freesound id or its OTHER id."""
+    return OTHER_DIR / OTHER[i][0] if i in OTHER else FS / f"{i}.mp3"
+
+
 def fetch():
     FS.mkdir(parents=True, exist_ok=True)
+    OTHER_DIR.mkdir(parents=True, exist_ok=True)
     for i, (path, title, who) in FREESOUND.items():
         dst = FS / f"{i}.mp3"
         if not dst.exists() or dst.stat().st_size < 1000:
             subprocess.run(["curl", "-sf", "--retry", "2", "-o", str(dst), "https://cdn.freesound.org/previews/" + path], check=True)
+            print("fetched", i, title, "by", who)
+    for i, (name, url, title, who) in OTHER.items():
+        dst = OTHER_DIR / name
+        if not dst.exists() or dst.stat().st_size < 1000:
+            subprocess.run(["curl", "-sfL", "--retry", "2", "-A", "Mozilla/5.0", "-o", str(dst), url], check=True)
             print("fetched", i, title, "by", who)
 
 
@@ -172,26 +204,31 @@ def encode_levelled(src, dst, gain, extra=("-ac", "1", "-ar", "44100", "-q:a", "
 # (fade s). cue: (file in assets/audio/, layers, loudest moment LUFS). The game plays each file for its cue
 # (CONTENT.audio.overrides, js/content.js); the made sound of js/audio.js only if the file can't play.
 SFX = {
-    # The gorilla (a wrong swap: he groans, stands, beats his chest, roars and stomps, yawns, flops down asleep)
-    "grumble.mumble": ("grumble-mumble", [("730386", 2.45, 0.85, 0, 0, {"fout": 0.15})], -19.0),  # a low groan
+    # The gorilla (a wrong swap: he grumbles, stands, beats his chest, roars and stomps, sighs, flops down asleep).
+    # His grumble (a near miss, being woken, a tap while he sleeps): a real gorilla's low growl
+    "grumble.mumble": ("grumble-mumble", [("mc-gorilla-2", 4.76, 0.76, 0, 0, {"hp": 60, "lp": 3500, "dn": -40, "fout": 0.2})], -18.0),
     "dust.puff": ("dust-puff", [("432170", 8.42, 0.32, 0, 0, {"fout": 0.1})], -23.0),  # he lands: a puff of dust
     # (two fast beats: from his roar sheet's frame 5, fists on his chest, to its roar, frame 7: js/world.js)
     "grumble.chest": ("grumble-chest", [("367821", 14.76, 0.42, 0, 0, {"fout": 0.1})], -18.0),
     "grumble.roar": ("grumble-roar", [("397054", 0.12, 1.65, 0, 0, {"hp": 35, "fout": 0.6})], -16.0),
     "grumble.stomp": ("grumble-stomp", [("180015", 1.0, 0.7, 0, 0, {"fout": 0.3})], -17.0),
-    "grumble.yawn": ("grumble-yawn", [("157303", 2.55, 1.5, 0, 0, {"fout": 0.35})], -18.0),
+    # his yawn as he settles back to sleep: a wild gorilla's deep hum, its hiss filtered out (from just after a
+    # click in the forest at 0.36 s)
+    "grumble.yawn": ("grumble-yawn", [("plos-hum-2", 0.39, 1.48, 0, 0, {"hp": 45, "lp": 1200, "dn": -45, "fin": 0.08, "fout": 0.45})], -18.0),
     "grumble.flop": ("grumble-flop", [("614064", 0.0, 0.78, 0, 0, {"fout": 0.2})], -18.0),
-    # Swappy: a baby kinkajou, tamarins, spider monkeys, a vervet monkey
+    # Swappy: a baby kinkajou, tamarins, spider monkeys, a vervet monkey. 2026-12-22 (asked: Swappy "need a good
+    # voice so that user can listen properly"): each about 3 dB louder, and his "hmm" and blink are the
+    # kinkajou's fullest chirps (they were a faint chirp in 0.7 s of near silence, and one chirp and a whisper)
     # (its length is winLaugh in js/content.js: his next line waits for it)
-    "zippy.win": ("zippy-win-laugh", [("871018", 0.93, 1.12, 0, 0, {"hp": 300, "fout": 0.2})], -16.0),  # bright calls
-    "zippy.laugh": ("zippy-laugh", [("437953", 12.0, 1.5, 0, 0, {"hp": 250, "fout": 0.25})], -18.0),  # playful chatter
-    "zippy.giggle": ("zippy-giggle", [("843477", 0.48, 0.58, 0, 0, {"hp": 250, "fout": 0.08})], -19.0),  # a chitter
-    "zippy.whee": ("zippy-whee", [("850013", 0.0, 0.57, 0, 0, {"hp": 300, "fout": 0.12})], -18.0),  # a rising squeak
-    "zippy.eek": ("zippy-eek", [("879962", 0.25, 0.25, 0, 0, {"hp": 300, "fout": 0.06})], -18.5),  # an alarm call
-    "zippy.catch": ("zippy-catch", [("852086", 1.02, 0.2, 0, 0, {"hp": 300, "fout": 0.05})], -21.0),  # one chirp
-    "zippy.hmm": ("zippy-hmm", [("852086", 1.65, 0.7, 0, 0, {"hp": 300, "fout": 0.08})], -21.0),  # two soft chirps
-    "zippy.blink": ("zippy-blink", [("852086", 0.52, 0.4, 0, 0, {"hp": 300, "fout": 0.05})], -22.0),  # two tiny chirps
-    "zippy.gulp": ("zippy-gulp", [("56271", 0.0, 0.17, 0, 0, {"fout": 0.03})], -19.0),  # a real gulp
+    "zippy.win": ("zippy-win-laugh", [("871018", 0.93, 1.12, 0, 0, {"hp": 300, "fout": 0.2})], -14.0),  # bright calls
+    "zippy.laugh": ("zippy-laugh", [("437953", 12.0, 1.5, 0, 0, {"hp": 250, "fout": 0.25})], -15.5),  # playful chatter
+    "zippy.giggle": ("zippy-giggle", [("843477", 0.48, 0.58, 0, 0, {"hp": 250, "fout": 0.08})], -16.0),  # a chitter
+    "zippy.whee": ("zippy-whee", [("850013", 0.0, 0.57, 0, 0, {"hp": 300, "fout": 0.12})], -15.5),  # a rising squeak
+    "zippy.eek": ("zippy-eek", [("879962", 0.25, 0.25, 0, 0, {"hp": 300, "fout": 0.06})], -16.0),  # an alarm call
+    "zippy.catch": ("zippy-catch", [("852086", 1.02, 0.2, 0, 0, {"hp": 300, "fout": 0.05})], -17.5),  # one chirp
+    "zippy.hmm": ("zippy-hmm", [("852086", 1.33, 0.38, 0, 0, {"hp": 300, "fin": 0.01, "fout": 0.1})], -17.5),  # a curious chirrup
+    "zippy.blink": ("zippy-blink", [("852086", 0.33, 0.4, 0, 0, {"hp": 300, "fout": 0.06})], -18.5),  # two chirps
+    "zippy.gulp": ("zippy-gulp", [("56271", 0.0, 0.17, 0, 0, {"fout": 0.03})], -17.0),  # a real gulp
     "slide.up": ("slide-up", [("391968", 1.2, 0.8, 0, 0, {"fin": 0.1, "fout": 0.2})], -21.0),  # the vine swings
     "slide.down": ("slide-down", [("391968", 0.25, 0.95, 0, 0, {"fin": 0.05, "fout": 0.25})], -21.0),
     # the treasure room's alarm (the balance tips): a hand bell shaken hard
@@ -241,6 +278,8 @@ def layer_chain(dur, ex):
         f.append(f"highpass=f={ex['hp']}")
     if ex.get("lp"):
         f.append(f"lowpass=f={ex['lp']}")
+    if ex.get("dn"):  # a noise filter (its noise floor, dB), for an old or a field recording
+        f.append(f"afftdn=nr=15:nf={ex['dn']}")
     f.append(f"afade=t=in:d={ex.get('fin', 0.004)}")
     fout = ex.get("fout", 0.02)
     f.append(f"afade=t=out:st={max(0.0, dur - fout):.3f}:d={fout:.3f}")
@@ -263,7 +302,7 @@ def sfx(only=None):
             continue
         args, graph, labels = ["ffmpeg", "-v", "error", "-y"], [], []
         for k, (i, ss, dur, at, db, ex) in enumerate(layers):
-            args += ["-ss", f"{ss:.3f}", "-t", f"{dur:.3f}", "-i", str(FS / f"{i}.mp3")]
+            args += ["-ss", f"{ss:.3f}", "-t", f"{dur:.3f}", "-i", str(src(i))]
             chain = layer_chain(dur, ex) + [f"volume={db}dB"]
             if at:
                 chain.append(f"adelay={int(at * 1000)}")
@@ -280,24 +319,29 @@ def sfx(only=None):
         print(cue, "->", f"assets/audio/{name}.mp3")
 
 
-# ---- the gorilla's snores --------------------------------------------------------------------------------
-# A real sleeper's loud snores (114609), five of them: (start, its breath out, end) s. Each is a snore in, a
-# pause and a breath out; the gorilla breathes in time with it (js/world.js, sleep).
-SNORES = [(2.10, 3.75, 5.40), (5.95, 8.05, 9.70), (10.80, 12.85, 14.30), (20.10, 21.70, 23.30), (24.00, 25.95, 27.90)]
+# ---- the gorilla's sleep: a hum on each breath out --------------------------------------------------------
+# Each "snore" is one sleeping breath (js/world.js, sleep): he breathes in quietly for `lead` s, then hums as he
+# breathes out: the hum of a wild gorilla (OTHER, plos-hum-1), from `a` to `b` s of the recording, fading in
+# over `fin` s. Asked 2026-12-22: "make a real gorilla voice" (the snores were a man's: no free recording of a
+# gorilla snoring exists, and resting gorillas do hum and rumble). (lead, a, b, fin)
+SNORES = [(1.5, 0.48, 2.72, 0.06), (1.4, 0.92, 2.72, 0.3)]
 
 
 def snores():
     for old in OUT.glob("grumble-snore-*.mp3"):
         old.unlink()
     timing = []
-    for n, (a, o, b) in enumerate(SNORES, 1):
-        cut = OUT / "_snore.wav"
-        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", str(FS / "114609.mp3"), "-af",
-             "aformat=sample_fmts=fltp:channel_layouts=mono,aresample=44100,highpass=f=40,"
-             f"afade=t=in:d=0.08,afade=t=out:st={b - a - 0.4:.3f}:d=0.4", "-c:a", "pcm_f32le", str(cut)])
-        encode_levelled(cut, OUT / f"grumble-snore-{n}.mp3", -20.0 - loudness(cut), ("-ac", "1", "-ar", "24000", "-q:a", "4"))
+    for n, (lead, a, b, fin) in enumerate(SNORES, 1):
+        hum, cut = OUT / "_hum.wav", OUT / "_snore.wav"
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", str(src("plos-hum-1")), "-af",
+             "aformat=sample_fmts=fltp:channel_layouts=mono,aresample=44100,highpass=f=45,"
+             f"afade=t=in:d={fin},afade=t=out:st={b - a - 0.35:.3f}:d=0.35", "-c:a", "pcm_f32le", str(hum)])
+        gain = -20.0 - loudness(hum)  # (the hum's own loudness: the quiet breath in is silence)
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(hum), "-af", f"adelay={int(lead * 1000)}", "-c:a", "pcm_f32le", str(cut)])
+        encode_levelled(cut, OUT / f"grumble-snore-{n}.mp3", gain, ("-ac", "1", "-ar", "24000", "-q:a", "4"))
+        hum.unlink()
         cut.unlink()
-        timing.append({"cue": f"grumble.snore{n}", "out": round(o - a, 2), "len": round(b - a, 2)})
+        timing.append({"cue": f"grumble.snore{n}", "out": lead, "len": round(lead + b - a, 2)})
     return timing
 
 

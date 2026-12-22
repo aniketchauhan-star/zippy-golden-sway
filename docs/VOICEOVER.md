@@ -17,10 +17,11 @@ Every line the game says (the caption bar's lines and Swappy's bubble) is meant 
 script, then a Gemini voice reads it. With Hindi, the words stay English but are read with a natural
 Indian accent, which is what children hear in class.
 
-## Status (2026-12-17)
+## Status (2026-12-22)
 
-**No clips yet.** The studio refuses new clips with *"Exceeded monthly Gemini API spending cap"*, which
-depends on the studio owner's billing. Until it works again, the device's own voice reads every line (a
+**No clips yet.** The studio refuses new clips with *"Exceeded monthly Gemini API spending cap"* (first on
+2026-12-17, again on 2026-12-22, when it also answered "502 Bad Gateway" once), which depends on the studio
+owner's billing. Until it works again, the device's own voice reads every line (a
 woman's voice where the device has one), and the captions still show every word. When the studio works,
 make the clips with the steps below. Nothing else in the game needs to change.
 

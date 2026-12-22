@@ -302,7 +302,7 @@ window.CONTENT = {
 
   // Sounds: every sound effect, the night behind the game and the music are real recordings, natural, none
   // made by a synthesiser or by AI (asked 2026-12-18): animals, things, instruments and musicians, all
-  // public domain (assets/audio/, made by tools/make_sounds.py, which lists each source). Swappy's sounds are
+  // free to use (assets/audio/, made by tools/make_sounds.py, which lists each source). Swappy's sounds are
   // the "zippy.*" cues and the gorilla's the "grumble.*" ones. (The voice lines are in assets/vo/, see
   // docs/VOICEOVER.md.)
   audio: {
@@ -320,9 +320,6 @@ window.CONTENT = {
       "zippy.gulp": "assets/audio/zippy-gulp.mp3",
       "grumble.snore1": "assets/audio/grumble-snore-1.mp3",
       "grumble.snore2": "assets/audio/grumble-snore-2.mp3",
-      "grumble.snore3": "assets/audio/grumble-snore-3.mp3",
-      "grumble.snore4": "assets/audio/grumble-snore-4.mp3",
-      "grumble.snore5": "assets/audio/grumble-snore-5.mp3",
       "grumble.mumble": "assets/audio/grumble-mumble.mp3",
       "grumble.yawn": "assets/audio/grumble-yawn.mp3",
       "grumble.chest": "assets/audio/grumble-chest.mp3",
@@ -357,14 +354,12 @@ window.CONTENT = {
       "title.boom": "assets/audio/title-boom.mp3",
       "title.absorb": "assets/audio/title-absorb.mp3",
     },
-    // The gorilla's recorded snores, one after another: each is a snore in, a pause and a breath out, which
-    // starts `out` s in; it lasts `len` s. His breathing follows each one (js/world.js, sleep).
+    // The gorilla's sleeping breaths, one after another (his "snores"): each is a quiet breath in, then a
+    // wild gorilla's hum as he breathes out, which starts `out` s in; it lasts `len` s. His breathing follows
+    // each one (js/world.js, sleep). (A real gorilla's voice, asked 2026-12-22: they were a man's snores.)
     snores: [
-      { cue: "grumble.snore1", out: 1.65, len: 3.3 },
-      { cue: "grumble.snore2", out: 2.1, len: 3.75 },
-      { cue: "grumble.snore3", out: 2.05, len: 3.5 },
-      { cue: "grumble.snore4", out: 1.6, len: 3.2 },
-      { cue: "grumble.snore5", out: 1.95, len: 3.9 },
+      { cue: "grumble.snore1", out: 1.5, len: 3.74 },
+      { cue: "grumble.snore2", out: 1.4, len: 3.2 },
     ],
     // The moonlit valley at night behind the game: a real recording by a river (crickets, frogs, a waterfall
     // far away), looped from `from` to `to` s.

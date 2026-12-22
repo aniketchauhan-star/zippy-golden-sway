@@ -323,7 +323,7 @@
   var CUES = {};
   function cue(name, fn) { CUES[name] = fn; }
   // cues that exist only as recordings (CONTENT.audio.overrides) play this made sound if their file
-  // can't be played: Zippy's win laugh, Grumble's chest beat, and his recorded snores (grumble.snore1, 2, …: snoreIn)
+  // can't be played: Zippy's win laugh, Grumble's chest beat, and his recorded sleeping hums (grumble.snore1, 2: snoreIn)
   var SYNTH_FOR = { 'zippy.win': 'zippy.laugh', 'grumble.chest': 'grumble.stomp' };
 
   // ---------------- Grumble: big, sleepy, purple ----------------
@@ -1731,7 +1731,10 @@
    * ================================================================== */
   var VOICE_CFG = {
     narrator: { rate: 0.95, pitch: 1 }, // a woman's voice at its own pitch: shifted, it sounds less human
-    zippy: { rate: 1.05, pitch: 1.6 },
+    // Swappy (until his line has its clip): a little brighter than the narrator and no faster, so every word
+    // is clear. 2026-12-22, asked: Swappy "need a good voice so that user can listen properly"; at pitch 1.6
+    // and rate 1.05 the device voice squeaked and rushed his words.
+    zippy: { rate: 0.92, pitch: 1.2 },
     grumble: { rate: 0.8, pitch: 0.3 } // sleepy and low
   };
   var NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical/i;

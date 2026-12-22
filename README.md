@@ -71,13 +71,17 @@ From the storyboard and the design debrief of 2026-12-17:
   Equations" label are gone (the design has neither).
 - **New sounds and music (2026-12-18):** every sound is a natural recording, none made by AI or a
   synthesiser. Swappy's sounds are real zoo animals (a baby kinkajou, tamarins, spider and vervet
-  monkeys). The gorilla roars with a real gorilla's roar and beats his chest with a real chest beat;
-  his snores, yawn and grumbles are a real sleeper and real men, because no free recording of a
-  gorilla doing those exists. Everything else is a real object or instrument (bars, coins, a bell,
+  monkeys). The gorilla roars with a real gorilla's roar and beats his chest with a real chest beat.
+  Since 2026-12-22 his whole voice is a gorilla's (it was a man's snores, yawn and groan): asleep,
+  he hums softly on each breath out and sighs back to sleep with the hum of wild western gorillas
+  (Republic of Congo), and he grumbles with a real gorilla's growl. No free recording of a gorilla
+  snoring exists, but resting gorillas do hum. Swappy's sounds are louder since then too, and his
+  "hmm" and blink are the kinkajou's fullest chirps. Everything else is a real object or instrument (bars, coins, a bell,
   wood, metal, marimba notes, a fanfare). Behind the game is a night recorded by a river (crickets,
   frogs). The music, chosen for Class 8, is played by musicians: "Wonders" (Seth_Makes_Sounds) in
   the intro, "Easy Going Music Loop" (Seth_Makes_Sounds) in the levels and "Winner" (SkibkaMusic)
-  at the end. Each piece streams and loops whole. All sources are Freesound CC0 (public domain).
+  at the end. Each piece streams and loops whole. All sources but the gorilla's hum and growl are
+  Freesound CC0 (public domain); those two are credited below.
   `tools/make_sounds.py` lists every one; `python3 tools/make_sounds.py` remakes `assets/audio/`
   (it needs ffmpeg, or `pip install imageio-ffmpeg`). The sounds made in code in `js/audio.js` play
   only if a file can't.
@@ -127,8 +131,10 @@ From the storyboard and the design debrief of 2026-12-17:
   writes `locales/locales.js`, the copy a browser reads when the game is opened from disk.
 - **Voice-over:** every spoken line is meant to be an MP3 from Aamir's TTS studio, in one voice
   (Female Teacher (Standard)). The studio is refusing new clips for now ("Exceeded monthly Gemini
-  API spending cap"), so until it works again the device's own voice reads each line, a woman's
-  where the device has one. How to make the clips: [docs/VOICEOVER.md](docs/VOICEOVER.md).
+  API spending cap", checked again 2026-12-22), so until it works again the device's own voice
+  reads each line, a woman's where the device has one. Swappy's line is read a little brighter
+  than the narrator's (pitch 1.2, not the squeaky 1.6 of before) and a little slower, so every
+  word is clear. How to make the clips: [docs/VOICEOVER.md](docs/VOICEOVER.md).
 
 ## Motion
 
@@ -175,6 +181,10 @@ chapter table above.
 - Built on *Zippy's Crown Quest* (same team)
 - Sound effects, ambience and music: Freesound recordings, CC0 (public domain), each listed with
   its author in `tools/make_sounds.py`; the music by Seth_Makes_Sounds and SkibkaMusic
+- The gorilla's sleeping hum and sigh: wild western gorillas humming, recorded by E. M. Luef,
+  T. Breuer and S. Pika, from "Food-Associated Calling in Gorillas (Gorilla g. gorilla) in the
+  Wild", *PLOS ONE* 11(2): e0144197 (2016), files S3 and S4 (CC BY 4.0); cut, filtered and
+  levelled. His growl: "Gorilla 2" from MediaCollege.com (public domain)
 - Word problems' photographs, from Wikimedia Commons: exercise book by Sentulnase (CC BY-SA 4.0),
   pencils by Henrik Abelsson (public domain), pencil box by Carnby (CC BY-SA 3.0), sticky-note pad
   by Paul Williams (CC BY 2.0), fabric star by Friedrich Haag (CC BY-SA 4.0). The cut-outs in

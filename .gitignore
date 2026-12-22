@@ -8,6 +8,7 @@ __pycache__/
 tools/studio_out/
 tools/split_out/
 
-# Freesound recordings the sounds are cut from: python3 tools/make_sounds.py fetch downloads them again
+# Recordings the sounds are cut from: python3 tools/make_sounds.py fetch downloads them again
 art/audio/freesound/
+art/audio/other/
 art/word/
