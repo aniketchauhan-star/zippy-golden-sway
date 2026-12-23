@@ -9,26 +9,64 @@ Every line the game says (the caption bar's lines and Swappy's own line) is mean
 | Voice | **Female Teacher (Standard)** (Gemini voice *Kore*) |
 | Language | **Hindi** for the English lines (see below); a line in another language, its own language |
 | Format | **.MP3**, one per line: `assets/vo/en/<key>.mp3` (the key is the line's key in `locales/locales.json`) |
-| Script | `tools/vo_script.json`: 138 lines, each `{ key, line, spoken }` |
+| Script | `tools/vo_script.json`: 170 lines, each `{ key, line, spoken }` |
 | To make | `docs/VO_LINES_TO_MAKE.txt`: the lines with no clip yet, with the words to give the voice |
-| Map | `js/vo_lines.js` (generated): `{ en: { key: [seconds] } }` |
+| Map | `js/vo_lines.js` (generated): `{ en: { key: [seconds, [each word's start, end…]] } }` |
 
 **Why Hindi, for English lines?** The studio first has Gemini write the text in the chosen language's
 script, then a Gemini voice reads it. With Hindi, the words stay English but are read with a natural
 Indian accent, which is what children hear in class.
 
-## Status (2026-12-22)
+## Status (2026-12-23)
 
-**No clips yet.** The studio refuses new clips with *"Exceeded monthly Gemini API spending cap"* (first on
-2026-12-17, again on 2026-12-22, when it also answered "502 Bad Gateway" once), which depends on the studio
-owner's billing. Until it works again, the device's own voice reads every line (a
-woman's voice where the device has one), and the captions still show every word. When the studio works,
-make the clips with the steps below. Nothing else in the game needs to change.
+**157 of the 170 lines have their clip**, cut from the user's recording of the whole new script
+(`voice .mp3`, 9 min 36 s, given 2026-12-22: "now use this voice in the game"). The recording reads
+`docs/VO_RECORDING_SCRIPT.txt` (the script the user pasted on 2026-12-22, 174 lines) from top to bottom.
+`tools/vo_split_recording.py` cut it (below), and each clip carries when each of its words is said, so the
+question bar types every word as the voice says it, and what a line names comes in on its word.
 
-**Swappy's line (`zippyChecked`) must sound like an animal** (asked 2026-12-22: "iska voice thda animal
-voice krna pdega"). Until it has a clip, the device voice says it higher (pitch 1.45) and a little slower,
-after his own kinkajou chirp. The studio's clip will be the Female Teacher at her own pitch: before it ships,
-raise its pitch the same way (without speeding it up) and let the user hear it.
+The other **13 lines are still read by the device voice**, because the recording doesn't say them as the
+game does. They are listed, with the words to give the voice, in `docs/VO_LINES_TO_MAKE.txt`:
+
+- the script had `<value>` where the number goes, and the voice read it as nothing ("So, x equals … is
+  not a solution."): `checkNot4`, `checkNot6`, `checkNot7`, `checkNot14`, `checkNot16`, `checkNot23`,
+  `checkNot31` (one line per value), `checkSolution` ("… So, x = 5 is the solution.") and `l4gSwap`
+  ("The crown weighs 5 units. Swappy can swap it!");
+- the script said Zippy: `l4c1` ("Let's find x to help Swappy swap!");
+- lines the game kept that the script doesn't have: `checkSwap` ("Both sides are equal. Let's swap!"),
+  `ourEq` ("That's our equation!"), `w3Find3x` ("Find the value of 3x.").
+
+Record those 13 in the same voice (Aamir's studio, Female Teacher (Standard), Hindi, .MP3: one file of
+them all, read in the order of `docs/VO_LINES_TO_MAKE.txt`, or one file each), then cut a long one the same
+way, with a --read file of the lines as read. Nothing else in the game needs to change.
+
+**Swappy's line (`zippyChecked`) sounds like a small animal** (asked 2026-12-22: "iska voice thda animal
+voice krna pdega"): its clip is the recording's "Phew! Good thing we checked!" made 1.35 times higher
+(about 5 semitones; voice and pitch together, its length kept), after his own kinkajou chirp. Without a
+clip, the device voice says it higher (pitch 1.45) and a little slower.
+
+`checkFindRhsNow` ("Now find the right-hand side.") is joined from two phrases of the recording: "Now,"
+(from "Now, let's identify some simple equations.") and "Find the right-hand side.", with the recording's
+own pause between them.
+
+## Cutting a long recording into clips
+
+```bash
+~/tillu-tools/venv/bin/python tools/vo_split_recording.py "voice .mp3" --read docs/VO_RECORDING_SCRIPT.txt --check
+~/tillu-tools/venv/bin/python tools/vo_split_recording.py "voice .mp3" --read docs/VO_RECORDING_SCRIPT.txt
+```
+
+- `--read`: the text the recording was made from, one line per row, in the order said. `--check` only
+  reports; `--keys k1 k2` cuts just those lines.
+- It finds the recording's phrases (the voice between silences), has Whisper (large-v3-turbo, already on
+  this Mac, offline) write down what is said with word times, matches those words to the --read lines in
+  order, and takes each game line from the --read line (or the sentence of one) that says it, word for word
+  (a number or a name must match). Every cut is in a silence; each clip keeps 0.05 s before its voice and
+  0.15 s after, at the recording's own loudness (mono, 44.1 kHz, 128 kb/s).
+- It writes `assets/vo/en/<key>.mp3` and the words' times to `tools/vo_words.json` (with the clip's size,
+  so a remade clip never keeps old times), then runs `tools/make_vo_script.py` and `tools/vo_build.py`.
+- Checked on 2026-12-23: whisper-small (a second, separate model) heard each of the 157 clips say its line,
+  and every clip starts and ends in silence.
 
 ## Spoken forms
 
@@ -61,8 +99,8 @@ python3 tools/vo_build.py            # lists the clips in js/vo_lines.js (and re
 ## How the game uses the clips
 
 `js/voice.js` finds a line's clip by its key in `js/vo_lines.js` and plays it through `js/audio.js`. The
-caption types the line out evenly over the clip's length (there are no word timings), and what the line
-names (a highlight, a written number) comes in as the caption reaches that word. A line with no clip is read by the browser's speech
+caption types each word as the clip says it (its word timings; a clip without them is typed evenly over its
+length), and what the line names (a highlight, a written number) comes in as the caption reaches that word. A line with no clip is read by the browser's speech
 synthesis instead, with the same caption.
 
 `docs/VO_RECORD_ALL.txt` and `docs/Crown Quest - all text.txt`, and the tools `vo_cut.py`, `vo_split.py`

@@ -1,0 +1,174 @@
+Meet Swappy! He’s spotted a golden crown!
+But Cluster is guarding the treasure.
+Luckily, he’s asleep!
+If the balance tips, the alarm will wake him!
+Let’s swap the crown without tipping the balance!
+Each coin weighs one unit.
+Which bar should Swappy choose?
+Drag a gold bar to Swappy.
+Oops! The balance tipped. Try another bar.
+Woohoo! Swappy got his first crown!
+Another crown! Let’s collect it!
+Woohoo! Swappy got another crown!
+One more crown! Cluster’s still asleep!
+Wait! This crown has three extra coins beside it.
+Together, they balance eight coins.
+But Swappy needs to replace only the crown.
+How much does the crown weigh?
+Let's call the crown's mass x.
+Together, the crown and coins weigh x plus three units.
+They balance eight units on the other side.
+So, x plus three equals eight.
+Let's find x to help Zippy swap!
+Here, x represents the crown’s mass.
+A variable is a symbol that can represent different values.
+The values of three and eight are fixed. They are constants.
+x plus three represents the crown and three coins together.
+Together, they form the algebraic expression x plus three.
+The balance shows x + 3 = 8.
+A statement that shows two expressions are equal is called an equation.
+A simple equation has one unknown value that we need to find.
+The expression to the left of the equal sign is the left-hand side or L H S.
+The expression to the right of the equal sign is the right-hand side or R H S.
+Even if we interchange the two sides, the equality still holds.
+Now, let’s identify some simple equations.
+Is it a simple equation? Drag it into the correct box.
+Well done! You identified all the equations.
+Now, let’s return to our original equation.
+Choose a gold bar to swap for the crown.
+Let’s check the value you chose.
+Find the value of the left-hand side.
+Find the value of the right-hand side.
+The values differ. The balance tips.
+So, x = <value> is not a solution.
+Try another gold bar.
+Phew! Good thing we checked!
+Both sides are equal! The balance stays level!
+A value that makes an equation true is its solution. So, x = <value> is the solution.
+The crown weighs <value> units. Zippy can swap it!
+Woohoo! Zippy got another crown!
+Two crowns of equal mass! Each weighs x units.
+Since the balance is level, two x plus three equals fifteen.
+Choose a gold bar for each crown.
+One more crown! Give Swappy another six-unit bar.
+Another crown! Let’s form an equation.
+Choose the equation that matches the balance.
+The left-hand side is x plus eight.
+The right-hand side is twenty-three.
+Since the balance is level, x plus eight equals twenty-three.
+This crown and an eight-unit bar together balance twenty-three units.
+Let’s try x equals ten.
+How about x equals twelve?
+Guessing could take a while!
+Can we solve this without guessing?
+Split twenty-three into eight and fifteen.
+There are 8 extra units beside the crown. Let's remove them.
+Remove 8 units from both sides.
+Drag an 8-unit bar off each side.
+Now remove eight from the other side.
+The crown balances 15 units. So, x = 15!
+Before swapping, let's check the original equation.
+Replace x with fifteen.
+Find the left-hand side.
+Find the right-hand side.
+The left-hand side is twenty-three.
+The right-hand side is twenty-three.
+Both sides are equal! The balance stays level!
+So, x = 15 is the solution!
+The crown weighs 15 units. Time to swap!
+Give Swappy the fifteen-unit bar.
+Wohoo! Swappy collected another crown.
+Two crowns this time!
+The left-hand side is two x.
+The right-hand side is fourteen.
+Since the balance is level, two x equals fourteen.
+Let’s find the mass of each crown.
+Divide both sides into two equal groups.
+How much does each crown weigh?
+Let’s check our solution before swapping.
+Find the left-hand side.
+Find the right-hand side.
+The left-hand side is fourteen.
+The right-hand side is fourteen.
+Both sides are equal! The balance stays level!
+So, x equals seven is the solution.
+Give Swappy a seven-unit bar.
+One more crown! Give Swappy another seven-unit bar.
+Two crowns and three extra units. Let’s form an equation.
+The left-hand side is two x plus three.
+The right-hand side is nineteen.
+Since the balance is level, two x plus three equals nineteen.
+Let’s find the mass of each crown.
+There are three extra coins beside the crown. Let’s remove them.
+Remove three coins from both sides.
+Tap three coins on the left-hand side to remove them.
+Now tap three coins on the right-hand side to remove them.
+Two crowns now balance sixteen units.
+Divide both sides into two equal groups.
+How much does each crown weigh?
+Let’s check our solution.
+Replace x with eight in the original equation.
+Find the left-hand side.
+Find the right-hand side.
+The left-hand side is nineteen.
+The right-hand side is nineteen.
+Both sides are equal! The balance stays level!
+So, x equals eight is the solution.
+Give Swappy an eight-unit bar.
+One more crown! Give Swappy another eight-unit bar.
+Now, let’s solve equations without using the balance.
+Let’s solve this equation.
+Add four to both sides.
+Simplify both sides.
+Now, let’s explore a quicker way to solve an equation.
+Subtract three from both sides.
+We can write this step more directly.
+This method is called transposition.
+Transpose the multiplying factor as a divisor.
+So, x equals eight.
+Inverse operations help us get x on its own.
+Adding four? Transpose it as subtraction.
+Subtracting four? Transpose it as addition.
+Multiplying by four? Transpose it as division.
+Dividing by four? Transpose it as multiplication.
+Find the value of x.
+Choose the inverse operation.
+Now, simplify.
+Great work! You solved them all!
+We’ve explored two ways to solve an equation.
+In the balance method, we subtract six from both sides.
+In transposition, we move plus six to the other side as minus six.
+Both methods give us the same solution: x equals eight.
+Equations can help us solve everyday problems too. Let’s see how!
+A box contains some pencils. After adding six more, there are eighteen pencils. How many pencils were in the box originally?
+Let x be the original number of pencils.
+Choose the expression that completes the equation.
+x pencils and six more give us x plus six.
+Let’s find the value of x.
+Correct! There were twelve pencils in the box.
+Oops! Let’s do it together.
+Subtract six from both sides.
+Simplify the left-hand side.
+That’s correct! There were twelve pencils in the box.
+Three identical notebooks cost forty-five rupees in total. How much does one notebook cost?
+Let x be the cost of one notebook in rupees.
+Three notebooks at x rupees each cost three x rupees.
+Let’s find the value of x.
+Correct! One notebook costs fifteen rupees.
+Oops! Let’s do it together.
+Divide both sides by three.
+One notebook costs fifteen rupees.
+Swappy earns four bonus points and three points for each task he completes.
+He earns twenty-five points in total. How many tasks did he complete?
+Let x be the number of tasks completed.
+At three points per task, x tasks earn three x points.
+Add four bonus points. That gives us three x plus four.
+Let’s find the value of x.
+Correct! Swappy completed seven tasks.
+Oops! Let’s do it together.
+Subtract four from both sides.
+Now, divide both sides by three.
+Find the value of x.
+Swappy completed seven tasks.
+Woohoo! All crowns collected, and Cluster is still asleep!
+Quest complete!
