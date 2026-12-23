@@ -1593,6 +1593,8 @@
       this.listBtn.setAttribute("aria-expanded", "false");
       this.list = CQ.el("div", "panel nav-list hidden", ui);
       this.list.setAttribute("role", "menu");
+      // two columns, top to bottom then the next (styles.css, .nav-list)
+      this.list.style.setProperty("--rows", Math.ceil(C().screens.length / 2));
       this.items = C().screens.map((s) => {
         const b = button("nav-item", `<span class="ni-n">${s.n}</span><span class="ni-t">${CQ.rich(s.title)}</span>`, s.title, this.list, () => this.go(s.id));
         b.setAttribute("role", "menuitem");

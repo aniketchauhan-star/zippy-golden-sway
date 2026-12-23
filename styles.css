@@ -1249,12 +1249,23 @@ html.lite .bg-flies {
   opacity: 0.18;
 }
 .panel.nav-list {
-  /* under the caption bar (it ends at 163 px); all 15 screens fit (826 px tall), with no scrolling */
+  /* under the caption bar (it ends at 163 px). One column of 15 screens fit (826 px tall), but 21 ran off
+     the bottom of the stage (Cannon Quest and the word problems, 2026-12-23: "all the things are not
+     showing"): now two columns, top to bottom then the next, so every screen shows with no scrolling
+     (11 rows: it ends near 804 px). js/ui.js (CQ.nav.build) sets --rows to half the screens. No overflow
+     clipping here: the wooden frame is a canvas in the border (js/ui.js, paintPatch), and a scroll box
+     would cut it off. */
   position: absolute;
   left: 28px;
   top: 178px;
-  width: 660px;
+  width: max-content;
   min-width: 0;
+  max-width: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows, 11), auto);
+  column-gap: 12px;
+  align-content: start;
   padding: 6px 4px;
   pointer-events: auto;
   z-index: 75; /* over the game and its fades */
@@ -1891,7 +1902,9 @@ html.reduced-motion .hand-ring.b {
 }
 .chapter-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* three across: the nine chapters (Cannon Quest the ninth since 2026-12-23) fill three full rows; four
+     across left it alone on a third row and the panel reached the stage's top and bottom */
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
 .chapter {

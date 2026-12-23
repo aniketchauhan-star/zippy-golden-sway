@@ -2,8 +2,8 @@
  * Zippy's Golden Swap (from Zippy's Crown Quest): boot + title screen.
  * Chapter links (handy for teachers): index.html#L5 makes Start begin at that checkpoint
  * (intro, L1–L3, L4a, L4c, L4g, L5–L8, S1–S3 for solving without the balance, P for the practice
- * equations, R for the recap, W1–W3 for the word problems, finale). ?cp=L5 does the same when opened
- * locally.
+ * equations, R for the recap, W1–W3 for the word problems, finale, and cannon for Cannon Quest, the game
+ * after it: js/cannon.js). ?cp=L5 does the same when opened locally; ?cannon=0 leaves Cannon Quest out.
  */
 (function () {
   "use strict";
@@ -13,7 +13,7 @@
   const linkCp = () => {
     const h = (location.hash || "").replace(/^#/, "");
     const cp = params.get("cp") || h;
-    return CQ.flow.ORDER.includes(cp) ? cp : null;
+    return CQ.flow.ORDER.includes(cp) || cp === "cannon" ? cp : null; // (cannon: Cannon Quest, js/cannon.js)
   };
 
   // ------------------------------------------------------------------ the title screen
@@ -431,6 +431,7 @@
     async go(cp, opts) {
       if (this.going) return;
       this.going = true;
+      if (CQ.cannon) CQ.cannon.play(); // (inside the tap: Cannon Quest's sound opens too, js/cannon.js)
       window.removeEventListener("keydown", this.onKey);
       if (opts && opts.reset) ["progress", "practiceAt", "blankDemoSeen"].forEach((k) => CQ.store.remove(k));
       CQ.audio.init();
@@ -659,6 +660,7 @@
     CQ.notebook.build(document.getElementById("overlay"));
     CQ.settings.load();
     CQ.title.build(document.getElementById("title"));
+    if (CQ.cannon) CQ.cannon.make(); // Cannon Quest, the game after this one, waits in its frame (js/cannon.js)
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) CQ.audio.stopSpeech();
     });

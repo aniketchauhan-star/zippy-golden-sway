@@ -1,45 +1,6 @@
 ZIPPY'S GOLDEN SWAP: THE VOICE LINES STILL TO MAKE
 =================================================
-13 of 170 lines have no clip in assets/vo/en/ yet (written by tools/make_vo_script.py).
+0 of 170 lines have no clip in assets/vo/en/ yet (written by tools/make_vo_script.py).
 Studio: Ai Wala Human By Aamir, Female Teacher (Standard), Hindi, .MP3 (docs/VOICEOVER.md).
 Each line: its file name, the caption, and the words the voice is given.
 
-l4c1.mp3
-    shown:  Let's find x to help Swappy swap!
-    spoken: Let's find x to help Swappy swap!
-checkSolution.mp3
-    shown:  A value that makes an equation true is its solution. So, x = 5 is the solution.
-    spoken: A value that makes an equation true is its solution. So, x equals five is the solution.
-l4gSwap.mp3
-    shown:  The crown weighs 5 units. Swappy can swap it!
-    spoken: The crown weighs five units. Swappy can swap it!
-checkSwap.mp3
-    shown:  Both sides are equal. Let's swap!
-    spoken: Both sides are equal. Let's swap!
-checkNot4.mp3
-    shown:  So, x = 4 is not a solution.
-    spoken: So, x equals four is not a solution.
-checkNot6.mp3
-    shown:  So, x = 6 is not a solution.
-    spoken: So, x equals six is not a solution.
-checkNot7.mp3
-    shown:  So, x = 7 is not a solution.
-    spoken: So, x equals seven is not a solution.
-checkNot14.mp3
-    shown:  So, x = 14 is not a solution.
-    spoken: So, x equals fourteen is not a solution.
-checkNot16.mp3
-    shown:  So, x = 16 is not a solution.
-    spoken: So, x equals sixteen is not a solution.
-checkNot23.mp3
-    shown:  So, x = 23 is not a solution.
-    spoken: So, x equals twenty-three is not a solution.
-checkNot31.mp3
-    shown:  So, x = 31 is not a solution.
-    spoken: So, x equals thirty-one is not a solution.
-ourEq.mp3
-    shown:  That's our equation!
-    spoken: That's our equation!
-w3Find3x.mp3
-    shown:  Find the value of 3x.
-    spoken: Find the value of three x.

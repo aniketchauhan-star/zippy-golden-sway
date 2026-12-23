@@ -19,14 +19,16 @@ Indian accent, which is what children hear in class.
 
 ## Status (2026-12-23)
 
-**157 of the 170 lines have their clip**, cut from the user's recording of the whole new script
+**All 170 lines have their clip.** 157 are cut from the user's recording of the whole new script
 (`voice .mp3`, 9 min 36 s, given 2026-12-22: "now use this voice in the game"). The recording reads
 `docs/VO_RECORDING_SCRIPT.txt` (the script the user pasted on 2026-12-22, 174 lines) from top to bottom.
 `tools/vo_split_recording.py` cut it (below), and each clip carries when each of its words is said, so the
 question bar types every word as the voice says it, and what a line names comes in on its word.
 
-The other **13 lines are still read by the device voice**, because the recording doesn't say them as the
-game does. They are listed, with the words to give the voice, in `docs/VO_LINES_TO_MAKE.txt`:
+The other **13 lines** are cut from a second recording the user gave on 2026-12-23, `new.mp3` (51 s: the
+13 lines below, read in this order, numbers as words). Whisper heard every line there as read, and each new
+clip says its whole line; their loudness matches the others. `docs/VO_LINES_TO_MAKE.txt` now lists none.
+They had been left to the device voice because `voice .mp3` doesn't say them as the game does:
 
 - the script had `<value>` where the number goes, and the voice read it as nothing ("So, x equals … is
   not a solution."): `checkNot4`, `checkNot6`, `checkNot7`, `checkNot14`, `checkNot16`, `checkNot23`,
@@ -36,9 +38,8 @@ game does. They are listed, with the words to give the voice, in `docs/VO_LINES_
 - lines the game kept that the script doesn't have: `checkSwap` ("Both sides are equal. Let's swap!"),
   `ourEq` ("That's our equation!"), `w3Find3x` ("Find the value of 3x.").
 
-Record those 13 in the same voice (Aamir's studio, Female Teacher (Standard), Hindi, .MP3: one file of
-them all, read in the order of `docs/VO_LINES_TO_MAKE.txt`, or one file each), then cut a long one the same
-way, with a --read file of the lines as read. Nothing else in the game needs to change.
+A line still to record goes the same way: one file of the lines, then `tools/vo_split_recording.py` with a
+--read file of the lines as read and --keys for just those lines. Nothing else in the game needs to change.
 
 **Swappy's line (`zippyChecked`) sounds like a small animal** (asked 2026-12-22: "iska voice thda animal
 voice krna pdega"): its clip is the recording's "Phew! Good thing we checked!" made 1.35 times higher

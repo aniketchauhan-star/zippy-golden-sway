@@ -36,9 +36,33 @@ moonlit night.
 | Recap | `R` | One equation on top and two boxes below it, **Balance** and **Transposition**, solved both ways |
 | Word problems | `W1` `W2` `W3` | Pencils (x + 6 = 18), notebooks (3x = 45), points (3x + 4 = 25). Each is told as a picture in one row ("? pencils + 6 more pencils = 18 pencils"); the ? becomes x; the expression is chosen to complete "□ = 18". Then "Let's find the value of x.": right at once, "Correct! …"; wrong, "Oops! Let's do it together." and the equation is solved a step at a time. Both ways end on the picture, with the answer in place of the ? |
 | Finale | `finale` | "Quest complete! All crowns collected!" |
+| Cannon Quest | `cannon` | The two lines between the games ("We've balanced equations to collect crowns." "Now, let's use what we've learned to free x!"), then Cannon Quest on the same moonlit night: five equations, x + 7 = 15, x − 6 = 9, 4x = 28, 3x + 5 = 23 and x/4 − 3 = 2, each freed by firing the right orbs (see "Cannon Quest" below) |
 
 Swappy collects 11 crowns in all, and the Word Treasure collects 8 words (variable, constant,
 expression, equation, LHS, RHS, solution, transposition).
+
+## Cannon Quest
+
+After the finale's narration, Cannon Quest fades in over the game (added 2026-12-23). It is the
+cannon game from *Cannon Quest with learning*, kept whole in `cannon/` and shown in a frame by
+`js/cannon.js`; its learning section is Golden Swap itself. Its scenery is recoloured to Golden
+Swap's moonlit night (`cannon/tools/make_night.py`): a dark blue sky with Golden Swap's moon,
+fireflies and blue mist in place of the sun, its rays and the birds.
+
+| Round | Equation | Orbs to fire | x |
+|---|---|---|---|
+| 1 | x + 7 = 15 | − 7 | 8 |
+| 2 | x − 6 = 9 | + 6 | 15 |
+| 3 | 4x = 28 | ÷ 4 | 7 |
+| 4 | 3x + 5 = 23 | − 5, then ÷ 3 | 6 |
+| 5 | x/4 − 3 = 2 | + 3, then × 4 | 20 |
+
+The frame loads, hidden, while Golden Swap plays. Golden Swap's Play tap also wakes the cannon
+game's sound, so it can talk as soon as it is shown. When the finale's lines end, the frame fades
+in on the empty deck, says the two lines between the games, then welcomes the child and teaches the
+first orb. At the end, **Play again** starts Golden Swap from the beginning; the second time round
+the cannon game skips its lesson. **Home** shows the cannon game's own start screen. How the cannon
+game is built: [cannon/README.md](cannon/README.md).
 
 ## What changed from Crown Quest
 
@@ -155,7 +179,8 @@ From the storyboard and the design debrief of 2026-12-17:
 
 | Shortcut | What it does |
 |---|---|
-| `index.html#L6` (or `?cp=L6`) | Start at a chapter: any id from the table above |
+| `index.html#L6` (or `?cp=L6`) | Start at a chapter: any id from the table above (`#cannon` goes straight to Cannon Quest) |
+| `?cannon=0` | Leave Cannon Quest out: the finale ends on its own Play again |
 | `?qa=1` | Show **Next** on every screen, for testing |
 | `?lan=hi` | Another language, once `locales/locales.json` has it |
 | Esc | Pause, with Music, Sound effects, Voice and Reduced motion switches |
@@ -197,11 +222,13 @@ zippy golden sway/
 │   ├── world.js          # the night scene, Swappy (zippy_*), Cluster (grumble_*), the balance, bars and coins
 │   ├── ui.js             # captions, hints, menu, screens list, thought clouds, the check panel
 │   ├── activities.js     # Level 4's words, the sort, the notebook, the finale
+│   ├── cannon.js         # Cannon Quest's frame: loads it, wakes it, fades it in, Play again
 │   ├── tiles.js          # draggable answer tiles
 │   ├── i18n.js           # T('key') and the language
 │   ├── audio.js / voice.js / vo_lines.js   # sound, voice playback, the clips' list
 │   └── main.js           # loading and the start screen (its opening, its idle life, Play)
 ├── assets/               # WebP art, sounds, voice clips (assets/vo/en/)
+├── cannon/               # Cannon Quest, the game after the finale (its own README)
 ├── docs/                 # VOICEOVER.md; DESIGN-NOTES.md (Crown Quest's engine notes)
 └── tools/                # asset, locale and voice-over scripts
 ```
@@ -221,5 +248,7 @@ chapter table above.
   T. Breuer and S. Pika, from "Food-Associated Calling in Gorillas (Gorilla g. gorilla) in the
   Wild", *PLOS ONE* 11(2): e0144197 (2016), files S3 and S4 (CC BY 4.0); cut, filtered and
   levelled. His growl: "Gorilla 2" from MediaCollege.com (public domain)
+- Cannon Quest: its music, sounds, voice, fonts and GSAP are listed in
+  [cannon/CREDITS.md](cannon/CREDITS.md)
 - Fonts: Baloo 2 (SIL Open Font License) and Swifty Math for the x, based on Latin Modern Math
   (GUST Font License, see `assets/fonts/GUST-FONT-LICENSE.txt`)
