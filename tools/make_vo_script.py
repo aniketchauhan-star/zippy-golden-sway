@@ -8,7 +8,7 @@ the form the studio's voice is given (docs/VOICEOVER.md): maths in words ("x plu
 every number in English words, LHS and RHS as letters. The names Swappy and Cluster stay in English, as
 written (Zippy, the old hero, was written ज़िप्पी so the voice never said "Jippy"; Swappy has no z). The
 lines are those the game speaks (CQ.say, Swappy's bubble and the finale's line): Swappy's "Phew!" line
-(key zippyChecked), then every key from intro1 to fin1, in the order a child hears them.
+(key zippyChecked), then every key from intro1 to fin2, in the order a child hears them.
 node tools/vo_studio.mjs then makes each one into assets/vo/en/<key>.mp3, and tools/vo_build.py lists
 them in js/vo_lines.js. Run it again whenever a spoken line changes. It also writes
 docs/VO_LINES_TO_MAKE.txt: the lines that have no clip yet, to read.
@@ -62,7 +62,7 @@ def main():
     with open(SRC, encoding="utf-8") as f:
         en = json.load(f)["en"]
     keys = list(en.keys())
-    said = ["zippyChecked"] + keys[keys.index("intro1") : keys.index("fin1") + 1]
+    said = ["zippyChecked"] + keys[keys.index("intro1") : keys.index("fin2") + 1]
     script = [{"key": k, "line": en[k], "spoken": spoken(en[k])} for k in said]
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(script, f, ensure_ascii=False, indent=1)

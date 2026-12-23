@@ -537,7 +537,7 @@
     await S.clearAll();
     S.setSize(S.fit([D.eq, D.sub, D.two, D.div, `x = ${D.x}`]));
     const said = say("s2a", { advance: "auto" });
-    await until("s2a", "this equation");
+    await until("s2a", "quicker way");
     const A = await S.add(D.eq, "hero");
     await said;
     const said2 = say("s2b", { advance: "auto", pause: 300 });
@@ -547,7 +547,7 @@
     await said2;
     S.unmark();
     const said3 = say("s2c", { advance: "auto", pause: 300 });
-    await until("s2c", "shorter way");
+    await until("s2c", "more directly");
     const Cr = await S.add(D.moved, null, { hold: true });
     await S.hop(A.querySelector(".sl-mv"), Cr.querySelector(".sl-mv"), D.hop[0], D.hop[1]);
     await said3;
@@ -714,7 +714,7 @@
     S.board.classList.add("no-ask", "ways-on");
     S.setSize(112);
     const said = say("rTitle", { advance: "auto", pause: 300 });
-    await until("rTitle", "Two ways");
+    await until("rTitle", "two ways");
     const eq = await S.add(D.eq);
     const ways = CQ.el("div", "ways", S.board);
     const box = (cls, title, icon) => {
@@ -753,7 +753,7 @@
     // transposition's
     const said3 = say("rTransp", { advance: "auto", pause: 300 });
     tr.el.classList.add("lit");
-    await until("rTransp", "moves across");
+    await until("rTransp", "we move");
     const t1 = await S.add(D.transp, null, { work: tr.work, hold: true });
     await S.hop(eq.querySelector(".sl-mv"), t1.querySelector(".sl-mv"), D.hop[0], D.hop[1]);
     const t2 = await S.add(`x = ${D.x}`, null, { work: tr.work });
@@ -883,14 +883,14 @@
       const totalLabel = piece("pic-label", rich("picPencils", w.total), 1350, 445);
       P.tell = (id) => {
         on(id, "A box", () => pop([box, boxLabel], 140));
-        on(id, "Add 6", () => {
+        on(id, "adding 6", () => {
           pop(plus);
           drop(pencils, 150);
           setTimeout(() => pop(moreLabel), 6 * 150 + 200);
         });
         on(id, "are 18", () => pop([eq, box2, totalLabel], 140));
-        on(id, "in the box", () => swell(box));
       };
+      P.ask = (id) => on(id, "in the box", () => swell(box));
       P.toX = () => {
         setVal(face, CQ.rich("x"), "xv");
         setVal(boxLabel, rich("picPencils", "x"), "xv");
@@ -908,8 +908,8 @@
       P.tell = (id) => {
         on(id, "Three identical", () => pop(books.map((b, i) => [b, tags[i]]).flat(), 150));
         on(id, "₹45", () => pop([eq, total], 160));
+        on(id, "one notebook", () => swell(books[0])); // "How much does one notebook cost?"
       };
-      P.ask = (id) => on(id, "one notebook", () => swell(books[0]));
       const all = (html, cls) => tags.forEach((t, i) => setTimeout(() => setVal(t.querySelector(".pic-val"), html, cls), i * 120));
       P.toX = () => all(rich("picPrice", "x"), "xv");
       P.answer = (v) => all(rich("picPrice", key(v)), "ans");
@@ -1004,15 +1004,21 @@
     S.setSize(under);
     if (id === "W1") await say("w0", { advance: "auto", pause: 300 });
     const pic = wordPic(S, w);
-    // the problem, its picture built with the voice
+    // the problem, its picture built with the voice (the first line, then the question: pic.ask), and the
+    // last line, "Let x be…": the picture's unknown turns into x
     pic.tell(w.lines[0]);
     await say(w.lines[0], { advance: "auto", pause: 500 });
-    // "Let x be…": the picture's unknown turns into x
-    const said2 = say(w.lines[1], { advance: "auto", pause: 400 });
-    if (pic.ask) pic.ask(w.lines[1]);
-    await until(w.lines[1], "Let x");
-    pic.toX();
-    await said2;
+    for (let i = 1; i < w.lines.length; i++) {
+      const id = w.lines[i];
+      const last = i === w.lines.length - 1;
+      const said2 = say(id, { advance: "auto", pause: last ? 400 : 500 });
+      if (i === 1 && pic.ask) pic.ask(id);
+      if (last) {
+        await until(id, "Let x");
+        pic.toX();
+      }
+      await said2;
+    }
     // the equation: "□ = 18" under the picture, the expression chosen
     say("wForm", { advance: "none" });
     let helped = false;
@@ -1021,7 +1027,7 @@
         if (helped) return;
         helped = true;
         pic.light(true);
-        await say(w.help, { advance: "auto", pause: 300 });
+        for (const h of [].concat(w.help)) await say(h, { advance: "auto", pause: 300 });
         pic.light(false);
         say("wForm", { advance: "none", quiet: true });
       },

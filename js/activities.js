@@ -925,11 +925,11 @@
   // (the words written on the formula screen are in js/content.js: formula; the check's Try in ui)
   const F = C().formula;
   const UI = C().ui;
-  // Level 4's formula screen (the storyboard's slides "Finding x will help Swappy…" to "Both sides are equal,
-  // even if we interchange them."): every mark comes as the voice names it, on x + 3 = 8.
+  // Level 4's formula screen ("Let's find x to help Swappy swap!" to "Even if we interchange the two sides,
+  // the equality still holds."): every mark comes as the voice names it, on x + 3 = 8.
   CQ.NB_WORDS = [
-    // x and its crown light up as the voice says "Finding x"
-    { id: "l4c1", s: { hl: ["x"], bal: "crown", cue: { hl: "Finding x", bal: "Finding x" } } },
+    // x and its crown light up as the voice says "find x"
+    { id: "l4c1", s: { hl: ["x"], bal: "crown", cue: { hl: "find x", bal: "find x" } } },
     // x and its crown stay lit together, in the same soft gold
     { id: "l4c2", s: { hl: ["x"], bal: "crown" } },
     // A variable: its label comes in under x as the voice names it ("A variable"), and x lights up again
@@ -954,8 +954,18 @@
     },
     // x + 3 lights sign by sign as the voice reads it, with the crown and its three coins on "the crown"
     { id: "l4c5", s: { hl: LHS, bal: "left", cue: { hl: "x", hlBy: SAY_X(""), bal: "the crown" } } },
-    // its bracket and the Algebraic expression label come in as the voice names it
-    { id: "l4c6", s: { hl: LHS, bal: "left", cue: { hl: "x", hlBy: SAY_X(""), bal: "+ 3" }, tags: [{ ids: LHS, text: F.expression, color: "expr", bracket: true, cue: "an algebraic" }] }, gem: "expression" },
+    // its bracket and the Algebraic expression label come in as the voice names it, then x + 3 lights sign
+    // by sign as it is read ("Together, they form the algebraic expression x + 3.")
+    { id: "l4c6", s: { hl: LHS, bal: "left", cue: { hl: "expression x", hlBy: SAY_X("expression "), bal: "+ 3" }, tags: [{ ids: LHS, text: F.expression, color: "expr", bracket: true, cue: "the algebraic" }] }, gem: "expression" },
+    // "The balance shows x + 3 = 8.": the balance, level, on "The balance", and the equation sign by sign
+    {
+      id: "l4cShows",
+      s: {
+        hl: ["x", "plus", "c", "eq", "r"],
+        bal: "level",
+        cue: { bal: "The balance", hl: "shows x", hlBy: { x: "shows x", plus: "x +", c: "+ 3", eq: "3 =", r: "= 8" } },
+      },
+    },
     // An equation: x + 3 lights on "two", 8 on "expressions", = on "are equal" with the level beam, then the
     // whole equation is outlined and its Equation label comes in on "an equation"
     {
@@ -969,6 +979,8 @@
       },
       gem: "equation",
     },
+    // "A simple equation has one unknown value that we need to find.": x, the unknown, with its crown
+    { id: "l4cSimple", s: { hl: ["x"], bal: "crown", cue: { hl: "one unknown", bal: "one unknown" } } },
     // The left-hand side: x + 3 turns teal and a box is drawn round it on "to the left", the = lights on
     // "equal sign", and the label comes in as the voice names it
     {
@@ -995,10 +1007,11 @@
       },
       gem: "rhs",
     },
-    // Both sides glow on their pans on "Both sides"; on "interchange" a copy of the equation comes in under
-    // it and its two sides change places, x + 3 hopping over to the right and 8 under it to the left:
-    // 8 = x + 3 (the storyboard: x + 3 = 8 / 8 = x + 3)
-    { id: "l4c10", s: { lhs: true, rhs: true, steps: [{ cue: "Both sides", pans: true }], flip: { cue: "interchange" } } },
+    // "Even if we interchange the two sides, the equality still holds.": on "interchange" a copy of the
+    // equation comes in under it and its two sides change places, x + 3 hopping over to the right and 8
+    // under it to the left: 8 = x + 3 (the storyboard: x + 3 = 8 / 8 = x + 3); both sides glow on their
+    // pans on "two sides"
+    { id: "l4c10", s: { lhs: true, rhs: true, steps: [{ cue: "two sides", pans: true }], flip: { cue: "interchange" } } },
   ];
 
   // Things come in one at a time, so a child can follow: each element fades up in turn, gap ms apart
@@ -1278,11 +1291,11 @@
     // the formula screen under the board is left empty, to be written afresh after it (Level 4's next part)
     setTimeout(() => wrap.isConnected && CQ.notebook.isOpen && CQ.notebook.blank(), 500);
     await CQ.say("l4e1", { advance: "auto", pause: 200 });
-    // as the voice says them: the cards in their tray on "each one", the two boxes on "the correct box"
+    // as the voice says them: the cards in their tray on "simple equation", the two boxes on "the correct box"
     const line = CQ.T("l4eDrag");
     const said = CQ.say("l4eDrag", { advance: "auto", pause: 100 });
     const onWord = (cue) => CQ.run.when(Promise.race([said, CQ.caption.when(line, cue)]));
-    await onWord("each one");
+    await onWord("simple equation");
     comeIn(tray, "rise", 360);
     traySlots.forEach((sl) => comeIn(sl, "rise", 300));
     await CQ.run.wait(200);
@@ -1766,8 +1779,11 @@
     (async () => {
       CQ.audio.play("zippy.win", { volume: 1.3 });
       await CQ.run.wait(Math.max(0, ((C().audio && C().audio.winLaugh) || 1.2) * 1000 - 300));
-      const text = CQ.T("fin1");
-      await CQ.run.when(CQ.audio.speak(CQ.speakable(text), { who: "narrator", line: text }));
+      // "Woohoo! All crowns collected, and Cluster is still asleep!" "Quest complete!"
+      for (const id of ["fin1", "fin2"]) {
+        const text = CQ.T(id);
+        await CQ.run.when(CQ.audio.speak(CQ.speakable(text), { who: "narrator", line: text }));
+      }
       // (no Grumble here: his snore after the line went with him, user 2026-11-25)
     })().catch(() => {}); // (cancelled: another screen was chosen)
     // the dance over (with Reduced motion he stands still meanwhile), he strikes his pose; then Play again

@@ -264,11 +264,11 @@ window.CONTENT = {
    */
   words: [
     {
-      id: "W1", pic: "pencils", lines: ["w1a", "w1b"], total: 18, expr: "x + 6", choices: ["x + 6", "x − 6", "6x"], help: "w1Help",
+      id: "W1", pic: "pencils", lines: ["w1a", "w1q", "w1b"], total: 18, expr: "x + 6", choices: ["x + 6", "x − 6", "6x"], help: "w1Help",
       eq: "x + 6 = 18", x: 12, values: [3, 12, 24], right: "w1Right", done: "w1Done",
       guide: [
         { line: "w1Sub", cue: "Subtract 6", row: "x + 6 {{− 6}} = 18 {{− 6}}" },
-        { line: "wSimplify", cue: "simplify", strike: true, row: "x = 18 − 6" },
+        { line: "wSimplify", cue: "Simplify", strike: true, row: "x = 18 − 6" },
         { line: "pFind", ask: { l: "x", v: 12, choices: [3, 12, 24] } },
       ],
     },
@@ -277,19 +277,19 @@ window.CONTENT = {
       eq: "3x = 45", x: 15, values: [15, 42, 135], right: "w2Right", done: "w2Done",
       guide: [
         { line: "wDiv3", cue: "Divide", row: "3x {{÷ 3}} = 45 {{÷ 3}}" },
-        { line: "wSimplify", cue: "simplify", strike: true, row: "x = 45 ÷ 3" },
+        { line: "wSimplify", cue: "Simplify", strike: true, row: "x = 45 ÷ 3" },
         { line: "pFind", ask: { l: "x", v: 15, choices: [15, 42, 135] } },
       ],
     },
     {
-      id: "W3", pic: "points", lines: ["w3a", "w3b"], total: 25, expr: "3x + 4", choices: ["3x + 4", "4x + 3", "3x − 4"], help: "w3Help",
+      id: "W3", pic: "points", lines: ["w3a", "w3b", "w3c"], total: 25, expr: "3x + 4", choices: ["3x + 4", "4x + 3", "3x − 4"], help: ["w3Help", "w3Help2"],
       eq: "3x + 4 = 25", x: 7, values: [7, 18, 63], right: "w3Right", done: "w3Done",
       guide: [
         { line: "w3Sub", cue: "Subtract 4", row: "3x + 4 {{− 4}} = 25 {{− 4}}" },
-        { line: "wSimplify", cue: "simplify", strike: true, row: "3x = 25 − 4" },
+        { line: "wSimplify", cue: "Simplify", strike: true, row: "3x = 25 − 4" },
         { line: "w3Find3x", ask: { l: "3x", v: 21, choices: [21, 29, 100] }, drop: [1, 2] },
-        { line: "wDiv3", cue: "Divide", row: "3x {{÷ 3}} = 21 {{÷ 3}}" },
-        { line: "wSimplify", cue: "simplify", strike: true, row: "x = 21 ÷ 3" },
+        { line: "w3Div", cue: "divide", row: "3x {{÷ 3}} = 21 {{÷ 3}}" },
+        { line: "wSimplify", cue: "Simplify", strike: true, row: "x = 21 ÷ 3" },
         { line: "pFind", ask: { l: "x", v: 7, choices: [7, 18, 63] } },
       ],
     },

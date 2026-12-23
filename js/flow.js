@@ -813,11 +813,11 @@
     look([crown.el, q]);
     await said4;
     removeLabel(q);
-    // "Let's represent the crown's mass by x.": x under the left pan (its + 3 waits, unseen, in its place)
+    // "Let's call the crown's mass x.": x under the left pan (its + 3 waits, unseen, in its place)
     const under = b.ends.left.y + CQ.BAL.PAN_BOTTOM * CQ.BAL.S + 50;
     const t5 = CQ.T("l4a5");
     const said5 = say("l4a5");
-    await R.when(untilSaid(t5, "by x"));
+    await R.when(untilSaid(t5, "mass x"));
     const lx = worldLabel(`<span class="xl-x">${CQ.rich("x")}</span> <span class="xl-rest"><span class="xl-s">+</span> <span class="xl-s">${CQ.rich("3")}</span></span>`, b.ends.left.x, under, "xlabel wide");
     const lxX = lx.querySelector(".xl-x");
     const lxRest = lx.querySelector(".xl-rest");
@@ -1039,7 +1039,7 @@
     await line;
     // the left side
     const ch = chipsFor(L, v);
-    const findId = o.find || "checkFindLhs";
+    const findId = o.find || (o.values ? "checkFindLhs" : "checkValLhs");
     const findText = CQ.T(findId, vars);
     say(findId, { vars, advance: "none" });
     onSaid(findText, "left-hand", () => lights("left"));
@@ -1047,7 +1047,7 @@
     await cp.fill("lhs", ch.lhs, s);
     // the right side
     if (!o.rhsGiven) {
-      const rhsId = o.rhsFind || "checkFindRhs";
+      const rhsId = o.rhsFind || (o.values ? "checkFindRhs" : "checkValRhs");
       const rhsText = CQ.T(rhsId, vars);
       say(rhsId, { vars, advance: "none" });
       onSaid(rhsText, "right-hand", () => lights("right"));
@@ -1079,7 +1079,8 @@
       cp.lightSide("both");
     };
     if (eq && o.full) {
-      // "Both sides are equal." then "The value of the variable that makes an equation true is its solution."
+      // "Both sides are equal! The balance stays level!" then "A value that makes an equation true is its
+      // solution. So, x = 5 is the solution.": the word Solution collected on "its solution", x = 5 ✓ on "So, x"
       const t1 = CQ.T("checkEqual");
       const s1 = say("checkEqual", { hold: 700 });
       onSaid(t1, "Both sides", both);
@@ -1093,7 +1094,7 @@
       onSaid(t2, "its solution", () => {
         if (!CQ.gems.have.has("solution")) CQ.gems.collect("solution");
       });
-      await R.when(cp.confirm(true, t2, { lit: "its solution", v }));
+      await R.when(cp.confirm(true, t2, { lit: "So, x", v }));
       await s2;
     } else if (eq && o.values) {
       // "The left-hand side is 23." (the left side lit, its value swelling as it is said), "The right-hand
@@ -1132,13 +1133,18 @@
       await s1;
       tip();
     } else {
-      // "The sides are not equal. Try another gold bar.": the balance tips, x ≠ 4 in red
-      const t1 = CQ.T("checkNotEqual");
-      const s1 = say("checkNotEqual", { hold: 1400 });
-      onSaid(t1, "not equal", tip);
-      await R.when(cp.confirm(false, t1, { lit: "not equal", v }));
+      // "The values differ. The balance tips." (it tips on "tips"), "So, x = 4 is not a solution." (x ≠ 4
+      // in red on "So, x"), "Try another gold bar."
+      const t1 = CQ.T("checkDiffer");
+      const s1 = say("checkDiffer", { advance: "auto", pause: 200 });
+      onSaid(t1, "tips", tip);
       await s1;
       tip();
+      const t2 = CQ.T(`checkNot${v}`);
+      const s2 = say(`checkNot${v}`, { advance: "auto", pause: 200 });
+      await R.when(cp.confirm(false, t2, { lit: "So, x", v }));
+      await s2;
+      await say("checkTryBar", { hold: 900 });
     }
     lights(null);
     cp.lightSide(null);
@@ -1159,7 +1165,7 @@
       z.pose("barShow"); // it works: he shows the bar off
       setTimeout(() => z.held && z.held.type === "bar" && z.pose("hold"), 1500);
     }
-    if (o.full) await say("checkSwap", { advance: "auto" });
+    if (o.full) await say("l4gSwap", { advance: "auto" }); // "The crown weighs 5 units. Swappy can swap it!"
     return true;
   }
   // Zippy has a bar that checked out: the swap, and he collects the crown. o: { oneOfTwo (the first of two
@@ -1324,7 +1330,7 @@
     for (;;) {
       v = await giveBar(freeBars(L));
       CQ.focus.off();
-      const ok = await checkRoutine(L, v, { rhsFind: "checkFindRhsNow" });
+      const ok = await checkRoutine(L, v);
       if (ok) break;
       misses++;
       CQ.track("hint_shown", { level: L.n, tier: misses });
@@ -1381,10 +1387,10 @@
     await tryValues(L.tries, L.leftBar, L.rightBar, "l6c");
     await R.when(CQ.camera.to(960, 540, 1, 800));
     z.pose("idle");
-    // "Let's find the crown's mass directly.": the crown lit, and the working opens again beside the balance
+    // "Can we solve this without guessing?": the crown lit, and the working opens again beside the balance
     const t4 = CQ.T("l6d");
     const said4 = say("l6d");
-    await R.when(untilSaid(t4, "mass"));
+    await R.when(untilSaid(t4, "solve this"));
     glowCrown(true);
     look(crownEls);
     await said4;
@@ -1392,11 +1398,11 @@
     look(null);
     b.setSign(null);
     await R.when(eb.open());
-    // "First, split 23 into 8 and 15.": the 23 bar splits into an 8 bar and a 15 bar as x + 8 = 8 + 15 is
+    // "Split 23 into 8 and 15.": the 23 bar splits into an 8 bar and a 15 bar as x + 8 = 8 + 15 is
     // written in (8 on "into 8", + 15 on "and 15")
     const t5 = CQ.T("l6e");
     const said5 = say("l6e");
-    await R.when(untilSaid(t5, "split 23"));
+    await R.when(untilSaid(t5, "Split 23"));
     look(panEls("right"));
     await Promise.all([
       splitBar("right", b.items.right[0], [L.leftBar, L.crown], untilSaid(t5, "23 into")),
@@ -1404,8 +1410,7 @@
     ]);
     await said5;
     look(null);
-    // "There are 8 units beside the crown.": the 8 of x + 8 with the 8 bar (review, 2026-12-22: "Remove the
-    // second sentence", "Let's see how we can remove them.")
+    // "There are 8 extra units beside the crown. Let's remove them.": the 8 of x + 8 with the 8 bar
     const row = eb.el.lastElementChild;
     row.querySelectorAll(".mark-new").forEach((e) => e.classList.add("unmark"));
     const t6 = CQ.T("l6f");
@@ -1414,7 +1419,7 @@
     const lhs8 = lightTerm(row, "left", L.leftBar, eb);
     look(leftBarEls);
     await said6;
-    // "To keep the balance level, we must remove 8 units from both sides.": both 8s, on both pans
+    // "Remove 8 units from both sides.": both 8s, on both pans
     const t7 = CQ.T("l6g");
     const said7 = say("l6g");
     await R.when(untilSaid(t7, "both sides"));
@@ -1423,7 +1428,7 @@
     await said7;
     look(null);
     [lhs8, rhs8].forEach((e) => e && e.classList.remove("x-lit"));
-    // "Remove 8 from both sides to keep the balance level.": the child takes an 8 bar off each side, onto
+    // "Drag an 8-unit bar off each side.": the child takes an 8 bar off each side, onto
     // the trays under the pans; each side of the next row is written as its bar comes off
     const trays = makeTrays();
     say("l6h", { advance: "none" });
@@ -1439,10 +1444,10 @@
     eb.unmark();
     await R.when(hideTrays(trays));
     await R.wait(400);
-    // "Now the crown balances 15 units. So, x = 15."
+    // "The crown balances 15 units. So, x = 15!"
     const t8 = CQ.T("l6i");
     const said8 = say("l6i", { hold: 2600 });
-    await R.when(untilSaid(t8, "the crown"));
+    await R.when(untilSaid(t8, "The crown"));
     b.glowItems("left", (it) => it.type === "crown");
     await R.when(untilSaid(t8, `balances ${L.crown}`));
     b.glowItems("left", null, false);
@@ -1454,16 +1459,16 @@
     await said8;
     look(null);
     await R.when(eb.close());
-    // "Before Swappy swaps, let's check the answer in the original equation.": everything back as it was
+    // "Before swapping, let's check the original equation.": everything back as it was
     await say("l6j", { advance: "auto" });
     await putBack(trays, L.leftBar, L.rightBar);
     b.setSign(eqText(L));
     const crown = b.find("left", (it) => it.type === "crown");
-    await checkRoutine(L, L.crown, { from: b.itemCenter(crown), rhsGiven: true, line: "l6k", values: true });
-    // "The crown's mass is 15 units. Swappy can use the 15-unit bar!" "Give Swappy the 15-unit bar."
+    await checkRoutine(L, L.crown, { from: b.itemCenter(crown), line: "l6k", values: true });
+    // "The crown weighs 15 units. Time to swap!" "Give Swappy the 15-unit bar."
     const t9 = CQ.T("l6n");
     const said9 = say("l6n", { advance: "auto" });
-    await R.when(untilSaid(t9, `${L.crown}-unit bar`));
+    await R.when(untilSaid(t9, "Time to swap"));
     CQ.bars.glow(L.crown, true);
     await said9;
     say("l6Give", { advance: "none" });
@@ -1560,8 +1565,8 @@
     apart(halves, 8);
     await R.when(eb.writeHeld());
     await said3;
-    // x = □: the mass of each crown
-    say("findEach", { advance: "none", quiet: true });
+    // x = □: "How much does each crown weigh?"
+    say("howEach", { advance: "none" });
     await CQ.boardAsk("x = □", L.xChoices, L.crown, { final: true });
     await R.wait(900);
     // the groups end: the crowns and the two bars stand together again, and the bars join back into one
@@ -1577,8 +1582,8 @@
     b.evaluate();
     b.setSign(eqText(L));
     await R.wait(500);
-    // "Check before Swappy swaps."
-    await checkRoutine(L, L.crown, { from: b.itemCenter(crowns[0]), rhsGiven: true, line: "l7e", values: true });
+    // "Let's check our solution before swapping."
+    await checkRoutine(L, L.crown, { from: b.itemCenter(crowns[0]), line: "l7e", values: true });
     say("l7Give", { advance: "none" });
     askBars();
     const missed = await giveChecked(L, "l7Give");
@@ -1748,16 +1753,32 @@
     look(null);
     z.pose("idle");
     await formEquation(L, ["l8HelpL", "l8HelpR", "l8HelpEq"]);
-    // "Take 3 units off both sides."
+    // "Let's find the mass of each crown.": the crowns light, one after the other
+    const tf = CQ.T("findEach");
+    const saidF = say("findEach", { advance: "auto" });
+    await R.when(untilSaid(tf, "each crown"));
+    onPan("left", "crown").forEach((c, i) => setTimeout(() => c.el.isConnected && c.el.classList.add("glow"), i * 300));
+    await saidF;
+    glowCrown(false);
+    // "There are three extra coins beside the crown. Let's remove them.": the three coins light
+    const tx = CQ.T("l8Extra");
+    const saidX = say("l8Extra", { advance: "auto" });
+    await R.when(untilSaid(tx, "three extra"));
+    b.glowItems("left", (it) => it.type === "coin", true);
+    look(itemEls("left"));
+    await saidX;
+    b.clearGlow();
+    look(null);
+    // "Remove 3 coins from both sides."
     const t2 = CQ.T("l8b");
     const said2 = say("l8b", { advance: "auto", pause: 200 });
-    await R.when(untilSaid(t2, "3 units"));
+    await R.when(untilSaid(t2, "3 coins"));
     lastOf("left", "coin", a).forEach((it) => it.el.classList.add("glow"));
     await R.when(untilSaid(t2, "both sides"));
     lastOf("right", "coin", a).forEach((it) => it.el.classList.add("glow"));
     await said2;
     b.clearGlow();
-    // the left side first: "Tap 3 coins to take them off the left-hand side.", the other pan stepping back
+    // the left side first: "Tap 3 coins on the left-hand side to remove them.", the other pan stepping back
     // and only the 3 coins to take off pulsing, never the crowns (review, 2026-12-22: "Crowns should not be
     // highlighted"); the balance tips, the left side of the row is written, its two that cancel struck
     say("l8bL", { advance: "none" });
@@ -1779,7 +1800,7 @@
     await R.when(eb.cancel("right"));
     await R.wait(500);
     eb.unmark();
-    // "Two crowns balance 16 units.": 2x on "Two crowns", = 16 on "16 units"
+    // "Two crowns now balance 16 units.": 2x on "Two crowns", = 16 on "16 units"
     const left = total - a;
     const t3 = CQ.T("l8c");
     const said3 = say("l8c");
@@ -1792,13 +1813,6 @@
     await row2x;
     await said3;
     b.clearGlow();
-    // "Find the mass of each crown."
-    const t4 = CQ.T("findEach");
-    const said4 = say("findEach", { advance: "auto" });
-    await R.when(untilSaid(t4, "each crown"));
-    onPan("left", "crown").forEach((c, i) => setTimeout(() => c.el.isConnected && c.el.classList.add("glow"), i * 300));
-    await said4;
-    glowCrown(false);
     // "Divide both sides into two equal groups.": the left pan into its two groups (2x ÷ 2 written), then the
     // right pan (= 16 ÷ 2)
     const t5 = CQ.T("divideGroups");
@@ -1809,8 +1823,8 @@
       (side) => (side === "left" ? R.when(eb.set(`2x {{÷ 2}} = ${left} {{÷ 2}}`, { hold: ".eb-eq, .eb-r" })) : R.when(eb.writeHeld()))
     );
     await said5;
-    // x = □
-    say("findEach", { advance: "none", quiet: true });
+    // x = □: "How much does each crown weigh?"
+    say("howEach", { advance: "none" });
     await CQ.boardAsk("x = □", L.xChoices, L.crown, { final: true });
     await R.wait(900);
     // the groups end, the working closes, and the coins taken off come back: the balance as it was
@@ -1820,9 +1834,10 @@
     await R.wait(300);
     await coinsBack(a);
     b.setSign(eqText(L));
-    // "Check before Swappy swaps."
+    // "Let's check our solution." "Replace x with 8 in the original equation."
+    await say("l8e", { advance: "auto" });
     const crown = b.find("left", (it) => it.type === "crown");
-    await checkRoutine(L, L.crown, { from: b.itemCenter(crown), rhsGiven: true, line: "l7e", values: true });
+    await checkRoutine(L, L.crown, { from: b.itemCenter(crown), line: "l8k", values: true });
     say("l8Give", { advance: "none" });
     askBars();
     const missed = await giveChecked(L, "l8Give");

@@ -196,6 +196,7 @@ All text, voice lines, level numbers, answer choices and feedback live in **`js/
 
 - Each narrator line has an ID (`"intro-1"`, `"l4-25"`, …). Its recording is found by the line's exact text, so a line whose words you change is read by the device voice until it is recorded again (see [docs/VOICEOVER.md](VOICEOVER.md)).
 - The words written on screen are there too: the formula screen's labels and a value's verdict, Solution and Not a solution (`formula`), LHS, RHS and Try (`ui`), the label activity's tiles (`label.names`), and what screen readers say for the gold bars, the boxes and practice's row of tiles (`ui`). A label that a line names keeps in step with it by the words it waits for (the `cue`s in js/activities.js), so change those too if you change a line's wording.
+- Every spoken line was brought in line with the user's new script on 2026-12-22 (the English is in `locales/locales.json`, by key). Lines quoted elsewhere in these notes may be their older wording. The script's lines take the place of the old ones. A few lines it leaves out were kept because a step still says them: "That's our equation!", "Both sides are equal. Let's swap!", Level 5's "Find the left-hand side." / "Now find the right-hand side.", and the ÷ 3 step's line in the third word problem. A value that is not the solution now gets its own line ("So, x = 4 is not a solution.", one key per value: `checkNot4`…), and Levels 6–8's checks ask for the right-hand side too.
 - The levels are in `CONTENT.levels`:
   - `crown`: the crown's hidden mass.
   - `left`: coins beside the crown.

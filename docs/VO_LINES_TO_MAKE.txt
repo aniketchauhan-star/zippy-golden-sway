@@ -1,6 +1,6 @@
 ZIPPY'S GOLDEN SWAP: THE VOICE LINES STILL TO MAKE
 =================================================
-148 of 148 lines have no clip in assets/vo/en/ yet (written by tools/make_vo_script.py).
+170 of 170 lines have no clip in assets/vo/en/ yet (written by tools/make_vo_script.py).
 Studio: Ai Wala Human By Aamir, Female Teacher (Standard), Hindi, .MP3 (docs/VOICEOVER.md).
 Each line: its file name, the caption, and the words the voice is given.
 
@@ -11,8 +11,8 @@ intro1.mp3
     shown:  Meet Swappy! He's spotted a golden crown!
     spoken: Meet Swappy! He's spotted a golden crown!
 intro2.mp3
-    shown:  But Cluster guards the treasure.
-    spoken: But Cluster guards the treasure.
+    shown:  But Cluster is guarding the treasure.
+    spoken: But Cluster is guarding the treasure.
 intro3.mp3
     shown:  Luckily, he's asleep!
     spoken: Luckily, he's asleep!
@@ -47,11 +47,11 @@ crownAnother.mp3
     shown:  Woohoo! Swappy got another crown!
     spoken: Woohoo! Swappy got another crown!
 l4a1.mp3
-    shown:  Wait! This crown has three extra units beside it.
-    spoken: Wait! This crown has three extra units beside it.
+    shown:  Wait! This crown has three extra coins beside it.
+    spoken: Wait! This crown has three extra coins beside it.
 l4a2.mp3
-    shown:  Together they balance 8 coins.
-    spoken: Together they balance eight coins.
+    shown:  Together, they balance 8 coins.
+    spoken: Together, they balance eight coins.
 l4a3.mp3
     shown:  But Swappy needs to replace only the crown.
     spoken: But Swappy needs to replace only the crown.
@@ -59,11 +59,11 @@ l4a4.mp3
     shown:  How much does the crown weigh?
     spoken: How much does the crown weigh?
 l4a5.mp3
-    shown:  Let's represent the crown's mass by x.
-    spoken: Let's represent the crown's mass by x.
+    shown:  Let's call the crown's mass x.
+    spoken: Let's call the crown's mass x.
 l4a6.mp3
-    shown:  Together the crown and coins weigh x + 3 units.
-    spoken: Together the crown and coins weigh x plus three units.
+    shown:  Together, the crown and coins weigh x + 3 units.
+    spoken: Together, the crown and coins weigh x plus three units.
 l4a7.mp3
     shown:  They balance 8 units on the other side.
     spoken: They balance eight units on the other side.
@@ -71,11 +71,11 @@ l4a8.mp3
     shown:  So, x + 3 = 8.
     spoken: So, x plus three equals eight.
 l4c1.mp3
-    shown:  Finding x will help Swappy choose the right gold bar.
-    spoken: Finding x will help Swappy choose the right gold bar.
+    shown:  Let's find x to help Swappy swap!
+    spoken: Let's find x to help Swappy swap!
 l4c2.mp3
-    shown:  Here x represents the crown's mass.
-    spoken: Here x represents the crown's mass.
+    shown:  Here, x represents the crown's mass.
+    spoken: Here, x represents the crown's mass.
 l4c3.mp3
     shown:  A variable is a symbol that can represent different values.
     spoken: A variable is a symbol that can represent different values.
@@ -86,11 +86,17 @@ l4c5.mp3
     shown:  x + 3 represents the crown and three coins together.
     spoken: x plus three represents the crown and three coins together.
 l4c6.mp3
-    shown:  x + 3 is an algebraic expression.
-    spoken: x plus three is an algebraic expression.
+    shown:  Together, they form the algebraic expression x + 3.
+    spoken: Together, they form the algebraic expression x plus three.
+l4cShows.mp3
+    shown:  The balance shows x + 3 = 8.
+    spoken: The balance shows x plus three equals eight.
 l4c7.mp3
     shown:  A statement that shows two expressions are equal is called an equation.
     spoken: A statement that shows two expressions are equal is called an equation.
+l4cSimple.mp3
+    shown:  A simple equation has one unknown value that we need to find.
+    spoken: A simple equation has one unknown value that we need to find.
 l4c8.mp3
     shown:  The expression to the left of the equal sign is the left-hand side or LHS.
     spoken: The expression to the left of the equal sign is the left-hand side or L H S.
@@ -98,17 +104,17 @@ l4c9.mp3
     shown:  The expression to the right of the equal sign is the right-hand side or RHS.
     spoken: The expression to the right of the equal sign is the right-hand side or R H S.
 l4c10.mp3
-    shown:  Both sides are equal, even if we interchange them.
-    spoken: Both sides are equal, even if we interchange them.
+    shown:  Even if we interchange the two sides, the equality still holds.
+    spoken: Even if we interchange the two sides, the equality still holds.
 l4e1.mp3
-    shown:  Now, let's identify a few equations.
-    spoken: Now, let's identify a few equations.
+    shown:  Now, let's identify some simple equations.
+    spoken: Now, let's identify some simple equations.
 l4eDrag.mp3
-    shown:  Is each one an equation? Drag it into the correct box.
-    spoken: Is each one an equation? Drag it into the correct box.
+    shown:  Is it a simple equation? Drag it into the correct box.
+    spoken: Is it a simple equation? Drag it into the correct box.
 l4eDone.mp3
-    shown:  Well done! You spotted every equation.
-    spoken: Well done! You spotted every equation.
+    shown:  Well done! You identified all the equations.
+    spoken: Well done! You identified all the equations.
 l4g1.mp3
     shown:  Now, let's return to our original equation.
     spoken: Now, let's return to our original equation.
@@ -118,6 +124,12 @@ l4g3.mp3
 checkLets.mp3
     shown:  Let's check the value you chose.
     spoken: Let's check the value you chose.
+checkValLhs.mp3
+    shown:  Find the value of the left-hand side.
+    spoken: Find the value of the left-hand side.
+checkValRhs.mp3
+    shown:  Find the value of the right-hand side.
+    spoken: Find the value of the right-hand side.
 checkFindLhs.mp3
     shown:  Find the left-hand side.
     spoken: Find the left-hand side.
@@ -128,11 +140,14 @@ checkFindRhsNow.mp3
     shown:  Now find the right-hand side.
     spoken: Now find the right-hand side.
 checkEqual.mp3
-    shown:  Both sides are equal.
-    spoken: Both sides are equal.
+    shown:  Both sides are equal! The balance stays level!
+    spoken: Both sides are equal! The balance stays level!
 checkSolution.mp3
-    shown:  The value of the variable that makes an equation true is its solution.
-    spoken: The value of the variable that makes an equation true is its solution.
+    shown:  A value that makes an equation true is its solution. So, x = 5 is the solution.
+    spoken: A value that makes an equation true is its solution. So, x equals five is the solution.
+l4gSwap.mp3
+    shown:  The crown weighs 5 units. Swappy can swap it!
+    spoken: The crown weighs five units. Swappy can swap it!
 checkSwap.mp3
     shown:  Both sides are equal. Let's swap!
     spoken: Both sides are equal. Let's swap!
@@ -143,8 +158,8 @@ checkRhs23.mp3
     shown:  The right-hand side is 23.
     spoken: The right-hand side is twenty-three.
 checkSol15.mp3
-    shown:  So, x = 15 is the solution.
-    spoken: So, x equals fifteen is the solution.
+    shown:  So, x = 15 is the solution!
+    spoken: So, x equals fifteen is the solution!
 checkLhs14.mp3
     shown:  The left-hand side is 14.
     spoken: The left-hand side is fourteen.
@@ -163,9 +178,33 @@ checkRhs19.mp3
 checkSol8.mp3
     shown:  So, x = 8 is the solution.
     spoken: So, x equals eight is the solution.
-checkNotEqual.mp3
-    shown:  The sides are not equal. Try another gold bar.
-    spoken: The sides are not equal. Try another gold bar.
+checkDiffer.mp3
+    shown:  The values differ. The balance tips.
+    spoken: The values differ. The balance tips.
+checkNot4.mp3
+    shown:  So, x = 4 is not a solution.
+    spoken: So, x equals four is not a solution.
+checkNot6.mp3
+    shown:  So, x = 6 is not a solution.
+    spoken: So, x equals six is not a solution.
+checkNot7.mp3
+    shown:  So, x = 7 is not a solution.
+    spoken: So, x equals seven is not a solution.
+checkNot14.mp3
+    shown:  So, x = 14 is not a solution.
+    spoken: So, x equals fourteen is not a solution.
+checkNot16.mp3
+    shown:  So, x = 16 is not a solution.
+    spoken: So, x equals sixteen is not a solution.
+checkNot23.mp3
+    shown:  So, x = 23 is not a solution.
+    spoken: So, x equals twenty-three is not a solution.
+checkNot31.mp3
+    shown:  So, x = 31 is not a solution.
+    spoken: So, x equals thirty-one is not a solution.
+checkTryBar.mp3
+    shown:  Try another gold bar.
+    spoken: Try another gold bar.
 l5a.mp3
     shown:  Two crowns of equal mass! Each weighs x units.
     spoken: Two crowns of equal mass! Each weighs x units.
@@ -179,8 +218,8 @@ l5Other.mp3
     shown:  One more crown! Give Swappy another 6-unit bar.
     spoken: One more crown! Give Swappy another six-unit bar.
 l6a.mp3
-    shown:  Another crown! Let's form its equation.
-    spoken: Another crown! Let's form its equation.
+    shown:  Another crown! Let's form an equation.
+    spoken: Another crown! Let's form an equation.
 pickEq.mp3
     shown:  Choose the equation that matches the balance.
     spoken: Choose the equation that matches the balance.
@@ -191,8 +230,8 @@ l6HelpR.mp3
     shown:  The right-hand side is 23.
     spoken: The right-hand side is twenty-three.
 l6HelpEq.mp3
-    shown:  Both sides are equal. So, x + 8 = 23.
-    spoken: Both sides are equal. So, x plus eight equals twenty-three.
+    shown:  Since the balance is level, x + 8 = 23.
+    spoken: Since the balance is level, x plus eight equals twenty-three.
 l6b.mp3
     shown:  This crown and an 8-unit bar together balance 23 units.
     spoken: This crown and an eight-unit bar together balance twenty-three units.
@@ -203,44 +242,44 @@ l6Try12.mp3
     shown:  How about x = 12?
     spoken: How about x equals twelve?
 l6c.mp3
-    shown:  We could try different values again. But that might take a while.
-    spoken: We could try different values again. But that might take a while.
+    shown:  Guessing could take a while!
+    spoken: Guessing could take a while!
 l6d.mp3
-    shown:  Let's find the crown's mass directly.
-    spoken: Let's find the crown's mass directly.
+    shown:  Can we solve this without guessing?
+    spoken: Can we solve this without guessing?
 l6e.mp3
-    shown:  First, split 23 into 8 and 15.
-    spoken: First, split twenty-three into eight and fifteen.
+    shown:  Split 23 into 8 and 15.
+    spoken: Split twenty-three into eight and fifteen.
 l6f.mp3
-    shown:  There are 8 units beside the crown.
-    spoken: There are eight units beside the crown.
+    shown:  There are 8 extra units beside the crown. Let's remove them.
+    spoken: There are eight extra units beside the crown. Let's remove them.
 l6g.mp3
-    shown:  To keep the balance level, we must remove 8 units from both sides.
-    spoken: To keep the balance level, we must remove eight units from both sides.
+    shown:  Remove 8 units from both sides.
+    spoken: Remove eight units from both sides.
 l6h.mp3
-    shown:  Remove 8 from both sides to keep the balance level.
-    spoken: Remove eight from both sides to keep the balance level.
+    shown:  Drag an 8-unit bar off each side.
+    spoken: Drag an eight-unit bar off each side.
 l6Other.mp3
     shown:  Now remove 8 from the other side.
     spoken: Now remove eight from the other side.
 l6i.mp3
-    shown:  Now the crown balances 15 units. So, x = 15.
-    spoken: Now the crown balances fifteen units. So, x equals fifteen.
+    shown:  The crown balances 15 units. So, x = 15!
+    spoken: The crown balances fifteen units. So, x equals fifteen!
 l6j.mp3
-    shown:  Before Swappy swaps, let's check the answer in the original equation.
-    spoken: Before Swappy swaps, let's check the answer in the original equation.
+    shown:  Before swapping, let's check the original equation.
+    spoken: Before swapping, let's check the original equation.
 l6k.mp3
     shown:  Replace x with 15.
     spoken: Replace x with fifteen.
 l6n.mp3
-    shown:  The crown's mass is 15 units. Swappy can use the 15-unit bar!
-    spoken: The crown's mass is fifteen units. Swappy can use the fifteen-unit bar!
+    shown:  The crown weighs 15 units. Time to swap!
+    spoken: The crown weighs fifteen units. Time to swap!
 l6Give.mp3
     shown:  Give Swappy the 15-unit bar.
     spoken: Give Swappy the fifteen-unit bar.
 l6o.mp3
-    shown:  That works! Swappy collects the crown, and Cluster stays asleep.
-    spoken: That works! Swappy collects the crown, and Cluster stays asleep.
+    shown:  Woohoo! Swappy collected another crown.
+    spoken: Woohoo! Swappy collected another crown.
 l7a.mp3
     shown:  Two crowns this time!
     spoken: Two crowns this time!
@@ -251,11 +290,14 @@ divideGroups.mp3
     shown:  Divide both sides into two equal groups.
     spoken: Divide both sides into two equal groups.
 findEach.mp3
-    shown:  Find the mass of each crown.
-    spoken: Find the mass of each crown.
+    shown:  Let's find the mass of each crown.
+    spoken: Let's find the mass of each crown.
+howEach.mp3
+    shown:  How much does each crown weigh?
+    spoken: How much does each crown weigh?
 l7e.mp3
-    shown:  Check before Swappy swaps.
-    spoken: Check before Swappy swaps.
+    shown:  Let's check our solution before swapping.
+    spoken: Let's check our solution before swapping.
 l7HelpL.mp3
     shown:  The left-hand side is 2x.
     spoken: The left-hand side is two x.
@@ -263,8 +305,8 @@ l7HelpR.mp3
     shown:  The right-hand side is 14.
     spoken: The right-hand side is fourteen.
 l7HelpEq.mp3
-    shown:  Both sides are equal. So, 2x = 14.
-    spoken: Both sides are equal. So, two x equals fourteen.
+    shown:  Since the balance is level, 2x = 14.
+    spoken: Since the balance is level, two x equals fourteen.
 l7Give.mp3
     shown:  Give Swappy a 7-unit bar.
     spoken: Give Swappy a seven-unit bar.
@@ -272,20 +314,29 @@ l7Other.mp3
     shown:  One more crown! Give Swappy another 7-unit bar.
     spoken: One more crown! Give Swappy another seven-unit bar.
 l8a.mp3
-    shown:  Two crowns and three extra units. Let's form the equation.
-    spoken: Two crowns and three extra units. Let's form the equation.
+    shown:  Two crowns and three extra units. Let's form an equation.
+    spoken: Two crowns and three extra units. Let's form an equation.
+l8Extra.mp3
+    shown:  There are three extra coins beside the crown. Let's remove them.
+    spoken: There are three extra coins beside the crown. Let's remove them.
 l8b.mp3
-    shown:  Take 3 units off both sides.
-    spoken: Take three units off both sides.
+    shown:  Remove 3 coins from both sides.
+    spoken: Remove three coins from both sides.
 l8bL.mp3
-    shown:  Tap 3 coins to take them off the left-hand side.
-    spoken: Tap three coins to take them off the left-hand side.
+    shown:  Tap 3 coins on the left-hand side to remove them.
+    spoken: Tap three coins on the left-hand side to remove them.
 l8bR.mp3
-    shown:  Now tap 3 coins to take them off the right-hand side.
-    spoken: Now tap three coins to take them off the right-hand side.
+    shown:  Now tap 3 coins on the right-hand side to remove them.
+    spoken: Now tap three coins on the right-hand side to remove them.
 l8c.mp3
-    shown:  Two crowns balance 16 units.
-    spoken: Two crowns balance sixteen units.
+    shown:  Two crowns now balance 16 units.
+    spoken: Two crowns now balance sixteen units.
+l8e.mp3
+    shown:  Let's check our solution.
+    spoken: Let's check our solution.
+l8k.mp3
+    shown:  Replace x with 8 in the original equation.
+    spoken: Replace x with eight in the original equation.
 l8HelpL.mp3
     shown:  The left-hand side is 2x + 3.
     spoken: The left-hand side is two x plus three.
@@ -293,8 +344,8 @@ l8HelpR.mp3
     shown:  The right-hand side is 19.
     spoken: The right-hand side is nineteen.
 l8HelpEq.mp3
-    shown:  Both sides are equal. So, 2x + 3 = 19.
-    spoken: Both sides are equal. So, two x plus three equals nineteen.
+    shown:  Since the balance is level, 2x + 3 = 19.
+    spoken: Since the balance is level, two x plus three equals nineteen.
 l8Give.mp3
     shown:  Give Swappy an 8-unit bar.
     spoken: Give Swappy an eight-unit bar.
@@ -305,8 +356,8 @@ s1a.mp3
     shown:  Now, let's solve equations without using the balance.
     spoken: Now, let's solve equations without using the balance.
 s1b.mp3
-    shown:  Let's solve another equation.
-    spoken: Let's solve another equation.
+    shown:  Let's solve this equation.
+    spoken: Let's solve this equation.
 s1c.mp3
     shown:  Add 4 to both sides.
     spoken: Add four to both sides.
@@ -314,38 +365,38 @@ s1d.mp3
     shown:  Simplify both sides.
     spoken: Simplify both sides.
 s2a.mp3
-    shown:  Now let's try another way to solve this equation.
-    spoken: Now let's try another way to solve this equation.
+    shown:  Now, let's explore a quicker way to solve an equation.
+    spoken: Now, let's explore a quicker way to solve an equation.
 s2b.mp3
     shown:  Subtract 3 from both sides.
     spoken: Subtract three from both sides.
 s2c.mp3
-    shown:  Transposition is a shorter way to write the same operation.
-    spoken: Transposition is a shorter way to write the same operation.
+    shown:  We can write this step more directly.
+    spoken: We can write this step more directly.
 s2d.mp3
-    shown:  This equivalent rearrangement is called transposition.
-    spoken: This equivalent rearrangement is called transposition.
+    shown:  This method is called transposition.
+    spoken: This method is called transposition.
 s2e.mp3
-    shown:  Transpose multiplication as division.
-    spoken: Transpose multiplication as division.
+    shown:  Transpose the multiplying factor as a divisor.
+    spoken: Transpose the multiplying factor as a divisor.
 s2f.mp3
     shown:  So, x = 8.
     spoken: So, x equals eight.
 s3a.mp3
-    shown:  The inverse operation helps us isolate x.
-    spoken: The inverse operation helps us isolate x.
+    shown:  Inverse operations help us get x on its own.
+    spoken: Inverse operations help us get x on its own.
 s3Add.mp3
-    shown:  Adding 4? Transpose it as subtracting 4.
-    spoken: Adding four? Transpose it as subtracting four.
+    shown:  Adding 4? Transpose it as subtraction.
+    spoken: Adding four? Transpose it as subtraction.
 s3Sub.mp3
-    shown:  Subtracting 4? Transpose it as adding 4.
-    spoken: Subtracting four? Transpose it as adding four.
+    shown:  Subtracting 4? Transpose it as addition.
+    spoken: Subtracting four? Transpose it as addition.
 s3Mul.mp3
-    shown:  Multiplying by 4? Transpose it as dividing by 4.
-    spoken: Multiplying by four? Transpose it as dividing by four.
+    shown:  Multiplying by 4? Transpose it as division.
+    spoken: Multiplying by four? Transpose it as division.
 s3Div.mp3
-    shown:  Dividing by 4? Transpose it as multiplying by 4.
-    spoken: Dividing by four? Transpose it as multiplying by four.
+    shown:  Dividing by 4? Transpose it as multiplication.
+    spoken: Dividing by four? Transpose it as multiplication.
 pFind.mp3
     shown:  Find the value of x.
     spoken: Find the value of x.
@@ -353,29 +404,32 @@ pOp.mp3
     shown:  Choose the inverse operation.
     spoken: Choose the inverse operation.
 pVal.mp3
-    shown:  Now work it out.
-    spoken: Now work it out.
+    shown:  Now, simplify.
+    spoken: Now, simplify.
 pDone.mp3
     shown:  Great work! You solved them all!
     spoken: Great work! You solved them all!
 rTitle.mp3
-    shown:  Two ways to solve an equation.
-    spoken: Two ways to solve an equation.
+    shown:  We've explored two ways to solve an equation.
+    spoken: We've explored two ways to solve an equation.
 rBalance.mp3
-    shown:  With the balance, we subtract 6 from both sides.
-    spoken: With the balance, we subtract six from both sides.
+    shown:  In the balance method, we subtract 6 from both sides.
+    spoken: In the balance method, we subtract six from both sides.
 rTransp.mp3
-    shown:  With transposition, + 6 moves across as − 6.
-    spoken: With transposition, plus six moves across as minus six.
+    shown:  In transposition, we move + 6 to the other side as − 6.
+    spoken: In transposition, we move plus six to the other side as minus six.
 rBoth.mp3
-    shown:  Both ways give x = 8.
-    spoken: Both ways give x equals eight.
+    shown:  Both methods give us the same solution: x = 8.
+    spoken: Both methods give us the same solution: x equals eight.
 w0.mp3
-    shown:  Equations can help us solve everyday problems too.
-    spoken: Equations can help us solve everyday problems too.
+    shown:  Equations can help us solve everyday problems too. Let's see how!
+    spoken: Equations can help us solve everyday problems too. Let's see how!
 w1a.mp3
-    shown:  A box holds some pencils. Add 6 and there are 18. How many pencils were in the box?
-    spoken: A box holds some pencils. Add six and there are eighteen. How many pencils were in the box?
+    shown:  A box contains some pencils. After adding 6 more, there are 18 pencils.
+    spoken: A box contains some pencils. After adding six more, there are eighteen pencils.
+w1q.mp3
+    shown:  How many pencils were in the box originally?
+    spoken: How many pencils were in the box originally?
 w1b.mp3
     shown:  Let x be the original number of pencils.
     spoken: Let x be the original number of pencils.
@@ -383,8 +437,8 @@ wForm.mp3
     shown:  Choose the expression that completes the equation.
     spoken: Choose the expression that completes the equation.
 w1Help.mp3
-    shown:  x pencils and 6 more make x + 6.
-    spoken: x pencils and six more make x plus six.
+    shown:  x pencils and 6 more give us x + 6.
+    spoken: x pencils and six more give us x plus six.
 wFind.mp3
     shown:  Let's find the value of x.
     spoken: Let's find the value of x.
@@ -398,41 +452,50 @@ w1Sub.mp3
     shown:  Subtract 6 from both sides.
     spoken: Subtract six from both sides.
 wSimplify.mp3
-    shown:  Let's simplify the left-hand side.
-    spoken: Let's simplify the left-hand side.
+    shown:  Simplify the left-hand side.
+    spoken: Simplify the left-hand side.
 wRight.mp3
-    shown:  That's right!
-    spoken: That's right!
+    shown:  That's correct!
+    spoken: That's correct!
 w1Done.mp3
     shown:  There were 12 pencils in the box.
     spoken: There were twelve pencils in the box.
 w2a.mp3
-    shown:  Three identical notebooks cost ₹45 in total.
-    spoken: Three identical notebooks cost forty-five rupees in total.
+    shown:  Three identical notebooks cost ₹45 in total. How much does one notebook cost?
+    spoken: Three identical notebooks cost forty-five rupees in total. How much does one notebook cost?
 w2b.mp3
-    shown:  What is the cost of one notebook? Let x be the cost in rupees.
-    spoken: What is the cost of one notebook? Let x be the cost in rupees.
+    shown:  Let x be the cost of one notebook in rupees.
+    spoken: Let x be the cost of one notebook in rupees.
 w2Help.mp3
-    shown:  Three notebooks of x rupees each cost 3x.
-    spoken: Three notebooks of x rupees each cost three x.
+    shown:  Three notebooks at x rupees each cost 3x rupees.
+    spoken: Three notebooks at x rupees each cost three x rupees.
 w2Right.mp3
     shown:  Correct! One notebook costs ₹15.
     spoken: Correct! One notebook costs fifteen rupees.
 wDiv3.mp3
     shown:  Divide both sides by 3.
     spoken: Divide both sides by three.
+w3Div.mp3
+    shown:  Now, divide both sides by 3.
+    spoken: Now, divide both sides by three.
 w2Done.mp3
     shown:  One notebook costs ₹15.
     spoken: One notebook costs fifteen rupees.
 w3a.mp3
-    shown:  Swappy earns 4 bonus points plus 3 points per task.
-    spoken: Swappy earns four bonus points plus three points per task.
+    shown:  Swappy earns 4 bonus points and 3 points for each task he completes.
+    spoken: Swappy earns four bonus points and three points for each task he completes.
 w3b.mp3
-    shown:  His total is 25 points. How many tasks? Let x be the number of tasks.
-    spoken: His total is twenty-five points. How many tasks? Let x be the number of tasks.
+    shown:  He earns 25 points in total. How many tasks did he complete?
+    spoken: He earns twenty-five points in total. How many tasks did he complete?
+w3c.mp3
+    shown:  Let x be the number of tasks completed.
+    spoken: Let x be the number of tasks completed.
 w3Help.mp3
-    shown:  3 points for each of x tasks is 3x. Add 4 bonus points: 3x + 4.
-    spoken: three points for each of x tasks is three x. Add four bonus points: three x plus four.
+    shown:  At 3 points per task, x tasks earn 3x points.
+    spoken: At three points per task, x tasks earn three x points.
+w3Help2.mp3
+    shown:  Add 4 bonus points. That gives us 3x + 4.
+    spoken: Add four bonus points. That gives us three x plus four.
 w3Right.mp3
     shown:  Correct! Swappy completed 7 tasks.
     spoken: Correct! Swappy completed seven tasks.
@@ -446,5 +509,8 @@ w3Done.mp3
     shown:  Swappy completed 7 tasks.
     spoken: Swappy completed seven tasks.
 fin1.mp3
-    shown:  Quest complete! All crowns collected!
-    spoken: Quest complete! All crowns collected!
+    shown:  Woohoo! All crowns collected, and Cluster is still asleep!
+    spoken: Woohoo! All crowns collected, and Cluster is still asleep!
+fin2.mp3
+    shown:  Quest complete!
+    spoken: Quest complete!
