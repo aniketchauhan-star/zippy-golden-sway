@@ -16,18 +16,16 @@
 //    FADE_IN), the question board says the two lines that lead into the cannon game (voBridge1, voBridge2: "We’ve
 //    balanced equations to collect crowns." "Now, let’s use what we’ve learned to free x!"), and the cannon game starts
 //    as ever: the welcome, the scene builds itself, the tutorial, the five rounds.
-//  - Play again on the end screen: again: the whole game again from Golden Swap's start screen (its page starts again;
-//    the tutorial is left out in this visit: its page then gives this frame taught=1). Home: this game's own start
-//    screen, in the frame (home=1 in the frame's address, not storage: a frame opened from disk may have none), whose
-//    Play goes straight to the cannon game.
+//  - Replay on the end screen (its only button: the user, 24 Dec 2026): again: back to the learning section, the whole
+//    game again from Golden Swap's start screen (its page starts again; the tutorial is left out in this visit: its
+//    page then gives this frame taught=1).
 //  Messages to the page: { cq: 'hello' (its scripts have run) | 'show' (the deck is laid out: fade the frame in) |
-//  'again' (Play again) }. From it: { cq: 'play' | 'start' }. A message counts only from the other page.
+//  'again' (Replay) }. From it: { cq: 'play' | 'start' }. A message counts only from the other page.
 //  Opened on its own (cannon/index.html, no frame), the game is as it was without the learning: its start screen first,
-//  and Play again plays the five rounds again.
+//  and Replay plays the five rounds again.
 // =====================================================================
 const Host = {
   on: new URLSearchParams(location.search).get('embed') === '1' && window.parent !== window,
-  home: new URLSearchParams(location.search).get('home') === '1', // (Home, in the frame: this game's own start screen)
   played: false, started: false, onStart: null, asleep: false,
   FADE_IN: 0.9, // s: the frame's fade in over Golden Swap's finale (../js/cannon.js FADE has the same)
   tell(what) {
@@ -42,13 +40,13 @@ const Host = {
   // inside the tap on Golden Swap's Play: this game's sound opens too (the music's player started and held), and the
   // rest of the game is fetched while Golden Swap plays
   play() {
-    if (this.played || this.home) return;
+    if (this.played) return;
     this.played = true;
     Sound.init(); Sound.wake(); VO.open(); Music.start(); Music.pause(); fetchRest();
   },
   // Golden Swap is over: the cannon game's turn (hostFirst, src/40_game.js)
   start() {
-    if (this.started || this.home) return;
+    if (this.started) return;
     this.started = true;
     if (this.onStart) this.onStart();
   },

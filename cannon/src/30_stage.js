@@ -1223,7 +1223,7 @@ const EndX = {
       .to(x, { scaleX: 1, scaleY: 1, duration: 0.36, ease: 'back.out(2)' })
       .addLabel('dance', '-=0.3')
       .call(() => Sprite.play(x.firstChild, 'dance', Clock.t), null, 'dance');
-    return tl.delay() + tl.labels.dance; // (when x starts dancing, in s from now: the end card's Play again waits for it)
+    return tl.delay() + tl.labels.dance; // (when x starts dancing, in s from now: the end card's Replay waits for it)
   },
   // the cage drops onto the deck (as a new cage does in play: DeckCage.drop), after `at` s: a clang, dust, a rebound
   drop(el, sh, x, foot, w, at) {
@@ -1243,7 +1243,7 @@ const EndX = {
       .to(el, { scaleX: 1.025, scaleY: 0.975, duration: 0.05, ease: 'power2.out' })
       .to(el, { scaleX: 1, scaleY: 1, duration: 0.16, ease: 'power2.out' });
   },
-  // the end screen goes (Play again): its timelines are killed, x, its cage and their shadows taken away
+  // the end screen goes (Replay): its timelines are killed, x, its cage and their shadows taken away
   hide() {
     if (this.tl) { this.tl.kill(); this.tl = null; }
     for (const t of this.drops) t.kill(); this.drops = [];
@@ -1359,7 +1359,7 @@ const DeckCage = {
     this.leaveTL(tl, 0);
     return new Promise((res) => { tl.eventCallback('onComplete', res); tl.play(); });
   },
-  // gone at once (Play again, the end card)
+  // gone at once (Replay, the end card)
   hide() {
     if (this.tw) { this.tw.kill(); this.tw = null; }
     gsap.killTweensOf([this.el, this.sh]);
@@ -1829,10 +1829,11 @@ const QCard = {
   },
 };
 
-// ---------- short labels with no voice: a hint over FIRE ("Load 2 orbs first!") and a banner under the cloud ("Watch
-// how!": the "Try again!" one was taken out, the user, 25 Nov 2026), in dark glass with a gold edge. They come and go by CSS transitions (transform + opacity); placed in stage units ----------
+// ---------- a short label with no voice: a hint over FIRE ("Load 2 orbs first!"), in dark glass with a gold edge. It
+// comes and goes by CSS transitions (transform + opacity); placed in stage units. (The banner beside the cloud is gone:
+// its "Try again!" the user took out on 25 Nov 2026, its "Watch how." on 24 Dec 2026) ----------
 const Note = {
-  tipT: null, banT: null,
+  tipT: null,
   // a hint over a point of the scene (art px), for a moment
   tip(text, wx, wy, hold = 1.8) {
     const el = $('#tip'), p = Stage.w2st(wx, wy);
@@ -1841,17 +1842,9 @@ const Note = {
     if (this.tipT) this.tipT.kill();
     this.tipT = gsap.delayedCall(hold, () => el.classList.remove('on'));
   },
-  banner(title, sub = '', hold = 2) {
-    const el = $('#banner');
-    el.innerHTML = ''; const b = document.createElement('b'); b.textContent = title; el.appendChild(b);
-    if (sub) { const s = document.createElement('span'); s.textContent = sub; el.appendChild(s); }
-    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
-    if (this.banT) this.banT.kill();
-    this.banT = gsap.delayedCall(hold, () => el.classList.remove('on'));
-  },
   hide() {
-    for (const k of ['tipT', 'banT']) if (this[k]) { this[k].kill(); this[k] = null; }
-    $('#tip').classList.remove('on'); $('#banner').classList.remove('on');
+    if (this.tipT) { this.tipT.kill(); this.tipT = null; }
+    $('#tip').classList.remove('on');
   },
 };
 

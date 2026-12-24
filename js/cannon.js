@@ -14,13 +14,13 @@
  *  - Golden Swap's Play (inside its tap): the cannon game's sound is opened too (a tablet only plays sound that a tap
  *    started), straight into its page where the browser allows it (one origin), else by message. Then it fetches its
  *    pictures and sounds while Golden Swap plays.
- *  - Golden Swap's finale over (Swappy has danced and the narrator has said her lines; js/activities.js), the cannon
- *    game's turn (handOver): it lays out its night deck and says show; the frame fades in over the finale (FADE),
+ *  - Golden Swap's finale over (Swappy has danced, the narrator has said her lines, and the child has tapped Next;
+ *    js/activities.js), the cannon game's turn (handOver): it lays out its night deck and says show; the frame fades in over the finale (FADE),
  *    Golden Swap's music and the night's crickets fade out, and the cannon game takes it from there: the two lines on
  *    its question board, its welcome, its tutorial and its five rounds. Golden Swap stays under the frame, unseen.
- *  - Play again on the cannon game's end screen (again): this page starts again, on Golden Swap's start screen, the
+ *  - Replay on the cannon game's end screen (again), its only button (asked 2026-12-24: "there will be only one button
+ *    Replay that will take us to the learning section"): this page starts again, on Golden Swap's start screen, the
  *    whole game again; only the cannon game's tutorial is left out in this visit (taught=1 to the frame).
- *    Its Home stays in the frame: the cannon game's own start screen.
  *  - Without the cannon game (no cannon/ folder, it never said hello, or ?cannon=0), Golden Swap ends as before, with
  *    its own Play again.
  *  - The screens list and the menu's chapters have Cannon Quest at the end, and index.html#cannon makes Play go
@@ -154,15 +154,18 @@
         r();
       }
     },
-    // Play again on the cannon game's end screen (it has faded to the night's dark): the whole game again, from
-    // Golden Swap's start screen (a chapter link such as #L5 is dropped), without the cannon game's tutorial
+    // Replay on the cannon game's end screen (it has faded to the night's dark): the whole game again, from
+    // Golden Swap's start screen (a chapter link, #L5 or ?cp=L5, is dropped), without the cannon game's tutorial
     again() {
       try {
         sessionStorage.setItem(TAUGHT, "1");
       } catch (e) {
         /* (no storage: the tutorial shows again) */
       }
-      location.replace(location.pathname + location.search);
+      const q = new URLSearchParams(location.search);
+      q.delete("cp");
+      const rest = q.toString();
+      location.replace(location.pathname + (rest ? "?" + rest : ""));
     },
     // the cannon game isn't there, or never answered: its frame goes, and Golden Swap ends as before
     lost() {

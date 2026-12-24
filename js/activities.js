@@ -263,6 +263,7 @@
       this.shown = null;
       this.landing = null;
       CQ.balance.unswap();
+      CQ.balance.glowSides(false);
       CQ.balance.beam.classList.remove("glow-eq");
       this.panLights(null);
       CQ.xPan.reset(); // (the scene is set up again: the crown is back)
@@ -1010,7 +1011,8 @@
     // "Even if we interchange the two sides, the equality still holds.": on "interchange" a copy of the
     // equation comes in under it and its two sides change places, x + 3 hopping over to the right and 8
     // under it to the left: 8 = x + 3 (the storyboard: x + 3 = 8 / 8 = x + 3); both sides glow on their
-    // pans on "two sides"
+    // pans on "two sides" (the pans have changed places by then: x + 3 teal on the right, 8 orange on the
+    // left, as in the equation), and go plain as the screen goes on
     { id: "l4c10", s: { lhs: true, rhs: true, steps: [{ cue: "two sides", pans: true }], flip: { cue: "interchange" } } },
   ];
 
@@ -1328,7 +1330,10 @@
     cards.forEach((cd) => glide(cd, cd.card.yes ? shift : -shift));
     await CQ.run.wait(700);
     praise(); // (the last card in: praise, over a shower of confetti)
-    await CQ.say("l4eDone");
+    await CQ.say("l4eDone", { advance: "auto", pause: 300 });
+    // the sorted boxes stay until the child taps Next (asked 2026-12-24)
+    await CQ.next.wait();
+    CQ.flow.tapped = true;
     // the board fades; under it the formula screen, left open and empty (from Level 4's first part), takes over
     await CQ.run.when(closeBoard(wrap, 700));
     CQ.flow.handOver = "L4g";
@@ -1793,11 +1798,13 @@
     if (!still) CQ.anim(fig, [{ transform: "scale(1)" }, { transform: "scale(1.07)", offset: 0.4 }, { transform: "scale(1)" }], { duration: 460, easing: "ease-out", keep: false, essential: true });
     await CQ.run.wait(500);
     // Cannon Quest comes next (asked 2026-12-23: "after this learning section end … add the canon quest game",
-    // js/cannon.js), where Play again would have come: once the narrator has said her lines, its frame fades in over
-    // this screen, and its question board takes it from there. Without it, Play again, as before.
+    // js/cannon.js), where Play again would have come: once the narrator has said her lines, Next comes in (asked
+    // 2026-12-24: "Add next button … Quest complete screen"); tapped, its frame fades in over this screen, and its
+    // question board takes it from there. Without it, Play again, as before.
     if (CQ.cannon && CQ.cannon.ready()) {
       await CQ.run.when(Promise.race([said, CQ.sleep(9000)]));
-      await CQ.run.wait(400);
+      await CQ.run.wait(300);
+      await CQ.next.wait();
       if (await CQ.run.when(CQ.cannon.handOver())) return void (await CQ.run.when(new Promise(() => {}))); // (the screen stays, under the frame)
     }
     againIn();

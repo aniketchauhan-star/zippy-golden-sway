@@ -11,11 +11,12 @@ window.GAME_LOCALES = {
     "en": "English"
   },
   "en": {
-    "titleName": "Zippy's Golden Swap",
+    "titleName": "Swappy's Golden Swap",
     "titleShort": "Golden Swap",
-    "titleDescription": "Zippy's Golden Swap: a story-led learning game about simple equations (Class 7).",
+    "titleDescription": "Swappy's Golden Swap: a story-led learning game about simple equations (Class 7).",
     "titleSubtitle": "Simple Equations",
     "titleStart": "Start",
+    "titleSound": "Turn the sound on",
     "titleLoading": "Loading the jungle…",
     "titleRotate": "Please turn your device sideways",
     "cannonTitle": "Cannon Quest",

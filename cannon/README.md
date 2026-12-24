@@ -28,12 +28,11 @@ child plays. The two talk by message (`src/38_host.js`):
 | `play` | Golden Swap | The child tapped Play: wake the sound now, inside that tap |
 | `start` | Golden Swap | The finale is over: fade in, say the two lines between the games, then begin |
 | `show` | cannon | Fading in now: Golden Swap stops its own sound and shows the frame |
-| `again` | cannon | Play again was tapped: Golden Swap starts over from its beginning |
+| `again` | cannon | Replay, the end screen's only button, was tapped: Golden Swap starts over from its beginning |
 
 More settings in the address:
 
 - `taught=1` skips the first-orb lesson. Golden Swap sets it the second time round.
-- `home=1` opens on the cannon game's start screen. Its Home button uses this.
 - `lan=` sets the language.
 
 Opened on its own, outside a frame, `index.html` plays as before: start screen, Play, the lesson,

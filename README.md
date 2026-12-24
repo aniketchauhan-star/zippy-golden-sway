@@ -1,16 +1,16 @@
 <div align="center">
 
-# 👑 Zippy's Golden Swap
+# 👑 Swappy's Golden Swap
 
 **Simple Equations: a voiced balance-scale adventure for Class 7.**
 
-<img src="assets/title/logo.webp" width="60%" alt="The game's title sign: a wooden board with leaves and golden lettering">
+<img src="assets/title/logo.webp" width="60%" alt="The game's title sign, Swappy's Golden Swap: a wooden board with leaves and golden lettering">
 
 </div>
 
 ## About
 
-Zippy's Golden Swap teaches **simple equations** (forming them, solving them with the balance, then
+Swappy's Golden Swap teaches **simple equations** (forming them, solving them with the balance, then
 without it by transposition, and using them for word problems). It is built from **Zippy's Crown
 Quest**. It uses the same engine, art, animations and game logic, but follows the flow of the
 storyboard *Zippy's Golden Swap.pptx*, with the changes asked for in the design debrief of 2026-12-17
@@ -38,6 +38,12 @@ moonlit night.
 | Finale | `finale` | "Quest complete! All crowns collected!" |
 | Cannon Quest | `cannon` | The two lines between the games ("We've balanced equations to collect crowns." "Now, let's use what we've learned to free x!"), then Cannon Quest on the same moonlit night: five equations, x + 7 = 15, x − 6 = 9, 4x = 28, 3x + 5 = 23 and x/4 − 3 = 2, each freed by firing the right orbs (see "Cannon Quest" below) |
 
+Most screens move on by themselves. A finished screen that is worth a longer look stays until the
+child taps **Next** at the bottom right (or presses →): the end of the "Equation" / "Not an equation"
+sort (`L4c`), `S1`, `S2`, `S3`, each practice equation but the last, the recap, each word problem, and
+"Quest complete!", where Next opens Cannon Quest (all but practice added 2026-12-24). If the child
+waits, the hand shows where to tap.
+
 Swappy collects 11 crowns in all, and the Word Treasure collects 8 words (variable, constant,
 expression, equation, LHS, RHS, solution, transposition).
 
@@ -60,8 +66,8 @@ fireflies and blue mist in place of the sun, its rays and the birds.
 The frame loads, hidden, while Golden Swap plays. Golden Swap's Play tap also wakes the cannon
 game's sound, so it can talk as soon as it is shown. When the finale's lines end, the frame fades
 in on the empty deck, says the two lines between the games, then welcomes the child and teaches the
-first orb. At the end, **Play again** starts Golden Swap from the beginning; the second time round
-the cannon game skips its lesson. **Home** shows the cannon game's own start screen. How the cannon
+first orb. At the end there is one button, **Replay**: it goes back to the learning section, Golden
+Swap, from its start screen; the second time round the cannon game skips its lesson. How the cannon
 game is built: [cannon/README.md](cannon/README.md).
 
 ## What changed from Crown Quest
@@ -85,8 +91,8 @@ From the storyboard and the design debrief of 2026-12-17:
   his right arm and his left arm ended in no hand. Now the top hand comes out of his left arm, its
   fingers curled under his chin. In the words and voice lines the hero is Swappy and the
   gorilla is Cluster (both 2026-12-18). The code still calls them `zippy_*` and `grumble_*` (and keys
-  such as `nameZippy` and `nameGrumble`), and the game's title is still "Zippy's Golden Swap", as the
-  title sign says.
+  such as `nameZippy` and `nameGrumble`). The game's title is "Swappy's Golden Swap" since 2026-12-24
+  (it was "Zippy's Golden Swap"): on the title sign, the browser's tab and the installed app.
 - **Swappy's vine (2026-12-22):** his tail is wrapped round a real vine, the twisted one he holds on
   the start screen. The vine comes down behind the arch of his tail, through its curl, and in front
   of its tip (before, a leafy garland ended in a point that only touched the curl of his tail).
@@ -103,6 +109,15 @@ From the storyboard and the design debrief of 2026-12-17:
   drops onto the other and the scale comes level (the golden swap), the gorilla rises and roars, the
   sign slams in and the play button pops up. A tap skips it. The temple title and its "Simple
   Equations" label are gone (the design has neither).
+- **The title sign's new name (2026-12-24):** "Swappy's" in place of "Zippy's", made from the
+  designer's own painted letters by `python3 tools/make_sign.py` (into `art/ui/title sign.png`; the
+  sheet `start screen.png` is unchanged). `tools/make_start.py` takes the sign from there, so run it
+  after.
+- **Sound on the start screen (2026-12-24):** the intro's music and the night play under the opening
+  and its sounds, and the music goes on into the intro at Play (before, no music until the game).
+  Most browsers let a page make a sound only once it has been tapped. Then the opening plays without
+  sound, a small crossed-out speaker shows at the top right, and the first tap, click or Enter
+  anywhere turns the sound on without skipping the opening (`sound` and `askSound` in `js/main.js`).
 - **New sounds and music (2026-12-18):** every sound is a natural recording, none made by AI or a
   synthesiser. Swappy's sounds are real zoo animals (a baby kinkajou, tamarins, spider and vervet
   monkeys). The gorilla roars with a real gorilla's roar and beats his chest with a real chest beat.
@@ -222,7 +237,7 @@ zippy golden sway/
 │   ├── world.js          # the night scene, Swappy (zippy_*), Cluster (grumble_*), the balance, bars and coins
 │   ├── ui.js             # captions, hints, menu, screens list, thought clouds, the check panel
 │   ├── activities.js     # Level 4's words, the sort, the notebook, the finale
-│   ├── cannon.js         # Cannon Quest's frame: loads it, wakes it, fades it in, Play again
+│   ├── cannon.js         # Cannon Quest's frame: loads it, wakes it, fades it in, Replay
 │   ├── tiles.js          # draggable answer tiles
 │   ├── i18n.js           # T('key') and the language
 │   ├── audio.js / voice.js / vo_lines.js   # sound, voice playback, the clips' list

@@ -1,5 +1,5 @@
 /*
- * Zippy's Golden Swap: the styles of what this game adds (js/golden.js, Level 8's coins and groups in
+ * Swappy's Golden Swap: the styles of what this game adds (js/golden.js, Level 8's coins and groups in
  * js/flow.js and js/world.js, the start screen's own pieces). Everything else is Crown Quest's styles.css.
  * Motion is transform and opacity only; with reduced motion nothing pulses or swells.
  */
@@ -103,6 +103,36 @@
 }
 .start-btn.waiting img {
   filter: saturate(0.6) brightness(0.92) drop-shadow(0 10px 12px rgba(0, 0, 0, 0.45));
+}
+/* the speaker, top right: there only while the browser waits for a tap before any sound (CQ.title.askSound);
+   dark wood in a gold ring, as the sign and the play button are */
+.t-sound {
+  position: absolute;
+  right: 40px;
+  top: 36px;
+  width: 104px;
+  height: 104px;
+  padding: 0;
+  border: 7px solid #f2b431;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #7a431c, #45200a 75%);
+  box-shadow: 0 0 0 3px #4a2408, inset 0 3px 8px rgba(0, 0, 0, 0.55), 0 9px 12px rgba(0, 0, 0, 0.45);
+  color: #ffeeb4;
+  cursor: pointer;
+  animation: tPulse 1.3s ease-in-out infinite;
+  transition: opacity 0.25s ease-in;
+}
+.t-sound svg {
+  display: block;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto;
+}
+.t-sound.off {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.25s ease-in, visibility 0s 0.25s;
 }
 /* on a slow device the waterfall and the leaves keep still */
 html.lite .t-flow,
@@ -458,7 +488,7 @@ html.reduced-motion .pan-item.p2-take {
   left: 40px;
   right: 40px;
   top: 270px;
-  bottom: 40px;
+  bottom: 112px; /* (clear of Next, bottom right: js/ui.js, CQ.next.wait) */
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
@@ -530,6 +560,7 @@ html.reduced-motion .pan-item.p2-take {
   top: 0;
   width: 100%;
   height: 500px;
+  pointer-events: none; /* (only to look at: faded away, it still lies over the working, and took the taps on x = □'s box) */
 }
 .pic-part {
   position: absolute;

@@ -521,9 +521,10 @@ async function retry(sid, start) {
 }
 // …and still stuck after the retry: the game shows the way, step by step ("then show the correct path step by step
 // before moving on"). The equation and the orbs go back; the orbs that free x glow and fly into the cannon one by
-// one, it fires them, and every step plays as a normal shot, down to x freed (it doesn't count: its dot says so)
+// one, it fires them, and every step plays as a normal shot, down to x freed (it doesn't count: its dot says so).
+// The voice and the question board say it, "Watch how it's done."; no label beside the cannon and its cloud too (the
+// user, 24 Dec 2026)
 async function showHow(sid, start) {
-  Note.banner(T('chipWatch'), '', 2);
   VO.sayAfter('voShowHow', 0.3);
   G.sockets = G.sockets.map(() => null); G.eq = start;
   await Promise.all([rewindEq(start), Rack.restore()]);
@@ -635,15 +636,16 @@ const Fireworks = {
 // in broken"; it replaced the design review's results card, with its stars, score line and missed equations). The
 // last cloud has burst, so the sky is clear. One after another: x's broken cage drops into the middle of the deck
 // (EndX); "Quest complete!" drops in at the top word by word, lettered like the game's logo, with a twinkle as each
-// word lands, then floats gently; x jumps out of its cage and dances; only once x has danced a while does Play again
-// pop up under x (the user, 25 Nov 2026: "add a play again in last after x dancing, do this nicely"), Home just after
-// it, and then Play again asks for the tap with a soft ripple and a gleam now and then. Play again plays the whole game
-// again, Golden Swap first (replayAll). The end line is still said, on the caption
+// word lands, then floats gently; x jumps out of its cage and dances; only once x has danced a while does Replay
+// pop up under x (the user, 25 Nov 2026: "add a play again in last after x dancing, do this nicely"), the only button
+// (the user, 24 Dec 2026: "there will be only one button Replay that will take us to the learning section"; there was
+// a Home beside it), and then it asks for the tap with a soft ripple and a gleam now and then. It goes back to the
+// learning section, Golden Swap (replayAll). The end line is still said, on the caption
 // board at the left. GSAP, transform + opacity only; under reduced motion it is all simply there ----
-const END_DANCE = 2; // dance loops x gets before Play again comes up (SPR.dance: one loop ≈ 1.5 s)
+const END_DANCE = 2; // dance loops x gets before Replay comes up (SPR.dance: one loop ≈ 1.5 s)
 const EndCard = {
   tl: null, float: null, loops: [],
-  // btnAt: when the buttons come up, in s from now (EndX.show tells when x starts dancing: they come END_DANCE loops after)
+  // btnAt: when Replay comes up, in s from now (EndX.show tells when x starts dancing: it comes END_DANCE loops after)
   show(btnAt = 2.4) {
     const t = $('#endTitle'), b = $('#endBtns'), line = T('endTitle');
     this.hide();
@@ -663,20 +665,18 @@ const EndCard = {
       .call(() => Sound.fanfare(), null, T0 + 0.4);
     words.forEach((w, i) => tl.call(() => this.twinkle(w), null, T0 + i * GAP + D * 0.62));
     tl.call(() => { this.float = gsap.to(t, { y: -6, duration: 1.7, ease: 'sine.inOut', yoyo: true, repeat: -1 }); }, null, T0 + words.length * GAP + D);
-    // the buttons, one after the other: each pops up out of the deck (from small, overshooting a little) and settles;
-    // Play again with the start screen's Play sound and a puff of glitter off its ends, Home softer just after it
-    const again = $('#againBtn'), home = $('#homeBtn'), B = Math.max(btnAt, T0 + words.length * GAP + D);
-    gsap.set([again, home], { opacity: 0, transition: 'none' }); // (no CSS hover transition while GSAP moves them)
+    // Replay pops up out of the deck (from small, overshooting a little) and settles, with the start screen's Play
+    // sound and a puff of glitter off its ends
+    const again = $('#againBtn'), B = Math.max(btnAt, T0 + words.length * GAP + D);
+    gsap.set(again, { opacity: 0, transition: 'none' }); // (no CSS hover transition while GSAP moves it)
     tl.set(b, { opacity: 1 }, B)
       .call(() => b.classList.add('on'), null, B)
       .fromTo(again, { opacity: 0, y: 70, scale: 0.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.9)', clearProps: 'transform,transition' }, B)
       .call(() => Sound.cork(), null, B + 0.04)
       .call(() => this.puff(again), null, B + 0.3)
-      .fromTo(home, { opacity: 0, y: 60, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)', clearProps: 'transform,transition' }, B + 0.38)
-      .call(() => Sound.pop(0.85), null, B + 0.42)
       .call(() => this.invite(again), null, B + 1.2); // (after puff's own ripple has run out)
   },
-  // Play again has popped up: glitter off both its ends (not over its word), and a first, stronger ripple
+  // Replay has popped up: glitter off both its ends (not over its word), and a first, stronger ripple
   puff(el) {
     const r = el.getBoundingClientRect(), y = r.top + r.height / 2;
     for (const sx of [r.left + r.height * 0.3, r.right - r.height * 0.3]) { const p = Stage.s2w(sx, y); FX.uiMode = false; FX.glitter(p.x, p.y, 9, 0.75); }
@@ -695,7 +695,7 @@ const EndCard = {
     const r = w.getBoundingClientRect(), p = Stage.s2w(r.left + r.width / 2, r.top + r.height * 0.45);
     FX.uiMode = false; FX.star(p.x, p.y, '#fff3b0', Math.min(240, r.width * 0.8), 0.4, { n: 8 }); FX.glitter(p.x, p.y, 12, 0.7);
   },
-  // Play again: it all goes at once
+  // the end screen goes: all at once
   hide() {
     if (this.tl) { this.tl.kill(); this.tl = null; }
     if (this.float) { this.float.kill(); this.float = null; }
@@ -703,7 +703,7 @@ const EndCard = {
     const t = $('#endTitle'), b = $('#endBtns'), parts = [...b.querySelectorAll('.pill, .rip, .gleam i')];
     gsap.killTweensOf([t, b, ...t.children, ...parts]);
     gsap.set([t, b], { opacity: 0, y: 0 }); b.classList.remove('on');
-    gsap.set(parts, { clearProps: 'all' }); // (the buttons, their ripple and gleam: back to their CSS)
+    gsap.set(parts, { clearProps: 'all' }); // (the button, its ripple and gleam: back to their CSS)
     t.replaceChildren();
   },
 };
@@ -721,11 +721,11 @@ async function showEnd(sid) {
   await DeckCage.away(); // (x has already hopped off to the right in the last round's timeline; this only waits if it hasn't…)
   if (sid !== G.session) return;
   const danceAt = EndX.show(G.freed); // (…its broken cage drops into the middle of the deck, and x jumps out of it and dances; none freed: x still in its cage)
-  EndCard.show(G.freed ? danceAt + END_DANCE * SPR.dance.d.reduce((a, d) => a + d, 0) : 2.4); // (Play again once x has danced)
+  EndCard.show(G.freed ? danceAt + END_DANCE * SPR.dance.d.reduce((a, d) => a + d, 0) : 2.4); // (Replay once x has danced)
   if (G.freed) { FX.confetti(END.x, 175, 100 + G.freed * 30, 1100); Fireworks.show(2 + G.freed); } // (the more x freed, the more fireworks)
   VO.sayAfter(endLine(), 0.8);
 }
-// Play again with no page above (the cannon game opened on its own: the five rounds again), and a start at a round
+// Replay with no page above (the cannon game opened on its own: the five rounds again), and a start at a round
 // (at): everything in flight stops, and the game starts again there. To the end screen (at = ROUNDS.length), the
 // cannon stays as it is (showEnd takes it away) and the cloud fades out
 async function restartGame(at = 0) {
@@ -748,25 +748,12 @@ async function restartGame(at = 0) {
   G.rackFor = null;
   runSession(at);
 }
-// Home: back to this game's own start screen, whose Play goes straight to the cannon game (the tutorial isn't shown
-// again in this visit). In Golden Swap's frame (src/38_host.js) the frame's page starts again with home=1 in its
-// address (a frame opened from disk may have no storage); on its own, the page starts again with cq.home in storage
-function goHome() {
-  Sound.click();
-  if (Host.on) {
-    const q = new URLSearchParams(location.search); q.set('home', '1'); q.set('taught', '1');
-    location.replace(location.pathname + '?' + q.toString());
-    return;
-  }
-  try { sessionStorage.setItem('cq.home', '1'); } catch (e) { /* (no storage: the tutorial shows again) */ }
-  location.reload();
-}
-// Play again: the whole game again, from the learning section (the user, 17 Dec 2026, in Cannon Quest with learning:
+// Replay: back to the learning section, and the whole game again (the user, 17 Dec 2026, in Cannon Quest with learning:
 // "after canon quest game add a play again button then whole game play again"; the same here, 23 Dec 2026, with
 // Golden Swap as the learning). The end screen fades out onto the night's dark, its music with it, and the page above
 // (Golden Swap's, ../js/cannon.js) starts again from that dark as it first did: Golden Swap's start screen and its
 // Play, the whole of Golden Swap, the board's two lines, then the cannon game. Only the tutorial isn't shown again in
-// this visit. With no page above (the cannon game opened on its own), Play again plays the five rounds again
+// this visit. With no page above (the cannon game opened on its own), Replay plays the five rounds again
 // (restartGame). GSAP, opacity only, ease-in as it leaves; under reduced motion it is a cut
 const REPLAY_FADE = Motion.DUR.SLOW;
 function replayAll() {
@@ -814,7 +801,7 @@ async function hostFirst() {
   await VO.say('voBridge1', 0.3); await VO.say('voBridge2', 0.5);
   buildScene();
 }
-// The cannon game's own start screen: the first screen when it is opened on its own (no page above), and Home's. The scene fades in while the title plays its intro, and the Play
+// The cannon game's own start screen: the first screen when it is opened on its own (no page above). The scene fades in while the title plays its intro, and the Play
 // button pops in; then the rest of the game is fetched while the player looks at it
 async function startScreen() {
   await Pics.load(Pics.TITLE, 8); // usually in already: they have been downloading since the page's <head>
@@ -893,7 +880,6 @@ function wireInput() {
   $('#fireBtn').addEventListener('pointerdown', (e) => { e.preventDefault(); tapFire(); });
   $('#playBtn').addEventListener('click', () => onPlay());
   $('#againBtn').addEventListener('click', () => { if (Host.on) return replayAll(); Sound.click(); restartGame(); });
-  $('#homeBtn').addEventListener('click', goHome);
   // a tap anywhere on the scene while x is being freed skips to the next question (design review: "let a tap skip
   // the celebration")
   $('#viewport').addEventListener('pointerdown', (e) => { if (G.celebrate && G.tl && !G.paused && !e.target.closest('button')) Skip.now(); });
@@ -951,13 +937,10 @@ const Pics = {
 };
 async function boot() {
   Motion.init();
-  try { if (sessionStorage.getItem('cq.home')) { sessionStorage.removeItem('cq.home'); G.taught1 = true; G.learned = true; } } catch (e) { /* (no storage) */ } // (back from Home, on its own: no tutorial again)
   const q = new URLSearchParams(location.search);
-  if (q.get('taught') === '1') G.taught1 = true; // (Golden Swap's page started again by Play again, or Home in the frame: no tutorial again in this visit)
+  if (q.get('taught') === '1') G.taught1 = true; // (Golden Swap's page started again by Replay: no tutorial again in this visit)
   // the first screen: in Golden Swap's frame (src/38_host.js), nothing until Golden Swap is over (hostFirst); on its
-  // own, or after Home in the frame, the cannon game's own start screen (startScreen)
-  const wait1 = Host.on && !Host.home;
-  if (Host.home) G.learned = true;
+  // own, the cannon game's own start screen (startScreen)
   // the sound, now, so the start screen can be heard (its own few effects came with the page: js/sfx_title.js).
   // Where the browser still holds the page silent, it wakes on the first tap or key (Sound.listen)
   Sound.init(); Sound.listen(); VO.listen(); // (VO.listen: the voice's player opens on that first tap or key too)
@@ -969,7 +952,7 @@ async function boot() {
   wireInput();
   gsap.ticker.add(frame);
   window.__cqBooted = true; window.__cq = { G, Clock, Rack, Drag, Sound, Music, Stage, EqUI, VO, Motion, Skip, Spot, Title, Cloud, Cannon, TimeFx, Perf, FX, Pics, CageBreak, CloudBurst, Fracture, Vignette, Fireworks, Sprite, EndX, DeckCage, Caption, EndCard, Note, Host };
-  if (wait1) hostFirst(); else startScreen();
+  if (Host.on) hostFirst(); else startScreen();
   Host.listen(); // (in the frame: the page above may talk to it from now on)
 }
 // The rest of the game, fetched once the first screen is up, so nothing of it slows that screen (on the cannon start

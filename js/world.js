@@ -1923,14 +1923,16 @@
       ["left", "right"].forEach((s) => this.items[s].forEach((it) => it.el.classList.remove("glow")));
     }
     // Each pan, its plate and all on it, glows in its side's colour: the left like the LHS (teal), the
-    // right like the RHS (orange). (on false: stops.)
+    // right like the RHS (orange); with the sides interchanged (swapPans), each lot keeps its own colour on
+    // the other pan, like its side of the equation. (on false: stops, both colours on both pans. Each pan
+    // used to lose only its own side's colour, so the colours of an interchange stayed on, crossed, for the
+    // rest of the game: asked 2026-12-24, "Both pans are highlighted throughout".)
     glowSides(on) {
-      [
-        ["left", "glow-lhs"],
-        ["right", "glow-rhs"],
-      ].forEach(([side, cls]) => {
+      const lhs = this.swapped ? "right" : "left";
+      ["left", "right"].forEach((side) => {
+        const own = on === false ? null : side === lhs ? "glow-lhs" : "glow-rhs";
         const plate = this.sides[side] && this.sides[side].g.querySelector(".bal-plate");
-        [plate, ...this.items[side].map((it) => it.el)].forEach((el) => el && el.classList.toggle(cls, on !== false));
+        [plate, ...this.items[side].map((it) => it.el)].forEach((el) => el && ["glow-lhs", "glow-rhs"].forEach((cls) => el.classList.toggle(cls, cls === own)));
       });
     }
     // The two pans' things change places, each lot keeping how it lies (Level 4's "Both sides are equal,
@@ -2017,6 +2019,7 @@
     setup(cfg) {
       this.landSwap();
       this.swapped = false;
+      this.glowSides(false); // (the plates stay from level to level: none begins lit)
       this.crownMass = cfg.crown;
       this.itemK = cfg.itemScale || 1;
       this.p2 = !!cfg.pans; // (laid out by layoutP2)

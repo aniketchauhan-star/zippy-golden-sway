@@ -462,6 +462,13 @@
       CQ.anim(t, still() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, scale: "0.6" }, { opacity: 1, scale: "1" }], { duration: 380, easing: CQ.EASE.back, keep: false });
       return t;
     }
+    // The screen is finished: it stays until the child taps Next (asked 2026-12-24), and the slate goes on to
+    // the next screen, which begins at once (js/flow.js, tapped).
+    async next(to) {
+      await CQ.next.wait();
+      CQ.flow.tapped = true;
+      this.handOver(to);
+    }
     // the slate goes on to the next screen as it is (resetScene keeps it: js/flow.js)
     handOver(next) {
       this.wrap.classList.add("handover");
@@ -499,7 +506,7 @@
   // ------------------------------------------------------------------ S1: without the balance
   // "Now, let's solve equations without using the balance." The empty slate; "Let's solve another
   // equation.": x − 4 = 7, big; "Add 4 to both sides.": x − 4 + 4 = 7 + 4, the + 4s boxed; "Simplify both
-  // sides.": − 4 + 4 struck through, and x = □ (3, 11, 28).
+  // sides.": − 4 + 4 struck through, and x = □ (3, 11, 28). Next.
   async function runS1() {
     const S = CQ.slate.open();
     const D = C().noBalance.s1;
@@ -520,8 +527,8 @@
     S.unmark();
     const row = await S.ask("x = □", D.choices, D.x);
     S.final(row);
-    await R.wait(1600);
-    S.handOver("S2");
+    await R.wait(1200);
+    await S.next("S2");
   }
 
   // ------------------------------------------------------------------ S2: transposition
@@ -530,7 +537,7 @@
   // operation.": 2x = 19 − 3, its − 3 hopping across from the + 3 of the equation; "This equivalent
   // rearrangement is called transposition.": the long way goes, the − 3 stays lit, Transposition comes
   // beside it; 2x = 16; "Transpose multiplication as division.": x = 16 ÷ 2, its ÷ 2 hopping from the 2 of
-  // 2x, Transposition beside it too; "So, x = 8."
+  // 2x, Transposition beside it too; "So, x = 8." Next.
   async function runS2() {
     const S = CQ.slate.open();
     const D = C().noBalance.s2;
@@ -566,12 +573,12 @@
     await S.hop(Dr.querySelector(".sl-mv"), E.querySelector(".sl-mv"), D.hop2[0], D.hop2[1]);
     S.tag(E, transWord); // (this one is a transposition too: the 22 December review)
     await said5;
-    const said6 = say("s2f", { advance: "auto", pause: 1200 });
+    const said6 = say("s2f", { advance: "auto", pause: 300 });
     await until("s2f", "x =");
     const F = await S.add(`x = ${D.x}`);
     S.final(F);
     await said6;
-    S.handOver("S3");
+    await S.next("S3");
   }
 
   // ------------------------------------------------------------------ S3: the inverse operations
@@ -579,7 +586,7 @@
   // box in the centre… four different equations in four different boxes"): each card comes in big in the
   // middle, its equation written in; as its line names the operation it lights up, and on "Transpose" the
   // second row is written, the operation hopping across as its inverse; then the card goes to its place,
-  // two by two.
+  // two by two. All four in their places: Next.
   const CARD = { w: 740, h: 330, gx: 40, gy: 40, big: 1.32 };
   async function runS3() {
     const S = CQ.slate.open();
@@ -590,7 +597,7 @@
     const BW = S.board.clientWidth;
     const BH = S.board.clientHeight;
     const x0 = (BW - (2 * CARD.w + CARD.gx)) / 2;
-    const y0 = (BH - (2 * CARD.h + CARD.gy)) / 2;
+    const y0 = (BH - (2 * CARD.h + CARD.gy)) / 2 - 28; // (a little up: clear of Next, bottom right)
     await say("s3a", { advance: "auto", pause: 200 });
     for (let i = 0; i < list.length; i++) {
       const it = list[i];
@@ -636,8 +643,8 @@
       card.classList.add("placed");
       grid.querySelectorAll(".inv-card.back").forEach((c) => c.classList.remove("back"));
     }
-    await R.wait(1400);
-    S.handOver("P");
+    await R.wait(600);
+    await S.next("P");
   }
 
   // ------------------------------------------------------------------ the rows of an equation solved
@@ -656,24 +663,6 @@
   }
   // the rows a working will hold, to size it: the equation, and each row with its widest answer
   const rowsToFit = (eq, rows) => [eq].concat(rows.map((r) => (r.op ? [`${r.l} = ${r.r}`, r.ops] : [`${r.l} = □`, r.choices])));
-  // Next comes in (bottom right) once an equation is solved, and the next one waits for its tap, or →
-  // (Crown Quest's practice); the hand taps it if the child waits. It goes again at the tap.
-  async function nextQuestion() {
-    CQ.caption.hide();
-    CQ.next.showNext(true);
-    const nudge = () => CQ.hand.tapAt(CQ.next.tapPoint());
-    CQ.idle.arm(nudge, 8000);
-    const next = CQ.next.listen();
-    try {
-      await R.when(next.promise);
-    } finally {
-      CQ.next.unlisten(next.id);
-      if (CQ.idle.fn === nudge) CQ.idle.disarm();
-    }
-    CQ.next.showNext(CQ.qa); // (gone at once: a quick second tap finds nothing to skip)
-    if (CQ.hand.active) CQ.hand.stop();
-  }
-
   // ------------------------------------------------------------------ P: practice
   // "Find the value of x." Five equations (the storyboard's), each solved by transposition, a Choose box a
   // row: the inverse operation, then the value. Each solved one is praised; Next brings the next one.
@@ -694,7 +683,10 @@
       const last = await solveRows(S, p.rows, { voiced: i === start });
       S.final(last);
       await R.wait(1500);
-      if (i < P.length - 1) await nextQuestion();
+      if (i < P.length - 1) {
+        CQ.caption.hide(); // (its last instruction is done with)
+        await CQ.next.wait();
+      }
     }
     CQ.store.set("practiceAt", 0);
     await say("pDone", { advance: "auto", pause: 900 });
@@ -706,7 +698,7 @@
   // transposition"): x + 6 = 14 at the top; under it two boxes, Balance (a little balance by its name) and
   // Transposition. "With the balance, we subtract 6 from both sides.": x + 6 − 6 = 14 − 6, struck through,
   // then x = 8; "With transposition, + 6 moves across as − 6.": x = 14 − 6, its − 6 hopping down from the
-  // + 6 of the equation, then x = 8; "Both ways give x = 8.": both answers green.
+  // + 6 of the equation, then x = 8; "Both ways give x = 8.": both answers green. Next.
   async function runRecap() {
     const S = CQ.slate.open();
     const D = C().recap;
@@ -759,13 +751,13 @@
     const t2 = await S.add(`x = ${D.x}`, null, { work: tr.work });
     await said3;
     tr.el.classList.remove("lit");
-    const said4 = say("rBoth", { advance: "auto", pause: 1400 });
+    const said4 = say("rBoth", { advance: "auto", pause: 300 });
     await until("rBoth", "x =");
     [b2, t2].forEach((r) => r.classList.add("final"));
     [bal.el, tr.el].forEach((e) => e.classList.add("lit"));
     praise(ways);
     await said4;
-    S.handOver("W1");
+    await S.next("W1");
   }
 
   // ------------------------------------------------------------------ the word problems' pictures
@@ -956,7 +948,7 @@
   // simplify the left-hand side.": + 6 − 6 struck through, x = 18 − 6; "Find the value of x.": x = □);
   // "That's right!", and "There were 12 pencils in the box." Both ways end on the picture again, its
   // unknown the answer, x = 12 under it (asked: "come back to the first screen where we had ? on the pencil
-  // box. Now there we can have 12").
+  // box. Now there we can have 12"), and wait there for Next.
   const NEXT_OF = { W1: "W2", W2: "W3", W3: "finale" };
   // the most the working holds at once, the steps solved together (rows that go once answered gone)
   const guideFit = (S, w) => {
@@ -1058,7 +1050,7 @@
     }
     // the picture again, x = 12 under it, and its unknown the answer
     // (the other rows fade, x = 12 glides to its place under the picture, and then the picture comes)
-    const said4 = say(end, { advance: "auto", pause: 1300 });
+    const said4 = say(end, { advance: "auto", pause: 300 });
     const others = [...S.work.children].filter((r) => r !== last);
     const fading = others.reduce((a, r) => a.concat([...r.children]), []);
     await R.when(Promise.all(fading.map((e) => CQ.anim(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: CQ.EASE.in, essential: true }))));
@@ -1071,7 +1063,7 @@
     await until(end, key(w.x));
     pic.answer(w.x);
     await said4;
-    S.handOver(NEXT_OF[id]);
+    await S.next(NEXT_OF[id]);
   }
 
   CQ.golden = {

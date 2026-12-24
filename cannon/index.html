@@ -22,11 +22,11 @@
 </script>
 <script>/* In Golden Swap's frame (src/38_host.js: ?embed=1, from ../js/cannon.js), the cannon game waits unseen until
    Golden Swap is over (html.waiting: its screen hidden, the page the night's dark), and nothing of its start screen is
-   preloaded, so Golden Swap loads first. On its own, or after Home in the frame (home=1), its start screen is the
-   first screen, and every picture on it is preloaded, first. */
+   preloaded, so Golden Swap loads first. On its own, its start screen is the first screen, and every picture on it is
+   preloaded, first. */
 (function () {
   var q = location.search, framed = window.parent !== window;
-  if (framed && /[?&]embed=1(&|$)/.test(q) && !/[?&]home=1(&|$)/.test(q)) { document.documentElement.classList.add('waiting'); return; }
+  if (framed && /[?&]embed=1(&|$)/.test(q)) { document.documentElement.classList.add('waiting'); return; }
   ['bg_night', 'moon', 't_logo', 't_cannon', 'playbtn', 'x_cry'].forEach(function (n) {
     var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/img/' + n + '.webp';
     l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
@@ -431,7 +431,7 @@ body.dragging,body.dragging *{cursor:grabbing !important}
 /* the end screen (the user, 25 Nov 2026: "no need of this amazing panel… Quest complete, I want in a good text, in
    upper side, and in between I want X should be dancing… and the cage behind of the X"; it replaced the design
    review's results card): the title at the top, x dancing in the middle in front of its broken cage (EndX, in the
-   world), and Play again + Home under it. In stage units (in #overlay); EndCard in src/40_game.js moves them,
+   world), and Replay under it. In stage units (in #overlay); EndCard in src/40_game.js moves them,
    transform + opacity only.
    The title is lettered like the game's own logo (t_logo): chunky letters (Trig Text) with a glossy yellow-to-orange
    face, an orange edge under it, a thick dark-teal outline and a soft shadow. Each word is three layers of the same
@@ -443,16 +443,15 @@ body.dragging,body.dragging *{cursor:grabbing !important}
 #endTitle .f::before,#endTitle .f::after{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
 #endTitle .f::after{color:#e8700a;transform:translateY(.05em)}
 #endTitle .f::before{color:#0e5a62;-webkit-text-stroke:.15em #0e5a62;transform:translateY(.05em);filter:drop-shadow(0 .05em 0 #08424a) drop-shadow(0 .1em .09em rgba(8,28,48,.38))}
-/* Play again + Home, under x (they only take taps once they're up). The title and the buttons are rows as wide as
+/* Replay, under x (it only takes taps once it's up). The title and the button are rows as wide as
    the stage, their content centred (GSAP moves them, so no CSS translate to centre them: it would be folded in) */
-#endBtns{position:absolute;left:0;top:808px;width:1672px;display:flex;justify-content:center;align-items:center;gap:26px;opacity:0;pointer-events:none}
+#endBtns{position:absolute;left:0;top:808px;width:1672px;display:flex;justify-content:center;align-items:center;opacity:0;pointer-events:none}
 #endBtns.on .pill{pointer-events:auto}
 .pill{display:flex;align-items:center;gap:10px;height:72px;padding:0 30px 0 22px;border-radius:99px;font-size:28px;line-height:1;color:#fff;background:linear-gradient(#ffb03b,#ff8a0d 55%,#ef6400);box-shadow:0 0 0 4px #fff,0 6px 0 4px #b84e00,0 12px 20px rgba(20,10,60,.3);transition:transform .15s ease-out,filter .15s ease-out}
-.pill.alt{background:linear-gradient(#6b5bd6,#4b3aa8 55%,#3a2b8c);box-shadow:0 0 0 4px #fff,0 6px 0 4px #241868,0 12px 20px rgba(20,10,60,.3)}
 .pill svg{width:34px;height:34px;flex:none}
 .pill:hover{transform:translateY(-2px);filter:brightness(1.07)}
 .pill:active{transform:translateY(2px) scale(.97)}
-/* Play again leads, a size up from Home; once it is up, its white ring ripples out (cream: gold was lost on the wood)
+/* once it is up, its white ring ripples out (cream: gold was lost on the wood)
    and a gleam crosses it now and then, asking for the tap (EndCard.invite: GSAP moves .rip and .gleam i, transform +
    opacity only) */
 #againBtn{position:relative;height:80px;padding:0 34px 0 26px;font-size:31px}
@@ -460,12 +459,9 @@ body.dragging,body.dragging *{cursor:grabbing !important}
 #againBtn .rip{position:absolute;inset:-4px;border-radius:inherit;border:4px solid #fff6d2;opacity:0;pointer-events:none}
 #againBtn .gleam{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
 #againBtn .gleam i{position:absolute;top:-12%;bottom:-12%;left:-45%;width:30%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.5),rgba(255,255,255,0))}
-/* short labels with no voice: a hint over FIRE, and a banner beside the cloud ("Watch how!"). */
+/* a short label with no voice: a hint over FIRE */
 .note{position:absolute;left:0;top:0;translate:-50% 0;padding:10px 24px 9px;border-radius:99px;background:var(--glass);color:#fff;font-size:26px;line-height:1.15;white-space:nowrap;text-align:center;box-shadow:0 0 0 2.5px rgba(255,210,61,.9),0 8px 18px rgba(20,10,60,.28);opacity:0;transform:translateY(10px) scale(.94);transition:opacity .2s ease-in,transform .2s ease-in;pointer-events:none}
 .note.on{opacity:1;transform:none;transition:opacity .28s ease-out,transform .45s cubic-bezier(.34,1.45,.64,1)}
-#banner{left:330px;top:236px;translate:-50% 0;padding:12px 36px 11px;border-radius:26px} /* (in the sky left of the cloud) */
-#banner b{display:block;font-weight:600;font-size:34px}
-#banner span{display:block;font-size:22px;color:#ffe08a;margin-top:2px}
 
 /* ---------- rotate hint ---------- */
 #rotate{position:fixed;inset:0;display:none;place-items:center;text-align:center;background:rgba(20,12,60,.9);color:#fff;font-size:20px;line-height:1.45;padding:30px;z-index:20}
@@ -477,7 +473,7 @@ body.dragging,body.dragging *{cursor:grabbing !important}
    and not drawn (html.waiting), the page only the night's dark; the frame itself is unseen meanwhile (../golden.css,
    #cannon) ---------- */
 html.waiting #viewport{visibility:hidden}
-/* Play again on the end screen: the screen fades out (#viewport's opacity, GSAP) onto the night's dark, and Golden
+/* Replay on the end screen: the screen fades out (#viewport's opacity, GSAP) onto the night's dark, and Golden
    Swap's page starts again from it (replayAll in src/40_game.js) */
 html.replaying,html.replaying body{background:#0b1640}
 /* ---------- first paint: no loading screen. Until the start screen's pictures are in (usually well under a second)
@@ -519,12 +515,10 @@ html:not(.fit) #stage,html:not(.fit) #stageTop{visibility:hidden} /* (until fitS
       <div id="spotRing2"></div>
       <div id="spotGhost" class="ball" aria-hidden="true"></div>
       <img id="spotHand" data-src="assets/img/hand.webp" alt="" aria-hidden="true" draggable="false">
-      <div id="banner" class="note" aria-live="polite"></div>
       <div id="tip" class="note" aria-live="polite"></div>
       <div id="endTitle" role="heading" aria-level="1" aria-live="polite"></div>
       <div id="endBtns">
-        <button id="againBtn" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span data-i18n="btnPlayAgain"></span><i class="rip" aria-hidden="true"></i><i class="gleam" aria-hidden="true"><i></i></i></button>
-        <button id="homeBtn" class="pill alt"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg><span data-i18n="btnHome"></span></button>
+        <button id="againBtn" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span data-i18n="btnReplay"></span><i class="rip" aria-hidden="true"></i><i class="gleam" aria-hidden="true"><i></i></i></button>
       </div>
     </div>
   </div>

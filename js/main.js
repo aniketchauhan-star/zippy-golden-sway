@@ -1,5 +1,5 @@
 /*
- * Zippy's Golden Swap (from Zippy's Crown Quest): boot + title screen.
+ * Swappy's Golden Swap (from Zippy's Crown Quest): boot + title screen.
  * Chapter links (handy for teachers): index.html#L5 makes Start begin at that checkpoint
  * (intro, L1–L3, L4a, L4c, L4g, L5–L8, S1–S3 for solving without the balance, P for the practice
  * equations, R for the recap, W1–W3 for the word problems, finale, and cannon for Cannon Quest, the game
@@ -31,6 +31,9 @@
   // swings on his vine, the gorilla breathes, the waterfall runs, the crown's glow turns and it glints,
   // the leaves sway, fireflies drift and a shine runs over the sign. A tap during the opening skips to its
   // end. With Reduced motion there is no film and nothing loops.
+  // It has its own sound (asked 2026-12-24: "Change the title screen and add sound"; before, 2026-11-09, no
+  // music here): the intro's music, which goes on into the intro at Play, and the night behind it, under the
+  // opening's sounds. See sound and askSound for browsers that let sound start only at a tap.
   // Each piece is where the design has it: IMAGES.t* (x, y: its top-left in the design's px, 1672 x 941).
   // The play button (or Enter) starts the game afresh from the intro (a chapter link like #L5 starts at
   // that chapter instead). Saved progress and the "first time" hints are reset; settings are kept.
@@ -60,6 +63,10 @@
     duskFor: 420,
     wink: 830, // the last glint
   };
+
+  // the speaker (askSound), crossed out: a tap turns the sound on
+  const SPEAKER =
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18.5h7.5L25 10v28l-9.5-8.5H8z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M32 19l9 10M41 19l-9 10" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>';
 
   CQ.title = {
     // Only the start screen and the play button: no other words.
@@ -165,6 +172,8 @@
       );
       CQ.box(this.startBtn, at.x, at.y, w, h);
       this.startBtn.classList.add("t-hidden");
+      // the speaker, top right: only there while the browser keeps the sound back (askSound)
+      this.soundBtn = CQ.button("t-sound off", SPEAKER, CQ.T("titleSound"), root, () => this.sound());
       // the scene turns a little with the mouse, as if seen from where it points
       root.addEventListener("pointermove", (e) => {
         if (CQ.motion.reduced || document.documentElement.classList.contains("lite")) return;
@@ -173,29 +182,56 @@
         const ny = Math.max(-1, Math.min(1, q.y / 540 - 1));
         this.tilt.style.transform = `rotateY(${(nx * 1.8).toFixed(2)}deg) rotateX(${(-ny * 1.2).toFixed(2)}deg)`;
       });
-      // a tap during the opening skips to its end
+      // a tap during the opening skips to its end (but the tap that turns the sound on: the opening goes on,
+      // with its sounds)
       root.addEventListener("pointerdown", (e) => {
-        if (this.playing && !e.target.closest(".start-btn")) this.finish();
+        if (this.playing && !this.asking && !e.target.closest(".start-btn")) this.finish();
       });
+      // the first tap anywhere turns the sound on, if the browser waits for one (the end of a touch and a
+      // click are what it takes for a tap; the play button's own tap starts the game, sound and all)
+      const wake = (e) => {
+        if (this.asking && !e.target.closest(".start-btn")) this.sound();
+      };
+      root.addEventListener("touchend", wake);
+      root.addEventListener("click", wake);
       // Enter or Space does the same, then presses the play button (the keyboard's way in)
       this.onKey = (e) => {
         if ((e.key !== "Enter" && e.key !== " ") || this.going || (CQ.pauser && CQ.pauser.count)) return;
         e.preventDefault();
-        if (this.playing) this.finish();
+        if (this.playing && this.asking) this.sound();
+        else if (this.playing) this.finish();
         else if (!this.startBtn.classList.contains("t-hidden")) this.startBtn.click();
       };
       window.addEventListener("keydown", this.onKey);
       root.classList.add("t-waiting"); // before the opening: the pieces wait, unseen, in the dark
     },
+    // The start screen's sound: the intro's music and the night. The opening's sounds play over them.
+    sound() {
+      if (this.sounding || this.going) return;
+      this.sounding = true;
+      this.askSound(false);
+      CQ.audio.init();
+      CQ.settings.apply();
+      CQ.audio.music("title");
+      CQ.audio.ambience(true);
+    },
+    // Most browsers let a page make a sound only once it has been tapped. Until then the opening plays
+    // without its sounds, and a small speaker, crossed out, shows that a tap turns them on.
+    askSound(on) {
+      const set = CQ.settings.data;
+      this.asking = on && !this.sounding && !this.going && (set.music !== false || set.sfx !== false);
+      this.soundBtn.classList.toggle("off", !this.asking);
+    },
     // While the rest of the pictures load behind the title, a slim golden bar at its foot fills up.
     progress(p) {
       if (!this.root) return;
-      if (!this.bar) {
-        this.bar = CQ.el("div", "title-load", this.root, '<div class="tl-fill"></div>');
-        this.bar.style.left = this.playAt.x.toFixed(1) + "px"; // (under the play button)
+      if (!this.loadBar) {
+        // (its own name: this.bar is the gold bar on the scale)
+        this.loadBar = CQ.el("div", "title-load", this.root, '<div class="tl-fill"></div>');
+        this.loadBar.style.left = this.playAt.x.toFixed(1) + "px"; // (under the play button)
       }
-      this.bar.firstChild.style.width = Math.round(p * 100) + "%";
-      this.bar.classList.toggle("done", p >= 1);
+      this.loadBar.firstChild.style.width = Math.round(p * 100) + "%";
+      this.loadBar.classList.toggle("done", p >= 1);
     },
     // Where to put an effect: a point on a piece (fx, fy: 0..1 across and down it), as seen on the stage
     at(key, fx, fy) {
@@ -395,8 +431,7 @@
       CQ.fx.sparkle(this.fx, this.playAt.x, this.playAt.y, 10, 130);
     },
     // The end of the opening (also straight away on a tap during it, or with Reduced motion): every piece
-    // where the design has it, the play button shown, and the idle life begins. No background music on
-    // the title screen (asked 2026-11-09: "in this thumbnail no need bg music"): it begins with the game.
+    // where the design has it, the play button shown, and the idle life begins (the music goes on).
     finish() {
       if (this.done) return;
       this.done = true;
@@ -411,7 +446,6 @@
       this.root.classList.remove("t-opening", "t-waiting");
       this.root.classList.add("t-idle");
       this.showPlay(false);
-      CQ.audio.music(null);
       clearInterval(this.sparkle);
       this.sparkle = setInterval(() => {
         if (document.hidden || CQ.motion.reduced) return; // (with Reduced motion, from the start or from the pause menu, it keeps still)
@@ -431,6 +465,7 @@
     async go(cp, opts) {
       if (this.going) return;
       this.going = true;
+      this.askSound(false);
       if (CQ.cannon) CQ.cannon.play(); // (inside the tap: Cannon Quest's sound opens too, js/cannon.js)
       window.removeEventListener("keydown", this.onKey);
       if (opts && opts.reset) ["progress", "practiceAt", "blankDemoSeen"].forEach((k) => CQ.store.remove(k));
@@ -678,11 +713,12 @@
     // Straight into the start screen and its opening, out of the dark of the loading screen (asked
     // 2026-11-15: "fir load screen come then start screen come please fix this"; there used to be a screen
     // with only a play button in between, which a tap had to start the opening's sound). Most browsers only
-    // let sound start after a tap: where they let it start now, the opening has its sounds; otherwise it
-    // plays without them, and the sound begins with the first tap, the play button's. (In a tab opened in
-    // the background, the opening waits until the tab is shown.)
-    const begin = () => {
-      if (soundAllowed()) CQ.audio.init();
+    // let sound start after a tap: where they let it start now, the opening has its music and its sounds;
+    // otherwise it plays without them, and the first tap anywhere brings them in (CQ.title.askSound). (In a
+    // tab opened in the background, the opening waits until the tab is shown.)
+    const begin = async () => {
+      if (await soundAllowed()) CQ.title.sound();
+      else CQ.title.askSound(true);
       open();
       CQ.title.play();
     };
@@ -694,12 +730,14 @@
     };
     document.addEventListener("visibilitychange", shown);
   }
-  // Can sound start without a tap? (A quick, silent try with a throwaway audio context.)
-  function soundAllowed() {
+  // Can sound start without a tap? (A quick, silent try with a throwaway audio context: some browsers start
+  // it at once, others a moment later. Resolves true or false.)
+  async function soundAllowed() {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       const t = new AC();
+      if (t.state !== "running") await Promise.race([new Promise((res) => (t.onstatechange = res)), CQ.sleep(150)]);
       const ok = t.state === "running";
       if (t.close) t.close();
       return ok;

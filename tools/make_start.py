@@ -13,6 +13,10 @@ its pans hang from the beam's ends), and the waterfall and the title sign get ma
 and a shine can run over the sign (js/main.js). The masks are kept in sprites.js as data: URLs: a browser
 refuses a CSS mask read from a file when the game is opened from disk.
 
+The title sign on the sheet says "Zippy's Golden Swap"; the game is "Swappy's Golden Swap" (2026-12-24), so
+the sign is taken from SIGN instead, the same sign with the new name (tools/make_sign.py makes it: run it
+first after changing the sheet).
+
 It writes assets/title/title.json and the title's entries in assets/sprites.js (IMAGES.t*: src, w, h and
 x, y on the design); tools/prepare_assets.py reads title.json when it writes sprites.js afresh.
 Run it again after changing the sheet; if a piece moves on the sheet, change SHEET_AT, and if it moves on
@@ -49,13 +53,15 @@ PIECES = [
     ("tSprig2", "sprig-2", (3102, 1240), (1112, 784)),  # leaves between the pedestal and the ledge
     ("tGrumble", "gorilla", (1110, 906), (1078, 148)),  # the gorilla, his hands on the ledge
     ("tZippy", "swappy", (367, 905), (4, 0)),  # Zippy on his vine
-    ("tLogo", "logo", (756, 228), (354, 8)),  # the title sign
+    ("tLogo", "logo", (756, 228), (354, 8)),  # the title sign (its picture: SIGN, below)
     ("tBranchL", "branch-left", (2535, 1610), (0, 0)),  # the branch over the top left corner
     ("tBranchR", "branch-right", (3039, 1578), (1332, 0)),  # leaves over the top right corner
     ("tBushL", "bush-left", (1666, 1671), (0, 720)),  # the leaves and red flowers at the bottom corners
     ("tBushR", "bush-right", (2060, 1677), (1388, 732)),
     ("tPlay", "play", (2604, 1240), (688, 676)),  # the green play button
 ]
+SIGN = os.path.join(ROOT, "art", "ui", "title sign.png")  # the title sign with the game's name now...
+SIGN_AT = (340, -9)  # ...and where the top-left of that picture is on the design (the sign as it was, in the same place)
 SNAP = 3  # a piece within this many px of the screen's edge is moved onto it (no gap shows there)
 
 # The scale's parts (in the scale's own px): the beam (with the knob and the pin it turns on) is
@@ -180,6 +186,9 @@ def main():
     entries = {}
     for key, name, sheet_at, (x, y) in PIECES:
         piece = cut(arr, lab, sheet_at)
+        if key == "tLogo":
+            piece, x, y = trim(np.array(Image.open(SIGN).convert("RGBA")))
+            x, y = x + SIGN_AT[0], y + SIGN_AT[1]
         h, w = piece.shape[:2]
         # a piece at the screen's edge goes right onto it
         if abs(x) <= SNAP:

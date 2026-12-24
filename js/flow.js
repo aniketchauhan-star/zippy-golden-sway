@@ -43,6 +43,7 @@
     current: null,
     jumping: false, // a Next-button jump is under way
     arriving: false, // Zippy is sneaking back into a new level (see arrive)
+    tapped: false, // the step just ended with a tap on Next (CQ.next.wait): the next one begins at once
     // opts.noVeil: the title screen's own transition already covers the change
     async goto(cp, opts) {
       opts = opts || {};
@@ -65,6 +66,7 @@
       this.started = true;
       const start = ORDER.indexOf(cp);
       this.handOver = null;
+      this.tapped = false;
       try {
         if (veil) await R.when(CQ.veil.cover());
         for (let i = start; i < ORDER.length; i++) {
@@ -76,10 +78,14 @@
           // the slate of the screens without the balance)
           const carry = i > start && !change && this.handOver === id;
           this.handOver = null;
-          if (i > start && !(carry && id === "finale")) await R.hold(CQ.PACE.between);
+          // (no pause after a tap on Next: the child has looked for as long as they liked)
+          const tapped = this.tapped;
+          this.tapped = false;
+          if (i > start && !tapped && !(carry && id === "finale")) await R.hold(CQ.PACE.between);
           if (change) await outro();
           this.current = id;
-          // no Next button: the quest moves on by itself (a test build, ?qa=1, keeps it, to jump ahead)
+          // no Next button until the screen is finished and waits for it (CQ.next.wait); most go on by
+          // themselves (a test build, ?qa=1, keeps it all the time, to jump ahead)
           CQ.next.showNext(CQ.qa && id !== "finale");
           CQ.nav.show(true); // the screens list and replay, top left
           CQ.nav.setCurrent(id);

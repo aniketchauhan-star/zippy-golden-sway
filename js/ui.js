@@ -435,6 +435,7 @@
       this.text = null;
       this.lim = null; // the room the line on screen was laid out in (CAP_SCENE or CAP_DARK)
       this.waiting = false; // true while the line's bar waits, unseen, for its voice to start (enter)
+      this.fading = false; // true while the bar fades out (hide)
       this.busy = false; // true while the child is listening to the line again
       this.replays = 0;
       this.line = 0; // counts lines, so a voice that starts late can tell its line has gone
@@ -459,6 +460,7 @@
       // the device voice can take a second or more to start, and the bar used to stand there empty
       // meanwhile. A line with no voice comes in at once. (What was still fading on the bar stops.)
       if (this.el.getAnimations) this.el.getAnimations().forEach((a) => a.cancel());
+      this.fading = false;
       this.waiting = true;
       this.el.classList.add("cap-wait");
       this.el.classList.remove("hidden");
@@ -779,13 +781,17 @@
       this.heard = -1;
       const unseen = this.waiting; // (a bar still waiting for its voice goes as it is: unseen)
       this.waiting = false;
+      if (this.fading) return; // (fading already, as when Next is tapped and the next screen begins at once: it ends by itself)
       if (now || unseen || this.el.classList.contains("hidden")) {
         this.el.classList.add("hidden");
         this.el.classList.remove("cap-wait");
         return;
       }
-      CQ.anim(this.el, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, keep: false }).then(() => {
-        if (this.text === null) this.el.classList.add("hidden"); // no new line arrived meanwhile
+      this.fading = true;
+      CQ.anim(this.el, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: CQ.EASE.in, keep: false }).then(() => {
+        if (this.text !== null) return; // a new line arrived meanwhile
+        this.fading = false;
+        this.el.classList.add("hidden");
       });
     },
     // 🔊 Hear it again: the line types itself out again with the voice. The story waits until the line
@@ -866,15 +872,18 @@
   };
 
   // ------------------------------------------------------------------ pacing: Next, → and Back
-  // Narrated screens move on by themselves (see CQ.say). The Next button (bottom right) is shown only in
-  // practice, once an equation is solved, for the next one (asked 2026-11-23: "no need to tap always in the
-  // next button… need next button only 6 questions"; js/flow.js and activityPractice), and all the time in
-  // a test build (?qa=1). While a line is on it moves on to the next line at once (so do → and PageDown);
-  // at any other moment it goes on to the next part of the quest (CQ.flow.next). On formula screens Back
-  // (or ←) goes back a line.
+  // Narrated screens move on by themselves (see CQ.say). The Next button (bottom right) is shown only where
+  // the child is to look at a finished screen for as long as they like (CQ.next.wait): in practice, once an
+  // equation is solved (asked 2026-11-23: "no need to tap always in the next button… need next button only 6
+  // questions"), and, asked 2026-12-24 ("Add next button after these screens. At the end of every word
+  // problem and Quest complete screen."), at the end of the equation sort (L4c), S1, S2, S3, the recap, each
+  // word problem and the finale; and all the time in a test build (?qa=1). There, while a line is on, it moves
+  // on to the next line at once (so do → and PageDown, always); at any other moment it goes on to the next part
+  // of the quest (CQ.flow.next). On formula screens Back (or ←) goes back a line.
   CQ.qa = new URLSearchParams(location.search).get("qa") === "1";
   CQ.next = {
     seq: 0,
+    waiting: false, // a finished screen is waiting for the tap (wait)
     build(ui) {
       this.backBtn = button("wbtn back-btn hidden", "", C().ui.back, ui, () => this.fire("back"));
       this.nextBtn = button("btn-wood next-btn hidden", `<span>${C().ui.next}</span>`, C().ui.next, ui, () => this.tapNext());
@@ -893,8 +902,30 @@
       const promise = new Promise((res) => (this.resolver = res));
       return { id, promise };
     },
-    // The Next button: shown in practice once an equation is solved (and with ?qa=1 from the first chapter
-    // on); hidden on the finale (it has its own buttons).
+    // A finished screen stays until the child taps Next (or → / PageDown): it comes in at the bottom right,
+    // the hand taps it if the child waits, and it goes again at the tap. The question bar keeps its line (a
+    // tap on it says it again; Next can be tapped meanwhile: CQ.turn) until then.
+    // Resolves at the tap; a jump to another screen ends it too (CancelError), and Next goes with it.
+    async wait() {
+      this.waiting = true;
+      this.showNext(true);
+      const nudge = () => CQ.hand.tapAt(this.tapPoint());
+      CQ.idle.arm(nudge, 8000);
+      const next = this.listen();
+      try {
+        await CQ.run.when(next.promise);
+      } finally {
+        this.waiting = false;
+        this.unlisten(next.id);
+        if (CQ.idle.fn === nudge) CQ.idle.disarm();
+        this.showNext(CQ.qa && CQ.flow.current !== "finale"); // (gone at once: a quick second tap finds nothing to skip)
+      }
+      if (CQ.hand.active) CQ.hand.stop();
+      CQ.audio.stopSpeech(); // (the line being heard again)
+      CQ.caption.hide();
+    },
+    // The Next button: shown while a finished screen waits for it (wait), and with ?qa=1 from the first
+    // chapter on (not on the finale until its own Next).
     showNext(on) {
       const hidden = this.nextBtn.classList.contains("hidden");
       if (on && hidden) {

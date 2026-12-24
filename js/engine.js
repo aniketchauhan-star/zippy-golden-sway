@@ -975,7 +975,8 @@
   // 2026-11-26: "make sure the things will happen when the voice end then user can do interaction"). The
   // hint hand (CQ.hand) and the idle help (CQ.idle) wait for it too. Always there: the screens list and
   // replay (top left), Skip, the question bar (a tap hears the line again), Back, open panels and the title
-  // screen; Next too in a test build (?qa=1), and → / PageDown for teachers. A press begun while a line was
+  // screen; Next too, on a finished screen that waits for it (CQ.next.wait: its line can only be on because the
+  // child is hearing it again) or in a test build (?qa=1), and → / PageDown for teachers. A press begun while a line was
   // being said is not taken when it ends either (its click). With the voice off there is nothing to wait for.
   CQ.turn = {
     FREE: "#title, #modal, .nav, .nav-list, .skip, .caption, .back-btn",
@@ -985,7 +986,7 @@
     },
     free(el) {
       if (!el || !el.closest || !el.closest("#stage")) return true; // (not the game's: the page itself)
-      return !!el.closest(this.FREE) || !!(CQ.qa && el.closest(".next-btn"));
+      return !!el.closest(this.FREE) || !!((CQ.qa || CQ.next.waiting) && el.closest(".next-btn"));
     },
     // Resolves when no line is being said.
     quiet() {
