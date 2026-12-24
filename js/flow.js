@@ -47,19 +47,6 @@
     // opts.noVeil: the title screen's own transition already covers the change
     async goto(cp, opts) {
       opts = opts || {};
-      // Cannon Quest, the game after Golden Swap (the screens list, the menu's chapters, index.html#cannon): its
-      // frame fades in over whatever is on now, and the story here stops (js/cannon.js). If it can't come, the finale
-      if (cp === "cannon") {
-        if (CQ.cannon && CQ.cannon.ready()) {
-          CQ.run.restart();
-          this.started = true;
-          this.current = "cannon";
-          CQ.nav.setCurrent("cannon");
-          CQ.audio.stopSpeech();
-          if (await CQ.cannon.handOver()) return;
-        }
-        cp = "finale";
-      }
       if (!ORDER.includes(cp)) cp = "intro";
       CQ.run.restart();
       const veil = this.started && !opts.noVeil; // a chapter jump or a restart mid-game: dip softly to dark and back

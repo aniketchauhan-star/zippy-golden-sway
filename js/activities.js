@@ -1780,8 +1780,8 @@
     titleIn();
     await CQ.run.wait(300);
     // he laughs, then the narrator (not in the question bar: only the title is written on this screen);
-    // the voice goes on by itself, the button doesn't wait for it (Cannon Quest, after it, does: below)
-    const said = (async () => {
+    // the voice goes on by itself, the button doesn't wait for it
+    (async () => {
       CQ.audio.play("zippy.win", { volume: 1.3 });
       await CQ.run.wait(Math.max(0, ((C().audio && C().audio.winLaugh) || 1.2) * 1000 - 300));
       // "Woohoo! All crowns collected, and Cluster is still asleep!" "Quest complete!"
@@ -1797,16 +1797,6 @@
     if (still && left > 0) await CQ.run.wait(left);
     if (!still) CQ.anim(fig, [{ transform: "scale(1)" }, { transform: "scale(1.07)", offset: 0.4 }, { transform: "scale(1)" }], { duration: 460, easing: "ease-out", keep: false, essential: true });
     await CQ.run.wait(500);
-    // Cannon Quest comes next (asked 2026-12-23: "after this learning section end … add the canon quest game",
-    // js/cannon.js), where Play again would have come: once the narrator has said her lines, Next comes in (asked
-    // 2026-12-24: "Add next button … Quest complete screen"); tapped, its frame fades in over this screen, and its
-    // question board takes it from there. Without it, Play again, as before.
-    if (CQ.cannon && CQ.cannon.ready()) {
-      await CQ.run.when(Promise.race([said, CQ.sleep(9000)]));
-      await CQ.run.wait(300);
-      await CQ.next.wait();
-      if (await CQ.run.when(CQ.cannon.handOver())) return void (await CQ.run.when(new Promise(() => {}))); // (the screen stays, under the frame)
-    }
     againIn();
     await CQ.run.when(new Promise(() => {})); // the screen stays: Play again, the menu or ↻ ends it
   };

@@ -876,8 +876,8 @@
   // the child is to look at a finished screen for as long as they like (CQ.next.wait): in practice, once an
   // equation is solved (asked 2026-11-23: "no need to tap always in the next button… need next button only 6
   // questions"), and, asked 2026-12-24 ("Add next button after these screens. At the end of every word
-  // problem and Quest complete screen."), at the end of the equation sort (L4c), S1, S2, S3, the recap, each
-  // word problem and the finale; and all the time in a test build (?qa=1). There, while a line is on, it moves
+  // problem and Quest complete screen."), at the end of the equation sort (L4c), S1, S2, S3, the recap and
+  // each word problem; and all the time in a test build (?qa=1). There, while a line is on, it moves
   // on to the next line at once (so do → and PageDown, always); at any other moment it goes on to the next part
   // of the quest (CQ.flow.next). On formula screens Back (or ←) goes back a line.
   CQ.qa = new URLSearchParams(location.search).get("qa") === "1";
@@ -925,7 +925,7 @@
       CQ.caption.hide();
     },
     // The Next button: shown while a finished screen waits for it (wait), and with ?qa=1 from the first
-    // chapter on (not on the finale until its own Next).
+    // chapter on (not on the finale: it has its own Play again).
     showNext(on) {
       const hidden = this.nextBtn.classList.contains("hidden");
       if (on && hidden) {

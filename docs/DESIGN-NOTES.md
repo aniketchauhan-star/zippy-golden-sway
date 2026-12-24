@@ -59,7 +59,7 @@ Zippy's own lines ("Phew! Good thing we checked!", "Let's try 4."…) are voice 
 
 The chapter names you can use after `#`: `intro`, `L1`, `L2`, `L3`, `L4a` (mystery crown + words), `L4c` (label activity), `L4e` (sort activity + quick recap), `L4g` (try & check), `L5`, `L6`, `L7`, `L8`, `L9` (two crowns), `P` (practice equations), `finale`.
 
-**Golden Swap (2026-12-24):** Next also waits at the end of the equation sort (`L4c`), `S1`, `S2`, `S3`, the recap, each word problem and the finale, where it opens Cannon Quest (asked: "Add next button after these screens. At the end of every word problem and Quest complete screen."). It is `CQ.next.wait()` in `js/ui.js`; the question bar keeps its line until the tap, and the next screen begins at once after it, without the pause between two parts.
+**Golden Swap (2026-12-24):** Next also waits at the end of the equation sort (`L4c`), `S1`, `S2`, `S3`, the recap and each word problem (asked: "Add next button after these screens. At the end of every word problem and Quest complete screen."). It is `CQ.next.wait()` in `js/ui.js`; the question bar keeps its line until the tap, and the next screen begins at once after it, without the pause between two parts. The finale ends on Play again: its Next opened Cannon Quest, which became a game of its own the same day.
 
 ## What the child does
 

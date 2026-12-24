@@ -121,8 +121,6 @@ window.CONTENT = {
     { id: "W2", n: "W2", title: T("scrW2") },
     { id: "W3", n: "W3", title: T("scrW3") },
     { id: "finale", n: "♛", title: T("scrFinale") },
-    // Cannon Quest, the game after Golden Swap (js/cannon.js): its frame fades in (js/flow.js)
-    { id: "cannon", n: "CQ", title: T("scrCannon") },
   ],
 
   // Chapter select (menu). id = where the chapter starts.
@@ -135,7 +133,6 @@ window.CONTENT = {
     { id: "P", title: T("chPractice"), sub: T("chPracticeSub") },
     { id: "W1", title: T("chWords"), sub: T("chWordsSub") },
     { id: "finale", title: T("chFinale"), sub: T("chFinaleSub") },
-    { id: "cannon", title: T("chCannon"), sub: T("chCannonSub") },
   ],
 
   /*

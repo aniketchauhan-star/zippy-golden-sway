@@ -747,30 +747,3 @@ body.checking .cp-side .op.br-c {
   position: absolute;
   pointer-events: none;
 }
-
-/* ---------- Cannon Quest, after Golden Swap (js/cannon.js): its game in a frame over the whole page, above
-   everything (the rotate hint too: it has its own). Unseen and untouchable while it waits; on its turn it fades in
-   over the finale (opacity, CQ.anim), and Golden Swap, under it, is no longer drawn (html.cannon-on) ---------- */
-#cannon {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  display: block;
-  z-index: 1000;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  background: #0b1640;
-}
-#cannon.on {
-  visibility: visible;
-  pointer-events: auto;
-}
-html.cannon-on #viewport {
-  visibility: hidden;
-}
